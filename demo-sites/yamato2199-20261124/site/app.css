@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("./fonts/barlow-condensed/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root { --stage-scale: 1; color-scheme: dark; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #050b15; }
+body { font-family: "Pretendard JP", sans-serif; }
+[class*="Pretendard_JP:Regular"] { font-family: "Pretendard JP", sans-serif; font-weight: 400; }
+[class*="Pretendard_JP:Bold"] { font-family: "Pretendard JP", sans-serif; font-weight: 700; }
+[class*="Barlow_Condensed:SemiBold"] { font-family: "Barlow Condensed", sans-serif; font-weight: 600; }
+
+#stage {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--stage-scale));
+  overflow: hidden;
+  isolation: isolate;
+}
+#background-host, #page-host, .scene { position: absolute; inset: 0; }
+.scene { isolation: isolate; }
+.home-starlight { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-route="home"] [data-name="Hero / Yamato2199 / separate transparent ship"] {
+    animation: yamato-float 10s ease-in-out -2.5s infinite;
+  }
+  .home-starlight { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .home-starlight > span {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, #fff 10%, #dbeeff 20%, #a9d4ffad 38%, #88bcff3d 62%, transparent 100%);
+    animation: yamato-starlight 6s ease-in-out infinite;
+  }
+  .home-starlight > span:nth-child(3n) { width: 10px; height: 10px; }
+  .home-starlight > span:nth-child(4n + 2)::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    background:
+      linear-gradient(90deg, transparent, #e2f2ff, transparent) center / 100% 1px no-repeat,
+      linear-gradient(0deg, transparent, #e2f2ff, transparent) center / 1px 80% no-repeat;
+  }
+}
+@keyframes yamato-float {
+  0%, 100% { transform: translateY(-9px); }
+  50% { transform: translateY(9px); }
+}
+@keyframes yamato-starlight {
+  0%, 12%, 100% { opacity: .12; scale: .7; }
+  58% { opacity: .98; scale: 1.12; }
+}
+#header-host, #navigation-host { position: absolute; inset: 0; pointer-events: none; }
+#header-host button, #navigation-host a { pointer-events: auto; }
+#navigation-host a > *, button > * { pointer-events: none; }
+#navigation-host a { display: block; text-decoration: none; color: inherit; }
+:is(a, button):focus-visible { outline: 3px solid #c4efff; outline-offset: 3px; z-index: 3; }
+#status:not(:empty) { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); color: white; }
+
+#account-guide {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  width: 1000px;
+  height: 264px;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  transform: translate(-50%, -50%) scale(var(--stage-scale));
+}
+#account-guide::backdrop { background: rgb(0 5 16 / 68%); }

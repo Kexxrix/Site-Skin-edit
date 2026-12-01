@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海物語 · SEA STORY</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="app.css?v=sea-motion-1">
+  <link rel="stylesheet" href="motion-masks.css">
+  <link rel="stylesheet" href="motion.css?v=hero-rotation-1">
+  <script src="app.js?v=hero-rotation-1" defer></script>
+</head>
+<body>
+  <div id="stage">
+    <div id="backdrops" aria-hidden="true"></div>
+    <div id="outgoing" aria-hidden="true" inert></div>
+    <main id="screen"></main>
+    <header class="absolute h-[76px] left-0 top-0 w-[1920px]" data-node-id="3220:930" data-name="P46 / Shared account header" id="account-header">
+  <div class="absolute h-[76px] left-0 top-0 w-[1920px]" data-node-id="3220:931" data-name="header-surface">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+  </div>
+  <div class="absolute h-[48px] left-[28px] top-[14px] w-[275px]" data-node-id="3220:932" data-name="header-logo">
+    <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/header-logo.png" draggable="false">
+  </div>
+  <div class="absolute h-[42px] left-[330px] top-[17px] w-[560px]" data-node-id="3220:933" data-name="header-ticker-normal">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-ticker-normal.png" draggable="false">
+  </div>
+  <div class="absolute left-[342px] size-[26px] top-[25px]" data-node-id="3220:934" data-name="icon-mail">
+    <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-mail.png" draggable="false">
+  </div>
+  <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[20px] leading-[20px] left-[380px] not-italic text-[#ffcc5e] text-[14px] top-[27px] w-[38px]" data-node-id="3220:935">案内</p>
+  <p class="[word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[422px] not-italic text-[#fff6db] text-[14px] top-[27px] w-[446px]" data-node-id="3220:936">海の楽園へ、ようこそ。</p>
+  <button class="absolute block cursor-pointer h-[44px] left-[916px] top-[16px] w-[126px]" data-node-id="3220:811">
+    <div class="absolute h-[44px] left-0 top-0 w-[126px]" data-node-id="3220:812" data-name="header-action-normal" data-skin="header-action-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+    </div>
+    <div class="absolute left-[9px] size-[26px] top-[9px]" data-node-id="3220:813" data-name="icon-deposit">
+      <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-deposit.png" draggable="false">
+    </div>
+    <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[76.5px] not-italic text-[#fff6db] text-[14px] text-center top-[10px] w-[81px]" data-node-id="3220:814">入金</p>
+  </button>
+  <button class="absolute block cursor-pointer h-[44px] left-[1050px] top-[16px] w-[126px]" data-node-id="3220:820">
+    <div class="absolute h-[44px] left-0 top-0 w-[126px]" data-node-id="3220:821" data-name="header-action-normal" data-skin="header-action-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+    </div>
+    <div class="absolute left-[9px] size-[26px] top-[9px]" data-node-id="3220:822" data-name="icon-withdraw">
+      <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-withdraw.png" draggable="false">
+    </div>
+    <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[76.5px] not-italic text-[#fff6db] text-[14px] text-center top-[10px] w-[81px]" data-node-id="3220:823">出金</p>
+  </button>
+  <button class="absolute block cursor-pointer h-[44px] left-[1184px] top-[16px] w-[126px]" data-node-id="3220:829">
+    <div class="absolute h-[44px] left-0 top-0 w-[126px]" data-node-id="3220:830" data-name="header-action-normal" data-skin="header-action-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+    </div>
+    <div class="absolute left-[9px] size-[26px] top-[9px]" data-node-id="3220:831" data-name="icon-mail">
+      <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-mail.png" draggable="false">
+    </div>
+    <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[76.5px] not-italic text-[#fff6db] text-[14px] text-center top-[10px] w-[81px]" data-node-id="3220:832">メール</p>
+  </button>
+  <button class="absolute block cursor-pointer h-[44px] left-[1318px] top-[16px] w-[126px]" data-node-id="3220:838">
+    <div class="absolute h-[44px] left-0 top-0 w-[126px]" data-node-id="3220:839" data-name="header-action-normal" data-skin="header-action-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+    </div>
+    <div class="absolute left-[9px] size-[26px] top-[9px]" data-node-id="3220:840" data-name="icon-support">
+      <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-support.png" draggable="false">
+    </div>
+    <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[76.5px] not-italic text-[#fff6db] text-[14px] text-center top-[10px] w-[81px]" data-node-id="3220:841">問合せ</p>
+  </button>
+  <div class="absolute left-[1466px] size-[30px] top-[23px]" data-node-id="3220:953" data-name="icon-deposit">
+    <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-deposit.png" draggable="false">
+  </div>
+  <p class="[word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[16px] leading-[16px] left-[1506px] not-italic text-[#d1f0f0] text-[11px] top-[17px] w-[178px]" data-node-id="3220:954">保有クレジット</p>
+  <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[20px] leading-[20px] left-[1506px] not-italic text-[#fff6db] text-[14px] top-[38px] w-[178px]" data-node-id="3220:955">ログイン後に確認</p>
+  <button class="absolute block cursor-pointer h-[44px] left-[1712px] top-[16px] w-[172px]" data-node-id="3220:847">
+    <div class="absolute h-[44px] left-0 top-0 w-[172px]" data-node-id="3220:848" data-name="header-login-normal" data-skin="header-login-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-login-normal.png" draggable="false">
+    </div>
+    <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[86px] not-italic text-[#fff6db] text-[14px] text-center top-[10px] w-[148px]" data-node-id="3220:849">ログイン</p>
+  </button>
+</header>
+  </div>
+  <dialog id="account-guide" aria-label="ご利用ガイド"><div class="relative size-full" data-node-id="3220:803" data-name="Overlay / ご利用ガイド">
+  <div class="absolute h-[264px] left-0 top-0 w-[1000px]" data-node-id="3220:804" data-name="panel-normal">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/panel-normal.png" draggable="false">
+  </div>
+  <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[42px] leading-[42px] left-[500px] not-italic text-[#fff6db] text-[28px] text-center top-[22px] w-[892px]" data-node-id="3220:805">ご利用ガイド</p>
+  <div class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[80px] leading-[0] left-[500px] not-italic text-[#d1f0f0] text-[20px] text-center top-[78px] w-[868px]" data-node-id="3220:806">
+    <p class="leading-[34px] mb-0">入金・出金・メールなどのサービスは、</p>
+    <p class="leading-[34px]">ログイン後にご利用いただけます。</p>
+  </div>
+  <button class="absolute block cursor-pointer h-[54px] left-[392px] top-[194px] w-[216px]" data-node-id="3220:807" data-name="Close overlay" data-close="">
+    <div class="absolute h-[54px] left-0 top-0 w-[216px]" data-node-id="3220:808" data-name="button-normal" data-skin="button-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/button-normal.png" draggable="false">
+    </div>
+    <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[30px] leading-[30px] left-[108px] not-italic text-[#fff6db] text-[18px] text-center top-[12px] w-[166px]" data-node-id="3220:809">閉じる</p>
+  </button>
+</div></dialog>
+  <template id="frame-light">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 2 0 -1 0 0 2 0 -1 0 0 2 0 -1 0 0 0 1 0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".23 .25 .28 .32 .35 .38 .42 .47 .53 .68 1"/>
+          <feFuncG type="table" tableValues=".23 .25 .28 .32 .35 .38 .43 .49 .56 .70 .99"/>
+          <feFuncB type="table" tableValues=".24 .26 .29 .33 .36 .4 .45 .51 .58 .73 1"/>
+        </feComponentTransfer>
+      </filter>
+    </svg>
+  </template>
+  <template id="screen-home">
+<section class="relative size-full" data-node-id="3219:553" data-name="SEA STORY · おすすめゲーム · 1920×1080" aria-label="おすすめゲーム">
+  <div class="absolute h-[1080px] left-0 top-0 w-[1920px]" data-node-id="3221:1358" data-name="Background / featured / generated animation">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/bg-featured.png" draggable="false">
+  </div>
+  <div class="absolute h-[170px] left-0 top-[910px] w-[1920px]" data-node-id="3221:1359" data-name="Image / dock horizon shade">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/dock-shade.png" draggable="false">
+  </div>
+  <div class="featured-hero absolute h-[793.404px] left-[1100px] top-[88px] w-[800px]" data-node-id="3221:1418" data-name="Hero / Marin / new waist-up transparent portrait" aria-hidden="true">
+    <img alt="" src="assets/hero-marin-upper.png" draggable="false">
+    <img alt="" src="assets/hero-marin-playful.png" draggable="false">
+    <img alt="" src="assets/hero-warin-welcome.png" draggable="false">
+    <img alt="" src="assets/hero-warin-lookback.png" draggable="false">
+  </div>
+  <div class="absolute h-[300px] left-[100px] top-[140px] w-[780px]" data-node-id="3221:1419" data-name="Logo / generated Japanese title crest">
+    <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/main-logo.png" draggable="false">
+  </div>
+  <p class="[word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[34px] leading-[34px] left-[145px] not-italic text-[#fff7de] text-[23px] text-shadow-[0px_2px_5px_rgba(5,15,23,0.85)] top-[462px] w-[620px]" data-node-id="3221:1420">きらめく海の、その先へ。</p>
+  <div class="absolute h-[93px] left-[700px] top-[506px] w-[520px]" data-node-id="3221:1414" data-name="Section title / おすすめゲーム">
+    <div class="absolute h-[93px] left-0 top-0 w-[520px]" data-node-id="3221:1415" data-name="section-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/section-normal.png" draggable="false">
+    </div>
+    <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Pretendard_JP:Bold'] h-[30px] justify-center leading-[0] left-[260px] not-italic text-[#fff6db] text-[26px] text-center top-[53px] w-[352px]" data-node-id="3221:1416">
+      <p class="leading-[30px]">おすすめゲーム</p>
+    </div>
+    <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[14px] justify-center leading-[0] left-[260px] not-italic text-[#ffcc5e] text-[11px] text-center top-[69px] w-[352px]" data-node-id="3221:1417">
+      <p class="leading-[14px]">FEATURED GAMES</p>
+    </div>
+  </div>
+  <div class="absolute h-[330px] left-[176px] top-[610px] w-[1568px]" data-node-id="3221:1421">
+    <div class="absolute h-[330px] left-0 top-0 w-[1568px]" data-node-id="3221:1422" data-name="glass-featured">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/glass-featured.png" draggable="false">
+    </div>
+    <div class="absolute block cursor-pointer h-[286px] left-[95px] top-[24px] w-[258px]" data-place="0">
+      <button class="gallery-card" data-node-id="3221:566" type="button" aria-pressed="false" aria-label="マリンの珊瑚の海" data-card="featured">
+        <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:567" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:568" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/featured-art-1.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:569" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-featured.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:570" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-featured-normal.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[129px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[214px] w-[234px]" data-node-id="3221:571">マリンの珊瑚の海</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[129px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[243px] tracking-[0.69px] w-[234px]" data-node-id="3221:572">MARIN'S CORAL</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[286px] left-[375px] top-[24px] w-[258px]" data-place="1">
+      <button class="gallery-card" data-node-id="3221:588" type="button" aria-pressed="false" aria-label="ワリンの青い楽園" data-card="featured">
+        <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:589" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:590" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/featured-art-2.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:591" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-featured.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:592" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-featured-normal.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[129px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[214px] w-[234px]" data-node-id="3221:593">ワリンの青い楽園</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[129px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[243px] tracking-[0.69px] w-[234px]" data-node-id="3221:594">WARIN'S LAGOON</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[286px] left-[655px] top-[24px] w-[258px]" data-place="2">
+      <button class="gallery-card" data-node-id="3221:610" type="button" aria-pressed="false" aria-label="サムの秘宝探し" data-card="featured">
+        <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:611" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:612" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/featured-art-3.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:613" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-featured.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:614" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-featured-normal.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[129px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[214px] w-[234px]" data-node-id="3221:615">サムの秘宝探し</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[129px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[243px] tracking-[0.69px] w-[234px]" data-node-id="3221:616">SAM'S TREASURE</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[286px] left-[935px] top-[24px] w-[258px]" data-place="3">
+      <button class="gallery-card" data-node-id="3221:632" type="button" aria-pressed="false" aria-label="火鈴の海祭り" data-card="featured">
+        <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:633" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:634" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/featured-art-4.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:635" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-featured.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:636" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-featured-normal.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[129px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[214px] w-[234px]" data-node-id="3221:637">火鈴の海祭り</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[129px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[243px] tracking-[0.69px] w-[234px]" data-node-id="3221:638">KARIN'S FESTIVAL</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[286px] left-[1215px] top-[24px] w-[258px]" data-place="4">
+      <button class="gallery-card" data-node-id="3221:654" type="button" aria-pressed="false" aria-label="きらめく魚群" data-card="featured">
+        <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:655" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:656" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/featured-art-5.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:657" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-featured.png" draggable="false">
+          </div>
+          <div class="absolute h-[286px] left-0 top-0 w-[258px]" data-node-id="3221:658" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-featured-normal.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[129px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[214px] w-[234px]" data-node-id="3221:659">きらめく魚群</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[129px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[243px] tracking-[0.69px] w-[234px]" data-node-id="3221:660">RAINBOW SCHOOL</p>
+        </div>
+      </button>
+    </div>
+    <button class="absolute block cursor-pointer h-[72px] left-[18px] top-[129px] w-[50px]" data-node-id="3221:1458" data-name="Previous recommended scenes" data-step="-1" aria-label="前のおすすめゲーム">
+      <div class="absolute h-[54px] left-[8px] top-[9px] w-[34px]" data-node-id="3221:1460" data-name="arrow-left">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/arrow-left.png" draggable="false">
+      </div>
+    </button>
+    <button class="absolute block cursor-pointer h-[72px] left-[1500px] top-[129px] w-[50px]" data-node-id="3221:1459" data-name="Next recommended scenes" data-step="1" aria-label="次のおすすめゲーム">
+      <div class="absolute h-[54px] left-[8px] top-[9px] w-[34px]" data-node-id="3221:1461" data-name="arrow-right">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/arrow-right.png" draggable="false">
+      </div>
+    </button>
+  </div>
+  <nav class="absolute h-[106px] left-[176px] top-[963px] w-[1568px]" data-node-id="3221:1389" data-name="Navigation / four image menus" aria-label="メインメニュー">
+    <a class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:866" href="#home" aria-label="おすすめゲーム" aria-current="page">
+      <div class="absolute h-[108.65px] left-[-4.75px] top-[-1.33px] w-[389.5px]" data-node-id="3220:867" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[108.65px] left-0 top-0 w-[389.5px]" data-node-id="3220:868" data-name="nav-selected">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-selected.png" draggable="false">
+        </div>
+        <div class="absolute left-[32.93px] size-[51.25px] top-[27.73px]" data-node-id="3220:869" data-name="icon-featured">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-featured.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30.75px] justify-center leading-[0] left-[197.06px] not-italic text-[22.55px] text-[transparent] text-center to-[#fff7d9] top-[46.64px] via-[#ffcf61] via-[55%] w-[210.125px]" data-node-id="3220:870">
+          <p class="leading-[30.75px]">おすすめゲーム</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18.45px] justify-center leading-[0] left-[197.06px] not-italic text-[#d1f0f0] text-[14.35px] text-center top-[68.68px] tracking-[1.148px] w-[210.125px]" data-node-id="3220:871">
+          <p class="leading-[18.45px]">FEATURED GAMES</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[396px] top-0 w-[380px]" data-node-id="3220:873" href="#live" aria-label="ライブカジノ">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:874" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:875" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[31.8px] size-[50px] top-[29.36px]" data-node-id="3220:876" data-name="icon-live">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-live.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:877">
+          <p class="leading-[30px]">ライブカジノ</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:878">
+          <p class="leading-[18px]">LIVE CASINO</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[792px] top-0 w-[380px]" data-node-id="3220:892" href="#slots" aria-label="スロットゲーム">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:893" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:894" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[33.93px] size-[50px] top-[27.73px]" data-node-id="3220:895" data-name="icon-slots">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-slots.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:896">
+          <p class="leading-[30px]">スロットゲーム</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:897">
+          <p class="leading-[18px]">SLOT GAMES</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[1188px] top-0 w-[380px]" data-node-id="3220:911" href="#notice" aria-label="お知らせ">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:912" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:913" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[31.83px] size-[50px] top-[29.52px]" data-node-id="3220:914" data-name="icon-notice">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-notice.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:915">
+          <p class="leading-[30px]">お知らせ</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:916">
+          <p class="leading-[18px]">NOTICE</p>
+        </div>
+      </div>
+    </a>
+  </nav>
+</section>
+</template>
+<template id="screen-live">
+<section class="relative size-full" data-node-id="3219:554" data-name="SEA STORY · ライブカジノ · 1920×1080" aria-label="ライブカジノ">
+  <div class="absolute h-[1080px] left-0 top-0 w-[1920px]" data-node-id="3221:1668" data-name="Background / live / generated animation">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/bg-live.png" draggable="false">
+  </div>
+  <div class="absolute h-[170px] left-0 top-[910px] w-[1920px]" data-node-id="3221:1669" data-name="Image / dock horizon shade">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/dock-shade.png" draggable="false">
+  </div>
+  <div class="absolute h-[600px] left-[296px] top-[294px] w-[1328px]" data-node-id="3221:1728" data-name="Gallery / soft transparent stage">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/glass-live.png" draggable="false">
+  </div>
+  <button class="absolute block cursor-pointer h-[540px] left-[325px] top-[321px] w-[340px]" data-node-id="3221:676" type="button" aria-pressed="false" aria-label="マイクロゲーミング" data-card="live-tall">
+    <div class="absolute h-[540px] left-0 top-0 w-[340px]" data-node-id="3221:677" data-name="Visual / generated imagery and editable labels">
+      <div class="absolute h-[540px] left-0 opacity-42 top-0 w-[340px]" data-node-id="3221:678" data-name="Image / quiet enamel backing">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+      </div>
+      <div class="absolute h-[540px] left-0 top-0 w-[340px]" data-node-id="3221:679" data-name="Image / separated character">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-base-1.png" draggable="false">
+      </div>
+      <div class="absolute h-[540px] left-0 top-0 w-[340px]" data-node-id="3221:680" data-name="Image / native label contrast">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-live-tall.png" draggable="false">
+      </div>
+      <div class="absolute h-[540px] left-0 top-0 w-[340px]" data-node-id="3221:681" data-name="Image / ornate generated frame" data-frame="">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-live-tall-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[142px] left-[-16px] shadow-[0px_3px_3px_0px_rgba(1,8,10,0.22)] top-[-52px] w-[372px]" data-node-id="3234:1478" data-name="Image / upper silhouette above frame">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-front-1.png" draggable="false">
+      </div>
+      <div class="absolute h-[44px] left-[92.15px] top-[400px] w-[155.692px]" data-node-id="3221:682" data-name="Provider / original supplied logo">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-1.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[31px] leading-[31px] left-[170px] not-italic text-[#fff6db] text-[24px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[459px] w-[316px]" data-node-id="3221:683">マイクロゲーミング</p>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[18px] leading-[18px] left-[170px] not-italic text-[#ffcc5e] text-[13px] text-center top-[496px] tracking-[0.78px] w-[316px]" data-node-id="3221:684">MICROGAMING</p>
+    </div>
+  </button>
+  <button class="absolute block cursor-pointer h-[250px] left-[695px] top-[321px] w-[440px]" data-node-id="3221:704" type="button" aria-pressed="false" aria-label="プラグマティック" data-card="live-wide">
+    <div class="absolute h-[250px] left-0 top-0 w-[440px]" data-node-id="3221:705" data-name="Visual / generated imagery and editable labels">
+      <div class="absolute h-[250px] left-0 opacity-42 top-0 w-[440px]" data-node-id="3221:706" data-name="Image / quiet enamel backing">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[440px]" data-node-id="3221:707" data-name="Image / separated character">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-base-2.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[440px]" data-node-id="3221:708" data-name="Image / native label contrast">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-live-wide.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[440px]" data-node-id="3221:709" data-name="Image / ornate generated frame" data-frame="">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-live-wide-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[142px] left-[-16px] shadow-[0px_3px_3px_0px_rgba(1,8,10,0.22)] top-[-52px] w-[472px]" data-node-id="3234:1481" data-name="Image / upper silhouette above frame">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-front-2.png" draggable="false">
+      </div>
+      <div class="absolute h-[39px] left-[177.81px] top-[145px] w-[84.382px]" data-node-id="3221:710" data-name="Provider / original supplied logo">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-13.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[220px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[190px] w-[416px]" data-node-id="3221:711">プラグマティック</p>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[220px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[216px] tracking-[0.69px] w-[416px]" data-node-id="3221:712">PRAGMATIC PLAY</p>
+    </div>
+  </button>
+  <button class="absolute block cursor-pointer h-[250px] left-[1155px] top-[321px] w-[210px]" data-node-id="3221:732" type="button" aria-pressed="false" aria-label="プレイテック" data-card="live-small">
+    <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:733" data-name="Visual / generated imagery and editable labels">
+      <div class="absolute h-[250px] left-0 opacity-42 top-0 w-[210px]" data-node-id="3221:734" data-name="Image / quiet enamel backing">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:735" data-name="Image / separated character">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-base-3-v2.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:736" data-name="Image / native label contrast">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-live-small.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:737" data-name="Image / ornate generated frame" data-frame="">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-live-small-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[142px] left-[-16px] shadow-[0px_3px_3px_0px_rgba(1,8,10,0.22)] top-[-52px] w-[242px]" data-node-id="3234:1484" data-name="Image / upper silhouette above frame">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-front-3.png" draggable="false">
+      </div>
+      <div class="absolute h-[33.288px] left-[37.5px] top-[150.71px] w-[135px]" data-node-id="3221:738" data-name="Provider / original supplied logo">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-live-3.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[105px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[190px] w-[186px]" data-node-id="3221:739">プレイテック</p>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[105px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[216px] tracking-[0.69px] w-[186px]" data-node-id="3221:740">PLAYTECH</p>
+    </div>
+  </button>
+  <button class="absolute block cursor-pointer h-[250px] left-[1385px] top-[321px] w-[210px]" data-node-id="3221:760" type="button" aria-pressed="false" aria-label="エボリューション" data-card="live-small">
+    <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:761" data-name="Visual / generated imagery and editable labels">
+      <div class="absolute h-[250px] left-0 opacity-42 top-0 w-[210px]" data-node-id="3221:762" data-name="Image / quiet enamel backing">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:763" data-name="Image / separated character">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-base-4-v2.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:764" data-name="Image / native label contrast">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-live-small.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:765" data-name="Image / ornate generated frame" data-frame="">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-live-small-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[142px] left-[-16px] shadow-[0px_3px_3px_0px_rgba(1,8,10,0.22)] top-[-52px] w-[242px]" data-node-id="3234:1487" data-name="Image / upper silhouette above frame">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-front-4.png" draggable="false">
+      </div>
+      <div class="absolute h-[39px] left-[52.43px] top-[145px] w-[105.13px]" data-node-id="3221:766" data-name="Provider / original supplied logo">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-live-4.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[105px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[190px] w-[186px]" data-node-id="3221:767">エボリューション</p>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[105px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[216px] tracking-[0.69px] w-[186px]" data-node-id="3221:768">EVOLUTION</p>
+    </div>
+  </button>
+  <button class="absolute block cursor-pointer h-[250px] left-[695px] top-[611px] w-[210px]" data-node-id="3221:788" type="button" aria-pressed="false" aria-label="ドリームゲーミング" data-card="live-small">
+    <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:789" data-name="Visual / generated imagery and editable labels">
+      <div class="absolute h-[250px] left-0 opacity-42 top-0 w-[210px]" data-node-id="3221:790" data-name="Image / quiet enamel backing">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:791" data-name="Image / separated character">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-base-5-v2.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:792" data-name="Image / native label contrast">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-live-small.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:793" data-name="Image / ornate generated frame" data-frame="">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-live-small-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[142px] left-[-16px] shadow-[0px_3px_3px_0px_rgba(1,8,10,0.22)] top-[-52px] w-[242px]" data-node-id="3234:1490" data-name="Image / upper silhouette above frame">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-front-5.png" draggable="false">
+      </div>
+      <div class="absolute h-[39px] left-[74.36px] top-[145px] w-[61.286px]" data-node-id="3221:794" data-name="Provider / original supplied logo">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-live-5.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[105px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[190px] w-[186px]" data-node-id="3221:795">ドリームゲーミング</p>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[105px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[216px] tracking-[0.69px] w-[186px]" data-node-id="3221:796">DREAM GAMING</p>
+    </div>
+  </button>
+  <button class="absolute block cursor-pointer h-[250px] left-[925px] top-[611px] w-[210px]" data-node-id="3221:816" type="button" aria-pressed="false" aria-label="イーズギー" data-card="live-small">
+    <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:817" data-name="Visual / generated imagery and editable labels">
+      <div class="absolute h-[250px] left-0 opacity-42 top-0 w-[210px]" data-node-id="3221:818" data-name="Image / quiet enamel backing">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:819" data-name="Image / separated character">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-base-6-v2.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:820" data-name="Image / native label contrast">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-live-small.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:821" data-name="Image / ornate generated frame" data-frame="">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-live-small-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[142px] left-[-16px] shadow-[0px_3px_3px_0px_rgba(1,8,10,0.22)] top-[-52px] w-[242px]" data-node-id="3234:1493" data-name="Image / upper silhouette above frame">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-front-6.png" draggable="false">
+      </div>
+      <div class="absolute h-[39px] left-[63.16px] top-[145px] w-[83.688px]" data-node-id="3221:822" data-name="Provider / original supplied logo">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-live-6.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[105px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[190px] w-[186px]" data-node-id="3221:823">イーズギー</p>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[105px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[216px] tracking-[0.69px] w-[186px]" data-node-id="3221:824">EZUGI</p>
+    </div>
+  </button>
+  <button class="absolute block cursor-pointer h-[250px] left-[1155px] top-[611px] w-[210px]" data-node-id="3221:844" type="button" aria-pressed="false" aria-label="アジアゲーミング" data-card="live-small">
+    <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:845" data-name="Visual / generated imagery and editable labels">
+      <div class="absolute h-[250px] left-0 opacity-42 top-0 w-[210px]" data-node-id="3221:846" data-name="Image / quiet enamel backing">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:847" data-name="Image / separated character">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-base-7-v2.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:848" data-name="Image / native label contrast">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-live-small.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:849" data-name="Image / ornate generated frame" data-frame="">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-live-small-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[142px] left-[-16px] shadow-[0px_3px_3px_0px_rgba(1,8,10,0.22)] top-[-52px] w-[242px]" data-node-id="3234:1496" data-name="Image / upper silhouette above frame">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-front-7.png" draggable="false">
+      </div>
+      <div class="absolute h-[39px] left-[46.5px] top-[145px] w-[117px]" data-node-id="3221:850" data-name="Provider / original supplied logo">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-live-7.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[105px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[190px] w-[186px]" data-node-id="3221:851">アジアゲーミング</p>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[105px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[216px] tracking-[0.69px] w-[186px]" data-node-id="3221:852">ASIA GAMING</p>
+    </div>
+  </button>
+  <button class="absolute block cursor-pointer h-[250px] left-[1385px] top-[611px] w-[210px]" data-node-id="3221:872" type="button" aria-pressed="false" aria-label="スカイウィンド" data-card="live-small">
+    <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:873" data-name="Visual / generated imagery and editable labels">
+      <div class="absolute h-[250px] left-0 opacity-42 top-0 w-[210px]" data-node-id="3221:874" data-name="Image / quiet enamel backing">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/header-surface.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:875" data-name="Image / separated character">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-base-8-v2.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:876" data-name="Image / native label contrast">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-live-small.png" draggable="false">
+      </div>
+      <div class="absolute h-[250px] left-0 top-0 w-[210px]" data-node-id="3221:877" data-name="Image / ornate generated frame" data-frame="">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-live-small-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[142px] left-[-16px] shadow-[0px_3px_3px_0px_rgba(1,8,10,0.22)] top-[-52px] w-[242px]" data-node-id="3234:1499" data-name="Image / upper silhouette above frame">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/live-front-8.png" draggable="false">
+      </div>
+      <div class="absolute h-[34.286px] left-[37.5px] top-[149.71px] w-[135px]" data-node-id="3221:878" data-name="Provider / original supplied logo">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-3.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[105px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[190px] w-[186px]" data-node-id="3221:879">スカイウィンド</p>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[105px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[216px] tracking-[0.69px] w-[186px]" data-node-id="3221:880">SKYWIND</p>
+    </div>
+  </button>
+  <div class="absolute h-[93px] left-[700px] top-[168px] w-[520px]" data-node-id="3221:1724" data-name="Section title / ライブカジノ">
+    <div class="absolute h-[93px] left-0 top-0 w-[520px]" data-node-id="3221:1725" data-name="section-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/section-normal.png" draggable="false">
+    </div>
+    <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Pretendard_JP:Bold'] h-[30px] justify-center leading-[0] left-[260px] not-italic text-[#fff6db] text-[26px] text-center top-[53px] w-[352px]" data-node-id="3221:1726">
+      <p class="leading-[30px]">ライブカジノ</p>
+    </div>
+    <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[14px] justify-center leading-[0] left-[260px] not-italic text-[#ffcc5e] text-[11px] text-center top-[69px] w-[352px]" data-node-id="3221:1727">
+      <p class="leading-[14px]">LIVE CASINO</p>
+    </div>
+  </div>
+  <nav class="absolute h-[106px] left-[176px] top-[963px] w-[1568px]" data-node-id="3221:1699" data-name="Navigation / four image menus" aria-label="メインメニュー">
+    <a class="absolute block cursor-pointer h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:854" href="#home" aria-label="おすすめゲーム">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:855" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:856" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[32.13px] size-[50px] top-[27.05px]" data-node-id="3220:857" data-name="icon-featured">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-featured.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:858">
+          <p class="leading-[30px]">おすすめゲーム</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:859">
+          <p class="leading-[18px]">FEATURED GAMES</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute h-[106px] left-[396px] top-0 w-[380px]" data-node-id="3220:885" href="#live" aria-label="ライブカジノ" aria-current="page">
+      <div class="absolute h-[108.65px] left-[-4.75px] top-[-1.33px] w-[389.5px]" data-node-id="3220:886" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[108.65px] left-0 top-0 w-[389.5px]" data-node-id="3220:887" data-name="nav-selected">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-selected.png" draggable="false">
+        </div>
+        <div class="absolute left-[32.59px] size-[51.25px] top-[30.09px]" data-node-id="3220:888" data-name="icon-live">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-live.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30.75px] justify-center leading-[0] left-[197.06px] not-italic text-[22.55px] text-[transparent] text-center to-[#fff7d9] top-[46.64px] via-[#ffcf61] via-[55%] w-[210.125px]" data-node-id="3220:889">
+          <p class="leading-[30.75px]">ライブカジノ</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18.45px] justify-center leading-[0] left-[197.06px] not-italic text-[#d1f0f0] text-[14.35px] text-center top-[68.68px] tracking-[1.148px] w-[210.125px]" data-node-id="3220:890">
+          <p class="leading-[18.45px]">LIVE CASINO</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[792px] top-0 w-[380px]" data-node-id="3220:892" href="#slots" aria-label="スロットゲーム">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:893" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:894" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[33.93px] size-[50px] top-[27.73px]" data-node-id="3220:895" data-name="icon-slots">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-slots.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:896">
+          <p class="leading-[30px]">スロットゲーム</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:897">
+          <p class="leading-[18px]">SLOT GAMES</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[1188px] top-0 w-[380px]" data-node-id="3220:911" href="#notice" aria-label="お知らせ">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:912" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:913" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[31.83px] size-[50px] top-[29.52px]" data-node-id="3220:914" data-name="icon-notice">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-notice.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:915">
+          <p class="leading-[30px]">お知らせ</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:916">
+          <p class="leading-[18px]">NOTICE</p>
+        </div>
+      </div>
+    </a>
+  </nav>
+</section>
+</template>
+<template id="screen-slots">
+<section class="relative size-full" data-node-id="3219:555" data-name="SEA STORY · スロットゲーム · 1920×1080" aria-label="スロットゲーム">
+  <div class="absolute h-[1080px] left-0 top-0 w-[1920px]" data-node-id="3222:916" data-name="Background / Okinawa underwater reef">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/bg-slots.png" draggable="false">
+  </div>
+  <div class="absolute h-[746px] left-[176px] top-[206px] w-[1568px]" data-node-id="3222:917" data-name="Gallery / transparent sea-glass wash">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/glass-slots.png" draggable="false">
+  </div>
+  <div class="absolute h-[170px] left-0 top-[910px] w-[1920px]" data-node-id="3222:918" data-name="dock-shade">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/dock-shade.png" draggable="false">
+  </div>
+  <div class="absolute h-[93px] left-[700px] top-[105px] w-[520px]" data-node-id="3222:948" data-name="Section title / スロットゲーム">
+    <div class="absolute h-[93px] left-0 top-0 w-[520px]" data-node-id="3222:949" data-name="section-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/section-normal.png" draggable="false">
+    </div>
+    <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Pretendard_JP:Bold'] h-[32px] justify-center leading-[0] left-[260px] not-italic text-[#fff6db] text-[26px] text-center top-[57px] w-[352px]" data-node-id="3222:950">
+      <p class="leading-[32px]">スロットゲーム</p>
+    </div>
+  </div>
+  <div class="absolute h-[746px] left-[176px] top-[206px] w-[1568px]" data-node-id="3222:951">
+    <button class="absolute h-[110px] left-0 top-[42px] w-[104px]" data-node-id="3222:952" data-name="Category button / 人気ゲーム" data-category="0" aria-pressed="true">
+      <div class="absolute h-[110px] left-0 top-0 w-[104px]" data-node-id="3222:953" data-name="category-selected">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/category-selected.png" data-category-art="" draggable="false">
+      </div>
+      <div class="absolute left-[30px] size-[44px] top-[18px]" data-node-id="3222:954" data-name="icon-featured">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-featured.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[20px] leading-[20px] left-[52px] not-italic text-[#fff6db] text-[14px] text-center top-[72px] w-[90px]" data-node-id="3222:955">人気ゲーム</p>
+    </button>
+    <button class="absolute block cursor-pointer h-[110px] left-0 top-[166px] w-[104px]" data-node-id="3222:956" data-name="Category button / 新着ゲーム" data-category="1" aria-pressed="false">
+      <div class="absolute h-[110px] left-0 top-0 w-[104px]" data-node-id="3222:957" data-name="category-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/category-normal.png" data-category-art="" draggable="false">
+      </div>
+      <div class="absolute left-[30px] size-[44px] top-[18px]" data-node-id="3222:958" data-name="icon-mail">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-mail.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[20px] leading-[20px] left-[52px] not-italic text-[#fff6db] text-[14px] text-center top-[72px] w-[90px]" data-node-id="3222:959">新着ゲーム</p>
+    </button>
+    <button class="absolute block cursor-pointer h-[110px] left-0 top-[290px] w-[104px]" data-node-id="3222:960" data-name="Category button / デモゲーム" data-category="2" aria-pressed="false">
+      <div class="absolute h-[110px] left-0 top-0 w-[104px]" data-node-id="3222:961" data-name="category-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/category-normal.png" data-category-art="" draggable="false">
+      </div>
+      <div class="absolute left-[30px] size-[44px] top-[18px]" data-node-id="3222:962" data-name="icon-live">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-live.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[20px] leading-[20px] left-[52px] not-italic text-[#fff6db] text-[14px] text-center top-[72px] w-[90px]" data-node-id="3222:963">デモゲーム</p>
+    </button>
+    <div class="absolute block cursor-pointer h-[280px] left-[122px] top-[10px] w-[252px]" data-place="0">
+      <button class="gallery-card" data-node-id="3221:952" type="button" aria-pressed="false" aria-label="マイクロゲーミング" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:953" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:954" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-1.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:955" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:956" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[38.717px] left-[57.5px] top-[169.28px] w-[137px]" data-node-id="3221:957" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-1.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:958">マイクロゲーミング</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:959">MICROGAMING</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[390px] top-[10px] w-[252px]" data-place="1">
+      <button class="gallery-card" data-node-id="3221:977" type="button" aria-pressed="false" aria-label="ハバネロ" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:978" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:979" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-2.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:980" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:981" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[30.221px] left-[57.5px] top-[177.78px] w-[137px]" data-node-id="3221:982" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-2.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:983">ハバネロ</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:984">HABANERO</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[658px] top-[10px] w-[252px]" data-place="2">
+      <button class="gallery-card" data-node-id="3221:1002" type="button" aria-pressed="false" aria-label="スカイウィンド" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1003" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1004" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-3.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1005" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1006" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[34.794px] left-[57.5px] top-[173.21px] w-[137px]" data-node-id="3221:1007" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-3.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:1008">スカイウィンド</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:1009">SKYWIND</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[926px] top-[10px] w-[252px]" data-place="3">
+      <button class="gallery-card" data-node-id="3221:1027" type="button" aria-pressed="false" aria-label="シーキューナイン" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1028" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1029" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-4.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1030" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1031" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[39px] left-[71.94px] top-[169px] w-[108.114px]" data-node-id="3221:1032" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-4.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:1033">シーキューナイン</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:1034">CQ9</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[1194px] top-[10px] w-[252px]" data-place="4">
+      <button class="gallery-card" data-node-id="3221:1052" type="button" aria-pressed="false" aria-label="ユグドラシル" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1053" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1054" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-5.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1055" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1056" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[36.207px] left-[57.5px] top-[171.79px] w-[137px]" data-node-id="3221:1057" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-5.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:1058">ユグドラシル</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:1059">YGGDRASIL</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[122px] top-[302px] w-[252px]" data-place="5">
+      <button class="gallery-card" data-node-id="3221:1077" type="button" aria-pressed="false" aria-label="ネットエント" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1078" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1079" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-6.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1080" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1081" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[27.855px] left-[57.5px] top-[180.15px] w-[137px]" data-node-id="3221:1082" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-6.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:1083">ネットエント</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:1084">NETENT</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[390px] top-[302px] w-[252px]" data-place="6">
+      <button class="gallery-card" data-node-id="3221:1102" type="button" aria-pressed="false" aria-label="ネットエントEX" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1103" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1104" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-7.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1105" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1106" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[39px] left-[73.77px] top-[169px] w-[104.464px]" data-node-id="3221:1107" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-7.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:1108">ネットエントEX</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:1109">EXTENDED NETENT</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[658px] top-[302px] w-[252px]" data-place="7">
+      <button class="gallery-card" data-node-id="3221:1127" type="button" aria-pressed="false" aria-label="プレイスター" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1128" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1129" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-8.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1130" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1131" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[39px] left-[83.25px] top-[169px] w-[85.5px]" data-node-id="3221:1132" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-8.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:1133">プレイスター</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:1134">PLAYSTAR</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[926px] top-[302px] w-[252px]" data-place="8">
+      <button class="gallery-card" data-node-id="3221:1152" type="button" aria-pressed="false" aria-label="ワズダン" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1153" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1154" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-9.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1155" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1156" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[16.702px] left-[57.5px] top-[191.3px] w-[137px]" data-node-id="3221:1157" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-9.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:1158">ワズダン</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:1159">WAZDAN</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[280px] left-[1194px] top-[302px] w-[252px]" data-place="9">
+      <button class="gallery-card" data-node-id="3221:1177" type="button" aria-pressed="false" aria-label="スペードゲーミング" data-card="slot-portrait">
+        <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1178" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1179" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-10.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1180" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-portrait.png" draggable="false">
+          </div>
+          <div class="absolute h-[280px] left-0 top-0 w-[252px]" data-node-id="3221:1181" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-portrait-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[24.697px] left-[57.5px] top-[183.3px] w-[137px]" data-node-id="3221:1182" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-10.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[24px] leading-[24px] left-[126px] not-italic text-[#fff6db] text-[18px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[212px] w-[228px]" data-node-id="3221:1183">スペードゲーミング</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[126px] not-italic text-[#ffcc5e] text-[11.5px] text-center top-[240px] tracking-[0.69px] w-[228px]" data-node-id="3221:1184">SPADEGAMING</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[146px] left-[122px] top-[594px] w-[319px]" data-place="10">
+      <button class="gallery-card" data-node-id="3221:1202" type="button" aria-pressed="false" aria-label="ジリー" data-card="slot-wide">
+        <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1203" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1204" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-11.png" draggable="false">
+          </div>
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1205" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-wide.png" draggable="false">
+          </div>
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1206" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-wide-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[32px] left-[120.87px] top-[56px] w-[77.268px]" data-node-id="3221:1207" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-11.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[22px] leading-[22px] left-[159.5px] not-italic text-[#fff6db] text-[16px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[94px] w-[295px]" data-node-id="3221:1208">ジリー</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[159.5px] not-italic text-[#ffcc5e] text-[10.5px] text-center top-[119px] tracking-[0.63px] w-[295px]" data-node-id="3221:1209">JILI</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[146px] left-[457px] top-[594px] w-[319px]" data-place="11">
+      <button class="gallery-card" data-node-id="3221:1227" type="button" aria-pressed="false" aria-label="ブーンゴー" data-card="slot-wide">
+        <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1228" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1229" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-12.png" draggable="false">
+          </div>
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1230" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-wide.png" draggable="false">
+          </div>
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1231" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-wide-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[32px] left-[108.83px] top-[56px] w-[101.333px]" data-node-id="3221:1232" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-12.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[22px] leading-[22px] left-[159.5px] not-italic text-[#fff6db] text-[16px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[94px] w-[295px]" data-node-id="3221:1233">ブーンゴー</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[159.5px] not-italic text-[#ffcc5e] text-[10.5px] text-center top-[119px] tracking-[0.63px] w-[295px]" data-node-id="3221:1234">BOOONGO</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[146px] left-[792px] top-[594px] w-[319px]" data-place="12">
+      <button class="gallery-card" data-node-id="3221:1252" type="button" aria-pressed="false" aria-label="プラグマティックプレイ" data-card="slot-wide">
+        <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1253" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1254" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-13.png" draggable="false">
+          </div>
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1255" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-wide.png" draggable="false">
+          </div>
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1256" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-wide-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[32px] left-[124.88px] top-[56px] w-[69.236px]" data-node-id="3221:1257" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-13.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[22px] leading-[22px] left-[159.5px] not-italic text-[#fff6db] text-[16px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[94px] w-[295px]" data-node-id="3221:1258">プラグマティックプレイ</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[159.5px] not-italic text-[#ffcc5e] text-[10.5px] text-center top-[119px] tracking-[0.63px] w-[295px]" data-node-id="3221:1259">PRAGMATIC PLAY</p>
+        </div>
+      </button>
+    </div>
+    <div class="absolute block cursor-pointer h-[146px] left-[1127px] top-[594px] w-[319px]" data-place="13">
+      <button class="gallery-card" data-node-id="3221:1277" type="button" aria-pressed="false" aria-label="プレイエース" data-card="slot-wide">
+        <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1278" data-name="Visual / generated imagery and editable labels">
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1279" data-name="Image / independent animation scene">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/slot-art-14-v2.png" draggable="false">
+          </div>
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1280" data-name="Image / native label contrast">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/shade-slot-wide.png" draggable="false">
+          </div>
+          <div class="absolute h-[146px] left-0 top-0 w-[319px]" data-node-id="3221:1281" data-name="Image / ornate generated frame" data-frame="">
+            <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/frame-slot-wide-normal.png" draggable="false">
+          </div>
+          <div class="absolute h-[32px] left-[107.59px] top-[56px] w-[103.822px]" data-node-id="3221:1282" data-name="Provider / original supplied logo">
+            <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/logo-slot-14.png" draggable="false">
+          </div>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[22px] leading-[22px] left-[159.5px] not-italic text-[#fff6db] text-[16px] text-center text-shadow-[0px_1px_3px_rgba(0,0,0,0.9)] top-[94px] w-[295px]" data-node-id="3221:1283">プレイエース</p>
+          <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Barlow_Condensed:SemiBold'] h-[15px] leading-[15px] left-[159.5px] not-italic text-[#ffcc5e] text-[10.5px] text-center top-[119px] tracking-[0.63px] w-[295px]" data-node-id="3221:1284">PLAYACE</p>
+        </div>
+      </button>
+    </div>
+  </div>
+  <nav class="absolute h-[106px] left-[176px] top-[963px] w-[1568px]" data-node-id="3222:1452" data-name="Navigation / four image menus" aria-label="メインメニュー">
+    <a class="absolute block cursor-pointer h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:854" href="#home" aria-label="おすすめゲーム">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:855" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:856" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[32.13px] size-[50px] top-[27.05px]" data-node-id="3220:857" data-name="icon-featured">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-featured.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:858">
+          <p class="leading-[30px]">おすすめゲーム</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:859">
+          <p class="leading-[18px]">FEATURED GAMES</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[396px] top-0 w-[380px]" data-node-id="3220:873" href="#live" aria-label="ライブカジノ">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:874" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:875" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[31.8px] size-[50px] top-[29.36px]" data-node-id="3220:876" data-name="icon-live">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-live.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:877">
+          <p class="leading-[30px]">ライブカジノ</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:878">
+          <p class="leading-[18px]">LIVE CASINO</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute h-[106px] left-[792px] top-0 w-[380px]" data-node-id="3220:904" href="#slots" aria-label="スロットゲーム" aria-current="page">
+      <div class="absolute h-[108.65px] left-[-4.75px] top-[-1.33px] w-[389.5px]" data-node-id="3220:905" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[108.65px] left-0 top-0 w-[389.5px]" data-node-id="3220:906" data-name="nav-selected">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-selected.png" draggable="false">
+        </div>
+        <div class="absolute left-[34.78px] size-[51.25px] top-[28.43px]" data-node-id="3220:907" data-name="icon-slots">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-slots.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30.75px] justify-center leading-[0] left-[197.06px] not-italic text-[22.55px] text-[transparent] text-center to-[#fff7d9] top-[46.64px] via-[#ffcf61] via-[55%] w-[210.125px]" data-node-id="3220:908">
+          <p class="leading-[30.75px]">スロットゲーム</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18.45px] justify-center leading-[0] left-[197.06px] not-italic text-[#d1f0f0] text-[14.35px] text-center top-[68.68px] tracking-[1.148px] w-[210.125px]" data-node-id="3220:909">
+          <p class="leading-[18.45px]">SLOT GAMES</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[1188px] top-0 w-[380px]" data-node-id="3220:911" href="#notice" aria-label="お知らせ">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:912" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:913" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[31.83px] size-[50px] top-[29.52px]" data-node-id="3220:914" data-name="icon-notice">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-notice.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:915">
+          <p class="leading-[30px]">お知らせ</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:916">
+          <p class="leading-[18px]">NOTICE</p>
+        </div>
+      </div>
+    </a>
+  </nav>
+</section>
+</template>
+<template id="screen-notice">
+<section class="relative size-full" data-node-id="3219:556" data-name="SEA STORY · お知らせ · 1920×1080" aria-label="お知らせ">
+  <div class="absolute h-[1080px] left-0 top-0 w-[1920px]" data-node-id="3222:1483" data-name="Background / moon-pearl underwater garden">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/bg-notice.png" draggable="false">
+  </div>
+  <div class="absolute h-[548px] left-[1290px] top-[100px] w-[420px]" data-node-id="3222:1484" data-name="Character / Warin reading her ocean journal">
+    <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/notice-character.png" draggable="false">
+  </div>
+  <div class="absolute h-[170px] left-0 top-[910px] w-[1920px]" data-node-id="3222:1485" data-name="dock-shade">
+    <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/dock-shade.png" draggable="false">
+  </div>
+  <div class="absolute h-[93px] left-[700px] top-[488px] w-[520px]" data-node-id="3222:1515" data-name="Section title / お知らせ">
+    <div class="absolute h-[93px] left-0 top-0 w-[520px]" data-node-id="3222:1516" data-name="section-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/section-normal.png" draggable="false">
+    </div>
+    <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Pretendard_JP:Bold'] h-[32px] justify-center leading-[0] left-[260px] not-italic text-[#fff6db] text-[26px] text-center top-[57px] w-[352px]" data-node-id="3222:1517">
+      <p class="leading-[32px]">お知らせ</p>
+    </div>
+  </div>
+  <div class="absolute cursor-pointer h-[350px] left-[296px] top-[598px] w-[1328px]" data-node-id="3222:1518" id="notice-board">
+    <button class="absolute block h-[64px] left-0 top-0 w-[1328px]" data-node-id="3222:1519" data-name="Notice row / 01" data-article="1">
+      <div class="absolute h-[64px] left-0 top-0 w-[1328px]" data-node-id="3222:1520" data-name="notice-row-selected" data-skin="notice-row-selected">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-row-selected.png" draggable="false">
+      </div>
+      <div class="absolute h-[30px] left-[25px] top-[18px] w-[74px]" data-node-id="3222:1521" data-name="header-action-normal" data-skin="header-action-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[19px] leading-[19px] left-[62px] not-italic text-[#ffcc5e] text-[12px] text-center top-[23px] w-[66px]" data-node-id="3222:1522">重要</p>
+      <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[27px] leading-[27px] left-[127px] not-italic text-[#fff6db] text-[19px] text-left top-[19px] w-[974px]" data-node-id="3222:1523">きらめく海の楽園へ、ようこそ。</p>
+      <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1289px] not-italic text-[#d1f0f0] text-[14px] text-right top-[23px] w-[148px]" data-node-id="3222:1524">2026.11.25</p>
+    </button>
+    <button class="absolute block h-[64px] left-0 top-[70px] w-[1328px]" data-node-id="3222:1525" data-name="Notice row / 02" data-article="2">
+      <div class="absolute h-[64px] left-0 top-0 w-[1328px]" data-node-id="3222:1526" data-name="notice-row-normal" data-skin="notice-row-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-row-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[30px] left-[25px] top-[18px] w-[74px]" data-node-id="3222:1527" data-name="header-action-normal" data-skin="header-action-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[19px] leading-[19px] left-[62px] not-italic text-[#ffcc5e] text-[12px] text-center top-[23px] w-[66px]" data-node-id="3222:1528">案内</p>
+      <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[27px] leading-[27px] left-[127px] not-italic text-[#fff6db] text-[19px] text-left top-[19px] w-[974px]" data-node-id="3222:1529">おすすめゲームのご案内</p>
+      <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1289px] not-italic text-[#d1f0f0] text-[14px] text-right top-[23px] w-[148px]" data-node-id="3222:1530">2026.11.24</p>
+    </button>
+    <button class="absolute block h-[64px] left-0 top-[140px] w-[1328px]" data-node-id="3222:1531" data-name="Notice row / 03" data-article="3">
+      <div class="absolute h-[64px] left-0 top-0 w-[1328px]" data-node-id="3222:1532" data-name="notice-row-normal" data-skin="notice-row-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-row-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[30px] left-[25px] top-[18px] w-[74px]" data-node-id="3222:1533" data-name="header-action-normal" data-skin="header-action-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[19px] leading-[19px] left-[62px] not-italic text-[#ffcc5e] text-[12px] text-center top-[23px] w-[66px]" data-node-id="3222:1534">案内</p>
+      <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[27px] leading-[27px] left-[127px] not-italic text-[#fff6db] text-[19px] text-left top-[19px] w-[974px]" data-node-id="3222:1535">ライブカジノのご利用について</p>
+      <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1289px] not-italic text-[#d1f0f0] text-[14px] text-right top-[23px] w-[148px]" data-node-id="3222:1536">2026.11.23</p>
+    </button>
+    <button class="absolute block h-[64px] left-0 top-[210px] w-[1328px]" data-node-id="3222:1537" data-name="Notice row / 04" data-article="4">
+      <div class="absolute h-[64px] left-0 top-0 w-[1328px]" data-node-id="3222:1538" data-name="notice-row-normal" data-skin="notice-row-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-row-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[30px] left-[25px] top-[18px] w-[74px]" data-node-id="3222:1539" data-name="header-action-normal" data-skin="header-action-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[19px] leading-[19px] left-[62px] not-italic text-[#ffcc5e] text-[12px] text-center top-[23px] w-[66px]" data-node-id="3222:1540">新着</p>
+      <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[27px] leading-[27px] left-[127px] not-italic text-[#fff6db] text-[19px] text-left top-[19px] w-[974px]" data-node-id="3222:1541">スロットゲームの新着情報</p>
+      <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1289px] not-italic text-[#d1f0f0] text-[14px] text-right top-[23px] w-[148px]" data-node-id="3222:1542">2026.11.22</p>
+    </button>
+    <button class="absolute block h-[64px] left-0 top-[280px] w-[1328px]" data-node-id="3222:1543" data-name="Notice row / 05" data-article="5">
+      <div class="absolute h-[64px] left-0 top-0 w-[1328px]" data-node-id="3222:1544" data-name="notice-row-normal" data-skin="notice-row-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-row-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[30px] left-[25px] top-[18px] w-[74px]" data-node-id="3222:1545" data-name="header-action-normal" data-skin="header-action-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/header-action-normal.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[19px] leading-[19px] left-[62px] not-italic text-[#ffcc5e] text-[12px] text-center top-[23px] w-[66px]" data-node-id="3222:1546">案内</p>
+      <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[27px] leading-[27px] left-[127px] not-italic text-[#fff6db] text-[19px] text-left top-[19px] w-[974px]" data-node-id="3222:1547">サービスのお問い合わせ</p>
+      <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1289px] not-italic text-[#d1f0f0] text-[14px] text-right top-[23px] w-[148px]" data-node-id="3222:1548">2026.11.21</p>
+    </button>
+  </div>
+  <nav class="absolute h-[106px] left-[176px] top-[963px] w-[1568px]" data-node-id="3222:1626" data-name="Navigation / four image menus" aria-label="メインメニュー">
+    <a class="absolute block cursor-pointer h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:854" href="#home" aria-label="おすすめゲーム">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:855" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:856" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[32.13px] size-[50px] top-[27.05px]" data-node-id="3220:857" data-name="icon-featured">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-featured.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:858">
+          <p class="leading-[30px]">おすすめゲーム</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:859">
+          <p class="leading-[18px]">FEATURED GAMES</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[396px] top-0 w-[380px]" data-node-id="3220:873" href="#live" aria-label="ライブカジノ">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:874" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:875" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[31.8px] size-[50px] top-[29.36px]" data-node-id="3220:876" data-name="icon-live">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-live.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:877">
+          <p class="leading-[30px]">ライブカジノ</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:878">
+          <p class="leading-[18px]">LIVE CASINO</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute block cursor-pointer h-[106px] left-[792px] top-0 w-[380px]" data-node-id="3220:892" href="#slots" aria-label="スロットゲーム">
+      <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:893" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[106px] left-0 top-0 w-[380px]" data-node-id="3220:894" data-name="nav-normal" data-skin="nav-normal">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-normal.png" draggable="false">
+        </div>
+        <div class="absolute left-[33.93px] size-[50px] top-[27.73px]" data-node-id="3220:895" data-name="icon-slots">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-slots.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30px] justify-center leading-[0] left-[192.25px] not-italic text-[22px] text-[transparent] text-center to-[#fff7d9] top-[45.5px] via-[#ffcf61] via-[55%] w-[205px]" data-node-id="3220:896">
+          <p class="leading-[30px]">スロットゲーム</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18px] justify-center leading-[0] left-[192.25px] not-italic text-[#d1f0f0] text-[14px] text-center top-[67px] tracking-[1.12px] w-[205px]" data-node-id="3220:897">
+          <p class="leading-[18px]">SLOT GAMES</p>
+        </div>
+      </div>
+    </a>
+    <a class="absolute h-[106px] left-[1188px] top-0 w-[380px]" data-node-id="3220:923" href="#notice" aria-label="お知らせ" aria-current="page">
+      <div class="absolute h-[108.65px] left-[-4.75px] top-[-1.33px] w-[389.5px]" data-node-id="3220:924" data-name="Visual / image skin and native labels">
+        <div class="absolute h-[108.65px] left-0 top-0 w-[389.5px]" data-node-id="3220:925" data-name="nav-selected">
+          <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/nav-selected.png" draggable="false">
+        </div>
+        <div class="absolute left-[32.63px] size-[51.25px] top-[30.25px]" data-node-id="3220:926" data-name="icon-notice">
+          <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/icon-notice.png" draggable="false">
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute bg-clip-text bg-gradient-to-b flex flex-col font-['Pretendard_JP:ExtraBold'] from-[#fffce5] h-[30.75px] justify-center leading-[0] left-[197.06px] not-italic text-[22.55px] text-[transparent] text-center to-[#fff7d9] top-[46.64px] via-[#ffcf61] via-[55%] w-[210.125px]" data-node-id="3220:927">
+          <p class="leading-[30.75px]">お知らせ</p>
+        </div>
+        <div class="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Barlow_Condensed:SemiBold'] h-[18.45px] justify-center leading-[0] left-[197.06px] not-italic text-[#d1f0f0] text-[14.35px] text-center top-[68.68px] tracking-[1.148px] w-[210.125px]" data-node-id="3220:928">
+          <p class="leading-[18.45px]">NOTICE</p>
+        </div>
+      </div>
+    </a>
+  </nav>
+</section>
+</template>
+<template data-notice-article="1">
+  <div class="h-[350px] relative w-[1328px] " id="node-3222_1549">
+    <div class="absolute h-[350px] left-0 top-0 w-[1328px]" data-node-id="3222:1550" data-name="panel-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/panel-normal.png" draggable="false">
+    </div>
+    <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[36px] leading-[36px] left-[110px] not-italic text-[#fff6db] text-[26px] top-[46px] w-[890px]" data-node-id="3222:1551">きらめく海の楽園へ、ようこそ。</p>
+    <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1210px] not-italic text-[#ffcc5e] text-[14px] text-right top-[52px] w-[150px]" data-node-id="3222:1552">2026.11.25</p>
+    <div class="[word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[156px] leading-[0] left-[110px] not-italic text-[#d1f0f0] text-[18px] top-[104px] w-[1108px]" data-node-id="3222:1553">
+      <p class="leading-[31px] mb-0">海物語の世界へようこそ。</p>
+      <p class="leading-[31px] mb-0">おすすめゲーム、ライブカジノ、スロットゲームは、画面下のメニューからお選びいただけます。</p>
+      <p class="leading-[31px]">マリンたちと、美しい海の景色をお楽しみください。</p>
+    </div>
+    <button class="absolute block cursor-pointer h-[46px] left-[1000px] top-[274px] w-[210px]" data-node-id="3222:1554" data-name="Back to notice list" data-back="">
+      <div class="absolute h-[46px] left-0 top-0 w-[210px]" data-node-id="3222:1555" data-name="notice-back-normal" data-skin="notice-back-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-back-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[20px] left-[16px] top-[14px] w-[15px]" data-node-id="3222:1556" data-name="arrow-left">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/arrow-left.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[26px] leading-[26px] left-[114px] not-italic text-[#fff6db] text-[17px] text-center top-[12px] w-[150px]" data-node-id="3222:1557">一覧へ戻る</p>
+    </button>
+  </div>
+</template>
+<template data-notice-article="2">
+  <div class="h-[350px] relative w-[1328px] " id="node-3222_1558">
+    <div class="absolute h-[350px] left-0 top-0 w-[1328px]" data-node-id="3222:1559" data-name="panel-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/panel-normal.png" draggable="false">
+    </div>
+    <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[36px] leading-[36px] left-[110px] not-italic text-[#fff6db] text-[26px] top-[46px] w-[890px]" data-node-id="3222:1560">おすすめゲームのご案内</p>
+    <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1210px] not-italic text-[#ffcc5e] text-[14px] text-right top-[52px] w-[150px]" data-node-id="3222:1561">2026.11.24</p>
+    <div class="[word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[156px] leading-[0] left-[110px] not-italic text-[#d1f0f0] text-[18px] top-[104px] w-[1108px]" data-node-id="3222:1562">
+      <p class="leading-[31px] mb-0">サンゴの海、青い楽園、秘宝探しなど、5つの新しいビジュアルをご用意しました。</p>
+      <p class="leading-[31px] mb-0">左右の矢印でカードを切り替え、気になるカードをお選びください。</p>
+      <p class="leading-[31px]">選択したカードは、明るいフレームと拡大表示で確認できます。</p>
+    </div>
+    <button class="absolute block cursor-pointer h-[46px] left-[1000px] top-[274px] w-[210px]" data-node-id="3222:1563" data-name="Back to notice list" data-back="">
+      <div class="absolute h-[46px] left-0 top-0 w-[210px]" data-node-id="3222:1564" data-name="notice-back-normal" data-skin="notice-back-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-back-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[20px] left-[16px] top-[14px] w-[15px]" data-node-id="3222:1565" data-name="arrow-left">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/arrow-left.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[26px] leading-[26px] left-[114px] not-italic text-[#fff6db] text-[17px] text-center top-[12px] w-[150px]" data-node-id="3222:1566">一覧へ戻る</p>
+    </button>
+  </div>
+</template>
+<template data-notice-article="3">
+  <div class="h-[350px] relative w-[1328px] " id="node-3222_1567">
+    <div class="absolute h-[350px] left-0 top-0 w-[1328px]" data-node-id="3222:1568" data-name="panel-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/panel-normal.png" draggable="false">
+    </div>
+    <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[36px] leading-[36px] left-[110px] not-italic text-[#fff6db] text-[26px] top-[46px] w-[890px]" data-node-id="3222:1569">ライブカジノのご利用について</p>
+    <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1210px] not-italic text-[#ffcc5e] text-[14px] text-right top-[52px] w-[150px]" data-node-id="3222:1570">2026.11.23</p>
+    <div class="[word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[156px] leading-[0] left-[110px] not-italic text-[#d1f0f0] text-[18px] top-[104px] w-[1108px]" data-node-id="3222:1571">
+      <p class="leading-[31px] mb-0">ライブカジノ画面では、各提供会社のカードをご覧いただけます。</p>
+      <p class="leading-[31px] mb-0">提供会社名とロゴをご確認のうえ、カードをお選びください。</p>
+      <p class="leading-[31px]">サービスのご利用にはログインが必要です。</p>
+    </div>
+    <button class="absolute block cursor-pointer h-[46px] left-[1000px] top-[274px] w-[210px]" data-node-id="3222:1572" data-name="Back to notice list" data-back="">
+      <div class="absolute h-[46px] left-0 top-0 w-[210px]" data-node-id="3222:1573" data-name="notice-back-normal" data-skin="notice-back-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-back-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[20px] left-[16px] top-[14px] w-[15px]" data-node-id="3222:1574" data-name="arrow-left">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/arrow-left.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[26px] leading-[26px] left-[114px] not-italic text-[#fff6db] text-[17px] text-center top-[12px] w-[150px]" data-node-id="3222:1575">一覧へ戻る</p>
+    </button>
+  </div>
+</template>
+<template data-notice-article="4">
+  <div class="h-[350px] relative w-[1328px] " id="node-3222_1576">
+    <div class="absolute h-[350px] left-0 top-0 w-[1328px]" data-node-id="3222:1577" data-name="panel-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/panel-normal.png" draggable="false">
+    </div>
+    <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[36px] leading-[36px] left-[110px] not-italic text-[#fff6db] text-[26px] top-[46px] w-[890px]" data-node-id="3222:1578">スロットゲームの新着情報</p>
+    <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1210px] not-italic text-[#ffcc5e] text-[14px] text-right top-[52px] w-[150px]" data-node-id="3222:1579">2026.11.22</p>
+    <div class="[word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[156px] leading-[0] left-[110px] not-italic text-[#d1f0f0] text-[18px] top-[104px] w-[1108px]" data-node-id="3222:1580">
+      <p class="leading-[31px] mb-0">海の仲間たちを描いた、さまざまな提供会社のカードをご覧いただけます。</p>
+      <p class="leading-[31px] mb-0">左側のメニューで、人気ゲーム・新着ゲーム・デモゲームを切り替えられます。</p>
+      <p class="leading-[31px]">各提供会社名とロゴを確認し、お気に入りのカードをお選びください。</p>
+    </div>
+    <button class="absolute block cursor-pointer h-[46px] left-[1000px] top-[274px] w-[210px]" data-node-id="3222:1581" data-name="Back to notice list" data-back="">
+      <div class="absolute h-[46px] left-0 top-0 w-[210px]" data-node-id="3222:1582" data-name="notice-back-normal" data-skin="notice-back-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-back-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[20px] left-[16px] top-[14px] w-[15px]" data-node-id="3222:1583" data-name="arrow-left">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/arrow-left.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[26px] leading-[26px] left-[114px] not-italic text-[#fff6db] text-[17px] text-center top-[12px] w-[150px]" data-node-id="3222:1584">一覧へ戻る</p>
+    </button>
+  </div>
+</template>
+<template data-notice-article="5">
+  <div class="h-[350px] relative w-[1328px] " id="node-3222_1585">
+    <div class="absolute h-[350px] left-0 top-0 w-[1328px]" data-node-id="3222:1586" data-name="panel-normal">
+      <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/panel-normal.png" draggable="false">
+    </div>
+    <p class="[word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[36px] leading-[36px] left-[110px] not-italic text-[#fff6db] text-[26px] top-[46px] w-[890px]" data-node-id="3222:1587">サービスのお問い合わせ</p>
+    <p class="-translate-x-full [word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[20px] leading-[20px] left-[1210px] not-italic text-[#ffcc5e] text-[14px] text-right top-[52px] w-[150px]" data-node-id="3222:1588">2026.11.21</p>
+    <div class="[word-break:break-word] absolute font-['Pretendard_JP:Regular'] h-[156px] leading-[0] left-[110px] not-italic text-[#d1f0f0] text-[18px] top-[104px] w-[1108px]" data-node-id="3222:1589">
+      <p class="leading-[31px] mb-0">サービスに関するご不明点は、画面上部の「問合せ」よりご確認ください。</p>
+      <p class="leading-[31px] mb-0">入金・出金・メールなどは、ログイン後にご利用いただけます。</p>
+      <p class="leading-[31px]">お知らせの一覧に戻るには、右下の「一覧へ戻る」をお選びください。</p>
+    </div>
+    <button class="absolute block cursor-pointer h-[46px] left-[1000px] top-[274px] w-[210px]" data-node-id="3222:1590" data-name="Back to notice list" data-back="">
+      <div class="absolute h-[46px] left-0 top-0 w-[210px]" data-node-id="3222:1591" data-name="notice-back-normal" data-skin="notice-back-normal">
+        <img alt="" class="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src="assets/notice-back-normal.png" draggable="false">
+      </div>
+      <div class="absolute h-[20px] left-[16px] top-[14px] w-[15px]" data-node-id="3222:1592" data-name="arrow-left">
+        <img alt="" class="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src="assets/arrow-left.png" draggable="false">
+      </div>
+      <p class="-translate-x-1/2 [word-break:break-word] absolute font-['Pretendard_JP:Bold'] h-[26px] leading-[26px] left-[114px] not-italic text-[#fff6db] text-[17px] text-center top-[12px] w-[150px]" data-node-id="3222:1593">一覧へ戻る</p>
+    </button>
+  </div>
+</template>
+</body>
+</html>

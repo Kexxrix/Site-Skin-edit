@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "Pretendard JP";
+  src: url("fonts/pretendard-jp/PretendardJP-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Pretendard JP";
+  src: url("fonts/pretendard-jp/PretendardJP-Bold.woff2") format("woff2");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Pretendard JP";
+  src: url("fonts/pretendard-jp/PretendardJP-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("fonts/barlow-condensed/BarlowCondensed-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+}
+
+html, body { width: 100%; height: 100%; overflow: hidden; margin: 0; background: #04262c; }
+body { font-family: "Pretendard JP", sans-serif; }
+[class*="Pretendard_JP:Regular"] { font-family: "Pretendard JP", sans-serif; font-weight: 400; }
+[class*="Pretendard_JP:Bold"] { font-family: "Pretendard JP", sans-serif; font-weight: 700; }
+[class*="Pretendard_JP:ExtraBold"] { font-family: "Pretendard JP", sans-serif; font-weight: 800; }
+[class*="Barlow_Condensed:SemiBold"] { font-family: "Barlow Condensed", sans-serif; font-weight: 600; }
+#stage, #account-guide {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+#stage { width: 1920px; height: 1080px; overflow: hidden; isolation: isolate; }
+#screen { position: absolute; inset: 0; }
+#account-header { z-index: 2; }
+#account-guide {
+  width: 1000px; height: 264px; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: none; background: transparent;
+}
+#account-guide::backdrop { background: rgb(0 15 24 / .56); }
+button, nav a { cursor: pointer; text-align: left; }
+button > *, nav a > * { pointer-events: none; }
+:is(button, nav a):focus-visible { outline: 3px solid #fff4b7; outline-offset: 2px; z-index: 2; }
+.gallery-card { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-card] > div { transform-origin: center; }
+[data-card][aria-pressed="true"] > div { transform: scale(1.025); }
+[data-card][aria-pressed="true"] [data-frame] img { content: var(--selected-frame); }
+[data-place]:has(:focus-visible), [data-place]:hover, [data-card]:hover { z-index: 1; }
+@media (hover: hover) {
+  [data-card]:not([aria-pressed="true"]):hover [data-frame] img { content: var(--hover-frame); }
+  nav a:hover [data-skin="nav-normal"] img { content: url("assets/nav-hover.png"); }
+  button:hover [data-skin="header-action-normal"] img { content: url("assets/header-action-hover.png"); }
+  button:hover [data-skin="header-login-normal"] img { content: url("assets/header-login-hover.png"); }
+  button:hover :is([data-skin="notice-row-selected"], [data-skin="notice-row-normal"]) img { content: url("assets/notice-row-hover.png"); }
+  button:hover [data-skin="notice-back-normal"] img { content: url("assets/notice-back-hover.png"); }
+  button:hover [data-skin="button-normal"] img { content: url("assets/button-hover.png"); }
+}
+[data-card="featured"] {
+  --hover-frame: url("assets/frame-featured-hover.png");
+  --selected-frame: url("assets/frame-featured-selected.png");
+}
+[data-card="live-tall"] {
+  --hover-frame: url("assets/frame-live-tall-hover.png");
+  --selected-frame: url("assets/frame-live-tall-selected.png");
+}
+[data-card="live-wide"] {
+  --hover-frame: url("assets/frame-live-wide-hover.png");
+  --selected-frame: url("assets/frame-live-wide-selected.png");
+}
+[data-card="live-small"] {
+  --hover-frame: url("assets/frame-live-small-hover.png");
+  --selected-frame: url("assets/frame-live-small-selected.png");
+}
+[data-card="slot-portrait"] {
+  --hover-frame: url("assets/frame-slot-portrait-hover.png");
+  --selected-frame: url("assets/frame-slot-portrait-selected.png");
+}
+[data-card="slot-wide"] {
+  --hover-frame: url("assets/frame-slot-wide-hover.png");
+  --selected-frame: url("assets/frame-slot-wide-selected.png");
+}
+

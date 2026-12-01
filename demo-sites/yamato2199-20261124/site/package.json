@@ -1,0 +1,9 @@
+{
+  "name": "yamato2199-local",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "python -m http.server 5475 --bind 127.0.0.1",
+    "check": "node --check app.js && node --check gallery.js"
+  }
+}

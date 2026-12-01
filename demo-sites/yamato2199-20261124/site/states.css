@@ -1,0 +1,121 @@
+/* Keep the actual button in place while its Figma visual changes state. */
+[data-yamato-card-role="featured"] {
+  --frame-hover: url("assets/states/frame-featured-hover.png");
+  --frame-selected: url("assets/states/frame-featured-selected.png");
+}
+
+[data-yamato-card-role="live-tall"] {
+  --frame-hover: url("assets/states/frame-live-tall-hover.png");
+  --frame-selected: url("assets/states/frame-live-tall-selected.png");
+}
+
+[data-yamato-card-role="live-wide"] {
+  --frame-hover: url("assets/states/frame-live-wide-hover.png");
+  --frame-selected: url("assets/states/frame-live-wide-selected.png");
+}
+
+[data-yamato-card-role="live-small"] {
+  --frame-hover: url("assets/states/frame-live-small-hover.png");
+  --frame-selected: url("assets/states/frame-live-small-selected.png");
+}
+
+[data-yamato-card-role="slot-portrait"] {
+  --frame-hover: url("assets/states/frame-slot-portrait-hover.png");
+  --frame-selected: url("assets/states/frame-slot-portrait-selected.png");
+}
+
+[data-yamato-card-role="slot-wide"] {
+  --frame-hover: url("assets/states/frame-slot-wide-hover.png");
+  --frame-selected: url("assets/states/frame-slot-wide-selected.png");
+}
+
+[data-yamato-card-role] > [data-name="Visual / generated imagery and editable labels"],
+[data-name="Navigation / four image menus"] [data-name="Visual / image skin and native labels"] {
+  pointer-events: none;
+}
+
+[data-yamato-card-role]:is(:hover, :focus-visible) {
+  --frame-active: var(--frame-hover);
+  z-index: 2;
+}
+
+[data-yamato-card-role]:is(:active, [aria-pressed="true"]) {
+  --frame-active: var(--frame-selected);
+  z-index: 1;
+}
+
+[data-yamato-card-role]:is(:hover, :focus-visible, :active, [aria-pressed="true"]) {
+  overflow: visible;
+}
+
+[data-yamato-card-role]:is(:hover, :focus-visible, :active, [aria-pressed="true"]) > [data-name="Visual / generated imagery and editable labels"],
+[data-name="Navigation / four image menus"] :is(a, button):is(:hover, :focus-visible) > [data-name="Visual / image skin and native labels"]:has(> [data-name="nav-normal"]) {
+  scale: 1.025;
+}
+
+[data-yamato-card-role]:is(:hover, :focus-visible, :active, [aria-pressed="true"]) :is([data-name="Image / ornate generated frame"], [data-name="Image / clean lower metallic rail"]) > img {
+  content: var(--frame-active);
+}
+
+[data-name="Navigation / four image menus"] :is(a, button):is(:hover, :focus-visible) [data-name="nav-normal"] > img {
+  content: url("assets/states/nav-hover.png");
+}
+
+/* Composite the shadow behind the gradient-filled glyphs, as in the Figma label. */
+[data-name="Navigation / four image menus"] .bg-clip-text {
+  text-shadow: none;
+  filter: drop-shadow(0 1px .75px rgba(9, 1, 2, .9));
+}
+
+[data-name="P45 / Shared account header"] :is(a, button):is(:hover, :focus-visible) > [data-name="header-action-normal"] > img {
+  content: url("assets/states/header-action-hover.png");
+}
+
+[data-name="P45 / Shared account header"] :is(a, button):is(:hover, :focus-visible) > [data-name="header-login-normal"] > img {
+  content: url("assets/states/header-login-hover.png");
+}
+
+/* Keep the character in front of the upper frame and behind the clipped lower rail. */
+[data-yamato-card-role^="live-"] > [data-name^="Visual /"] {
+  transition: scale 180ms ease-out, translate 180ms ease-out;
+}
+[data-yamato-card-role^="live-"] [data-name="Image / separated character"] {
+  transform-origin: center bottom;
+  transition: scale 180ms ease-out, filter 160ms ease-out;
+}
+[data-yamato-card-role^="live-"]:is(:hover, :focus-visible) { z-index: 3; }
+[data-yamato-card-role^="live-"]:is(:hover, :focus-visible) [data-name="Image / separated character"] {
+  filter: brightness(1.10) contrast(1.035);
+}
+[data-yamato-card-role^="live-"]:is(:hover, :focus-visible)
+  :is([data-name="Image / ornate generated frame"], [data-name="Image / clean lower metallic rail"]) {
+  filter: brightness(1.16);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-yamato-card-role^="live-"]:is(:hover, :focus-visible) > [data-name^="Visual /"] {
+    scale: 1.15;
+    translate: 0 -4px;
+  }
+  [data-yamato-card-role^="live-"]:is(:hover, :focus-visible) [data-name="Image / separated character"] {
+    scale: 1.035;
+  }
+  [data-yamato-card-role^="live-"]:is(:hover, :focus-visible)
+    :is([data-name="Image / ornate generated frame"], [data-name="Image / clean lower metallic rail"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask: var(--frame-active) center / 100% 100% no-repeat;
+    background: linear-gradient(110deg, transparent 8%, #ecc8be38 28%, #ffe5d8db 46%,
+      #fffaf6 51%, #ffc6af9c 57%, transparent 83%) -65% 0 / 38% 100% no-repeat;
+    animation: live-frame-sweep 620ms ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-yamato-card-role^="live-"] > [data-name^="Visual /"],
+  [data-yamato-card-role^="live-"] [data-name="Image / separated character"] { transition: none; }
+}
+@keyframes live-frame-sweep {
+  from { background-position: -65% 0; }
+  to { background-position: 165% 0; }
+}

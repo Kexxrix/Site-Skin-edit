@@ -1,0 +1,113 @@
+.featured-cards {
+  position: absolute;
+  inset: 24px 95px auto;
+  height: 286px;
+  display: grid;
+}
+.featured-page {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(5, 258px);
+  gap: 22px;
+}
+.featured-page button { cursor: pointer; }
+.featured-page[inert] { visibility: hidden; }
+.featured-page.sliding-out { visibility: visible; }
+.featured-cards:has(.sliding-out) { overflow: hidden; }
+
+.featured-face {
+  transition: transform 270ms cubic-bezier(.2,.75,.25,1);
+}
+.featured-face [data-name="Image / independent animation scene"] {
+  mask: var(--art-mask) center / 100% 100% no-repeat;
+}
+.featured-prism {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  transform-origin: center bottom;
+  transition: scale 240ms ease-out;
+}
+.featured-prism::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(112deg, #ff86c2 0px, #ffc276 22px, #fff298 42px,
+    #78efab 64px, #69eafa 85px, #83a3ff 107px, #cea1ff 128px, #ff86c2 148px)
+    var(--spectrum-x, 50%) center / 200% 100% no-repeat;
+  mix-blend-mode: hard-light;
+  mask-image: repeating-conic-gradient(from -30deg, #000 0deg 60deg, #0005 60deg 120deg),
+    radial-gradient(ellipse 76% 82% at var(--light-x,50%) var(--light-y,50%), #000e 7%, #0007 51%, transparent);
+  mask-size: 14px 24.25px, 100% 100%;
+  mask-position: center;
+  mask-repeat: repeat, no-repeat;
+  mask-composite: intersect;
+  opacity: var(--prism-opacity, 0);
+  transition: opacity 180ms ease-out;
+}
+.featured-frame-relief {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: hard-light;
+  opacity: var(--relief-opacity, 0);
+  transition: opacity 180ms ease-out;
+}
+/* Keep idle slot art uncomposited; retain its silhouette while the hover fades. */
+[data-yamato-card-role^="slot-"] [data-name="Image / independent animation scene"] {
+  mask-image: none;
+  transition: mask-image 0s 270ms allow-discrete;
+}
+[data-yamato-card-role^="slot-"] .featured-prism::after,
+[data-yamato-card-role^="slot-"] .featured-frame-relief {
+  display: none;
+  transition: opacity 180ms ease-out, display 180ms allow-discrete;
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-yamato-card-role^="slot-"].tracking-light:hover [data-name="Image / independent animation scene"] {
+    mask-image: var(--art-mask);
+    transition-delay: 0s;
+  }
+  [data-yamato-card-role^="slot-"].tracking-light:hover .featured-prism::after,
+  [data-yamato-card-role^="slot-"].tracking-light:hover .featured-frame-relief {
+    display: block;
+  }
+  @starting-style {
+    [data-yamato-card-role^="slot-"].tracking-light:hover .featured-prism::after,
+    [data-yamato-card-role^="slot-"].tracking-light:hover .featured-frame-relief { opacity: 0; }
+  }
+  [data-yamato-card-role].tracking-light:hover { z-index: 3; }
+  [data-yamato-card-role].tracking-light:hover > .featured-face {
+    --prism-opacity: .66;
+    --relief-opacity: .92;
+    scale: none;
+    transform: perspective(900px) translateY(-4px) scale(1.29) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition-duration: 95ms;
+  }
+  .tracking-light:hover .featured-prism { scale: 1.045; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .featured-face, .featured-face *, .featured-prism::after { transition: none; }
+}
+
+#featured-preview {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 640px;
+  max-width: 100vw;
+  padding: 28px 32px;
+  border: 1px solid #aebaca;
+  border-radius: 12px;
+  box-shadow: 0 24px 100px #000a;
+  color: #f2faff;
+  background: linear-gradient(150deg, #19273b, #0c101c 70%, #321317);
+}
+#featured-preview::backdrop { background: #050913bf; backdrop-filter: blur(7px); }
+#featured-title { margin: 0 35px 18px; text-align: center; font-size: 24px; font-weight: 700; }
+.preview-close { position: absolute; right: 12px; top: 10px; width: 40px; height: 40px; font-size: 30px; cursor: pointer; }
+.preview-art { max-width: 100%; max-height: 380px; margin: auto; }
+.preview-provider-logo { max-width: 180px; max-height: 44px; margin: 16px auto 0; }
+.preview-back { display: block; margin-top: 20px; width: 100%; padding: 12px; color: #fff1eb; border: 1px solid #c27e70; background: #3b171d; border-radius: 6px; cursor: pointer; }
