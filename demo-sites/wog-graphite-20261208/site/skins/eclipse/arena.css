@@ -1,0 +1,544 @@
+/* Celestial arena. Mirrored corners, wings and jewels share one set of SVG dies. */
+.e-scores, #slip, :is([data-page="domestic"],[data-page="european"]) .e-panel {
+  --a-foil:linear-gradient(120deg,#ffc569,#743407 9%,#ffe88f 17%,#fffce1 21%,#de9340 26%,#875025 38%,#fddb86 47%,#fffece 48%,#ab5e20 55%,#ffdd83 70%,#743512 81%,#f8b74e 94%,#fff0b7);
+  --a-type:linear-gradient(#fff 9%,#fff8cc 23%,#ffc05c 49%,#a74c0b 51%,#ffc767 68%,#fffacb 89%,#eda346);
+  --a-strip:linear-gradient(95deg,#0a1c34e8,#13354cfa 29%,#10192bd9 67%,#241439ed);
+  --a-inset:inset 0 1px 1px #fff9, inset 0 -3px 2px #04020ad9, 0 2px 3px #000b;
+  --a-cut:radial-gradient(150% 108% at 50% -5%,#ffffff18 12%,#ffffff04 49%,#11253e08 50%,#03010959 86%,#a9dafe10);
+  --a-pressed:linear-gradient(#fffbc8,#ffcf6c 28%,#fbac47 48%,#d47828 51%,#ffcc5b 92%,#ffc550);
+}
+.e-scores { position:relative; margin-block:clamp(35px,3vw,70px); }
+.e-scores .e-heading {position:relative;gap:1em;padding:0 .4em .95em;margin-bottom:1.6em}
+.e-scores .e-heading::before {
+  content:"";position:absolute;bottom:0;left:0;right:0;height:2px;opacity:.84;
+  background:linear-gradient(90deg,#ffeeaf,#fab543 14%,#765820 25%,#ae8a4944 45%,#b4b8ff66 88%,#ffaa31);
+  box-shadow:0 1px 4px #dda53877;
+}
+.e-scores .e-heading::after {
+  content:"";position:absolute;bottom:-5px;left:13%;height:12px;width:12px;
+  background:conic-gradient(#fff8c6,#ffaa24,#d98827,#fffcd2,#fff);transform:rotate(45deg);
+  box-shadow:0 0 8px 1px #ffde86,0 0 22px 4px #f7812e;
+}
+.e-scores .e-heading h2, #slip h2 {
+  font-weight:900;letter-spacing:-.03em;
+  color:#fff0b3;background:linear-gradient(#fffde6 22%,#fff5cd 45%,#ffbd65 66%,#fff5be 87%);background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 #7d3b0f) drop-shadow(0 0 9px #ffbe433f);
+}
+.e-scores .e-live {
+  border:1px solid #ffd576;color:#fff;letter-spacing:.08em;
+  background:linear-gradient(#f1433e,#a30f2e 50%,#6a0820 52%,#ee3429);
+  box-shadow:var(--a-inset),0 0 14px #ff3f38b5;
+  font-size:clamp(11px,.8vw,18px);padding:.5em .67em;transform:skew(-8deg);
+}
+.e-scores .e-live::before{background:#fff5cb;box-shadow:0 0 9px #fff}
+.e-scores .e-filters {border-bottom:none;margin-inline-start:1.1em;gap:.68em;align-self:center}
+.e-scores .e-filters button,.e-scores .e-heading>a,#slip button:not(.e-gold,[data-close]),#slip [data-name="Amount input"]{
+  border:1px solid #bc8b48b3!important;border-radius:.36em;
+  color:#ffdfa3;background:var(--a-cut),linear-gradient(#274665,#0b1a2b 66%,#253143)!important;
+  box-shadow:var(--a-inset);padding:.5em 1.33em;font-weight:660;transition:filter .16s,box-shadow .16s;
+}
+.e-scores .e-heading>a{padding:.54em 1em}
+.e-scores .e-filters button[aria-pressed=true]::after{display:none}
+.e-scores .e-filters button[aria-pressed=true],#slip button[aria-pressed=true] {
+  color:#312007!important;border-color:#ffe68a!important;background:var(--a-pressed)!important;
+  box-shadow:inset 0 1px 1px white,inset 0 -2px 1px #ab5915,0 2px 3px #000c,0 0 11px #ffa72a66;
+}
+.e-scores .e-filters button:hover,.e-scores .e-heading>a:hover,#slip button:hover{filter:brightness(1.32)}
+.e-scores .e-matches {gap:clamp(18px,1.65vw,35px);align-items:start}
+.a-arena {
+  --a-stone:#00dfff;
+  --a-battle:linear-gradient(180deg,#040819aa 0%,#04081b22 33%,#070e23a6 72%,#041126ea 95%),
+    linear-gradient(90deg,#920820bd,transparent 42%,transparent 60%,#0b63c6ac),url(stadium.png) 50% 45% /cover;
+  isolation:isolate;
+}
+.e-match.a-arena {
+  position:relative;padding:0 clamp(15px,1.4vw,27px);border-radius:16px;
+  background:linear-gradient(#080f20 2%,#101835 88%,#071121) padding-box,var(--a-foil) border-box;
+  box-shadow:inset 0 0 0 3px #2b130b, inset 0 0 0 4px #faba60, inset 0 0 22px #000c,0 4px 0 #5b2d0a,0 7px 0 #160a12,0 13px 20px #000b,-6px -4px 18px #f534332f,6px -4px 18px #04acff45;
+  border:3px solid transparent;
+  transition:box-shadow .24s,transform .32s ease-out;
+}
+.e-match:nth-child(2) {--a-stone:#ff1a55}
+.e-match:nth-child(3) {--a-stone:#b678ff}
+.e-match.a-arena::before{
+  content:"";position:absolute;inset:4px;z-index:-1;pointer-events:none;border-radius:9px;
+  background:linear-gradient(0deg,#060d21 5%,transparent 44%),
+     linear-gradient(90deg,#ee102373 0%,transparent 33%,transparent 67%,#0181ff86) center /100% 100%,
+     var(--a-battle);
+  box-shadow:inset 0 0 24px 4px #000c;
+}
+.e-match.a-arena:nth-child(2)::before{filter:hue-rotate(-14deg) saturate(1.38)}
+.e-match.a-arena:nth-child(3)::before{filter:hue-rotate(19deg) saturate(1.35)}
+.a-arena .a-gild {
+  position:absolute;inset:-3px;z-index:2;border-radius:inherit;pointer-events:none;
+  color:var(--a-stone);
+}
+.a-gild>svg{position:absolute;display:block;width:min(19%,93px);height:auto;filter:drop-shadow(0 2px 1px #220f00b3)}
+.e-match .a-gild>svg{overflow:visible}
+.a-gild>svg:nth-child(1){left:0;top:0}
+.a-gild>svg:nth-child(2){right:0;top:0;transform:scaleX(-1)}
+.a-gild>svg:nth-child(3){left:0;bottom:0;transform:scaleY(-1)}
+.a-gild>svg:nth-child(4){right:0;bottom:0;transform:scale(-1)}
+.a-gild>svg:nth-child(5){top:0;left:50%;width:min(26%,112px);transform:translate(-50%,-43%);filter:drop-shadow(0 0 6px #f9c655aa)}
+.a-gild::after,.a-gild::before{position:absolute;content:"";pointer-events:none}
+.a-gild::after{
+  inset:2px;border-radius:inherit;
+  background:radial-gradient(ellipse at var(--beam-x,50%) var(--beam-y,40%),#fffad853,transparent 47%);
+  mix-blend-mode:screen;opacity:0;transition:opacity .3s;
+}
+.a-lit .a-gild::after{opacity:.65}
+.a-gild::before{top:-1px;width:28%;height:3px;left:13%;opacity:.85;border-radius:50%;
+  background:linear-gradient(90deg,transparent,#fff9de,white,#fff9de,transparent);filter:drop-shadow(0 0 5px #ffda76);
+  animation:a-rim 6s ease-in-out var(--delay) infinite;
+}
+@keyframes a-rim{0%{opacity:0;transform:translateX(-20%) scaleX(.1)}17%,74%{opacity:1}88%,100%{opacity:0;transform:translateX(195%) scaleX(.4)}}
+.e-scores button.e-summary {
+  display:flex;align-items:center;width:100%;font-size:clamp(13px,.91vw,20px);letter-spacing:.015em;
+  font-weight:780;padding:.88em .26em .53em;margin-bottom:0;
+  border-image:linear-gradient(90deg,transparent,#fab95e,#fff6c2,#e8a347,transparent) 1;
+  color:#fff9e6;text-shadow:0 1px 4px #030a18,0 1px 3px #030a18;
+}
+.e-scores .e-summary em{font-weight:780;color:#ffdb95}
+.e-scores .e-summary span+span{color:#fff2bb}
+.e-scores .e-summary span+span::before{content:"";margin-right:.57em;width:.52em;height:.52em;border-radius:50%;background:#fb3449;box-shadow:0 0 0 2px #fa0c1388,0 0 8px 3px #ff274c88}
+.e-scores .e-summary .a-sport-icon{
+  width:clamp(27px,2.24vw,46px);height:auto;aspect-ratio:1;display:block;flex:none;border-radius:50%;
+  background:url(game-orbs.png) 0 center /300% 100% no-repeat;
+  filter:drop-shadow(0 2px 2px #100718) drop-shadow(0 0 5px #ffac3c99);
+  transition:rotate .6s ease-out
+}
+.e-scores [data-sport="농구"] .a-sport-icon{background-position:50% center}
+.e-scores [data-sport="축구"] .a-sport-icon{background-position:100% center}
+@media (prefers-reduced-motion:no-preference){
+  .e-hero:not([data-paused=true])~main .e-summary:hover .a-sport-icon{rotate:42deg}
+}
+.a-duel {
+  position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:26%;
+  font-size:clamp(15px,1.15vw,26px);padding:1.02em 0 .4em;
+}
+.e-scores .e-team {display:flex;align-items:center;justify-content:flex-start;gap:.27em;flex-direction:column;min-width:0;padding:0}
+.e-scores .e-team span {display:block;width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center;
+  font-weight:790;letter-spacing:-.02em;text-shadow:0 2px 2px black,0 0 8px #000,0 1px 7px black;font-size:.92em}
+.e-scores .a-duel .e-team i[aria-hidden]{
+  --a-halo:#ff3444;
+  position:relative;display:grid;place-items:center;
+  width:clamp(70px,6vw,134px);aspect-ratio:1;
+  border:none;border-radius:50%;isolation:isolate;
+  background:radial-gradient(ellipse,#fff7c047 0%,#ffeeb11e 42%,#010618b5 70%);
+  box-shadow:0 0 16px color-mix(in srgb,var(--a-halo) 70%,transparent), inset 0 0 12px #080113;
+  transition:transform .4s cubic-bezier(.17,.72,.2,1);
+}
+.e-scores .a-duel .e-team+.e-team i[aria-hidden]{--a-halo:#279bff}
+.e-team i::before,.e-team i::after{
+  content:"";position:absolute;pointer-events:none;inset:-3%;border-radius:50%;
+  background:conic-gradient(from 10deg,transparent,#fa9d26 12%,#fffdc1 17%,transparent 35%,transparent 47%,#ae501c 57%,#fff5ac 66%,transparent 83%);
+  mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.3px));animation:a-orbit 14s linear infinite;
+}
+.e-team i::after{inset:-7%;background:none;border:1px dashed #ffdb8f82;mask:none;animation:none}
+.e-team+.e-team i::before{animation-direction:reverse}
+.e-team i img{
+  display:block;width:100%;height:100%;object-fit:contain;position:absolute;z-index:1;
+  filter:drop-shadow(0 0 1px #fff8e0) drop-shadow(0 2px 2px #000b) drop-shadow(0 0 6px #ffecab6e)
+}
+.e-team i img:is([src$="kiwoom-heroes.png"],[src$="samsung-lions.png"]){width:119%;height:119%;max-width:none}
+.e-team i img:is([src$="lakers.png"],[src$="knights.png"]){width:110%;height:110%;max-width:none}
+.e-team i img[src$="anyang-jung-kwan-jang.png"]{filter:drop-shadow(0 0 1px white) drop-shadow(0 0 3px #fff1bc) drop-shadow(0 0 5px white)}
+.e-scores .a-duel .e-team{gap:.65em}
+.e-scores [data-sport="농구"] .a-duel{column-gap:36%}
+.e-scores [data-sport="농구"] .e-team strong{font-size:clamp(27px,2.82vw,64px)}
+@media(max-width:760px){
+  .e-scores [data-sport="농구"] .e-team strong{font-size:clamp(26px,7.1vw,41px)}
+}
+@keyframes a-orbit{to{transform:rotate(360deg)}}
+.e-scores .e-team strong {
+  position:absolute;top:42%;right:55%;
+  transform:translateY(-50%);font:900 clamp(34px,3.08vw,68px)/1 PretendardJP,sans-serif;letter-spacing:-.065em;
+  color:#fff;background:linear-gradient(#fff 22%,#fff6cc 46%,#ffb16c 67%,#ffdbb3 90%);background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 #ce5622) drop-shadow(0 3px 0 #661317) drop-shadow(0 0 7px #e60e11);
+}
+.e-scores .e-team+.e-team strong{
+  left:55%;right:auto;background:linear-gradient(#fff 22%,#e8ffff 46%,#5be7ff 67%,#cdffff 93%);background-clip:text;
+  filter:drop-shadow(0 1px 0 #009ff9) drop-shadow(0 3px 0 #094984) drop-shadow(0 0 7px #27b7df);
+}
+.e-scores .e-match .a-duel .a-versus{
+  background:none;
+  position:absolute;left:50%;top:43%;transform:translate(-50%,-50%) rotate(-9deg);line-height:1;
+  font:bold italic clamp(17px,1.48vw,32px) var(--serif);
+  color:#ffdf94;text-shadow:0 2px #814014,0 0 5px black,0 0 10px #fe9300;
+}
+.a-versus::before,.a-versus::after{content:"";position:absolute;left:50%;bottom:110%;height:1.55em;width:1px;background:linear-gradient(transparent,#ffec9e);box-shadow:0 0 8px 1px #ffb63366}
+.a-versus::after{bottom:auto;top:115%;transform:scaleY(-1)}
+.e-scores .e-market {margin:.52em 0 .72em;gap:1em}
+.e-scores .e-market button {position:relative;font-size:clamp(12px,.85vw,19px);padding:.62em .81em;min-height:44px;font-weight:680;}
+.e-scores .e-market b {font-size:1.23em;line-height:1}
+.e-scores .e-market button::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 37%,#fff3c035 46%,#fffff988 50%,#fff4cd20 54%,transparent 63%) 125% 50%/350% 100% no-repeat;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  body:not(:has(.e-hero[data-paused=true])) .e-scores .e-market button:hover::after{
+    transition:background-position .65s cubic-bezier(.24,.31,.46,1);background-position:-25% 50%;
+  }
+}
+.e-scores .e-match summary {padding:.5em .6em 1.24em;color:#dae1f3;font-size:clamp(12px,.8vw,17px)}
+.e-scores .e-match summary span {font-weight:620;color:#ffdb79}
+.e-scores .e-match details p{color:#efd4a1;margin:.42em 0}
+.e-scores .e-match details[open]{padding-bottom:1em}
+.e-scores .e-match details[open] summary {padding-bottom:.73em}
+@media(hover:hover){
+  .e-match.a-arena.a-lit {z-index:3;transform:perspective(910px) rotateY(var(--rise-x)) rotateX(var(--rise-y)) translateY(-5px);
+    box-shadow:inset 0 0 0 3px #2b130b,inset 0 0 0 4px #ffe995,0 4px 0 #92521e,0 8px 0 #160a12,0 20px 30px #000b,-5px -4px 22px #ff42534d,6px -4px 22px #04acff55;}
+  .a-lit .a-duel .e-team i[aria-hidden]{transform:rotate(0deg) scale(1.1) translateY(-3px)!important}
+}
+/* Compact fixtures use the same stadium and metalwork without changing the exported hit boxes. */
+:is([data-page=domestic],[data-page=european]) .stage.e-panel{
+  --skin-pool:#061322d9;
+  --skin-gold:#ffdc82;
+  --skin-mint:#81f5ff;
+  --skin-bar:linear-gradient(100deg,#0d1f2b,#223959 26%,#15233c 64%,#0c1231);
+  --skin-line:#cf9c4969;
+  background:linear-gradient(135deg,#14233def,#050e1ea8 40%,#130f25b5);
+  box-shadow:inset 0 0 0 1px #fff3baad,inset 0 0 0 4px #5d3514, inset 0 0 0 5px #e6b161a3,
+    0 0 25px #ffc44338,0 15px 50px #0009;
+}
+.e-panel :is([data-name="종목 필터"],[data-name="sportBar"]){
+  background:radial-gradient(ellipse at 50% 0%,#227291b8,transparent 70%),linear-gradient(#041022c9,#11091989);
+}
+.e-panel :is([data-name="종목 필터"]>.wog-control,[data-name="sportTab"],[data-name="detailTab"]){
+  border:1px solid #c5914c99;
+  background:var(--a-cut),linear-gradient(145deg,#153956,#0a1024 70%,#1f3e59);
+  box-shadow:var(--a-inset),inset 0 0 6px #5ea4fc44;
+}
+.e-panel :is([data-name="sportTab"],[data-name="종목 필터"]>.wog-control)>div[data-name^="IMAGE ·"] img,
+.e-panel [data-name="sportTab"] img{filter:drop-shadow(0 0 4px #ffdd8b66) drop-shadow(0 2px 2px #020405)}
+.e-panel :is([data-name$=" 경기 수"],[data-name="sportCount"]){
+  box-shadow:inset 0 1px #ffffffc2,0 1px 3px #080816b7;
+  background:linear-gradient(#deffff,#5ce7ff 68%,#7ab6f4)!important;
+}
+.stage.e-panel :is([data-name="종목 필터"]>.wog-control,[data-name="sportTab"],[data-name="detailTab"]):is(:hover,[aria-pressed=true],[data-name$=" · 선택"]:not([aria-pressed=false])),
+.e-panel [data-name="sportList"]>[data-name=li]:first-child>[data-name="sportTab"]:not([aria-pressed=false]),
+.e-panel [data-name=detailTab]:first-child:not([aria-pressed=false]){
+  background:var(--a-cut),linear-gradient(150deg,#793b0c,#bc742b 47%,#713911 74%,#d79236);
+  border:1px solid #ffe497;color:#fff9cb;
+  box-shadow:var(--a-inset),0 0 12px #e58c2d95;
+}
+.e-panel :is([data-name="종목 필터"]>.wog-control,[data-name=sportTab],[data-name=detailTab]) p{text-shadow:0 1px 2px #0008}
+.e-panel :is([data-name="종목 필터"]>.wog-control,[data-name=sportTab]) :is([data-name$=" 경기 수"],[data-name=sportCount]) p{text-shadow:none!important}
+.e-panel [data-name="리그 구분"],.e-panel [data-name="leagueHeader"],.e-panel [data-name="marketGroupHeader"]{
+  background:var(--a-cut),var(--a-strip)!important;
+  border-radius:6px;border-top:1px solid #edcc8982;
+  box-shadow:inset 0 0 0 1px #95e4ff29,inset 0 -1px 3px #041323;
+}
+.e-panel :is([data-name="리그 구분"],[data-name="leagueHeader"],[data-name="marketGroupHeader"]) p {color:#ffe8b5}
+.e-panel [data-name="리그 구분 표시"]{background:#f5c763;box-shadow:0 0 6px #ffbd47}
+.e-panel [data-name="marketGroup"] {background:#07162bc4}
+.e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "].a-arena,.e-panel [data-name="eventCard"].a-arena{
+  border:1px solid transparent;background:
+    linear-gradient(#070d25dc 0%,#090e2180 23%,#060e1d49 29%,#07132ae8 47%,#050d1fea 96%) padding-box,
+    linear-gradient(90deg,#7c172fcc,transparent 50%,#0d669bd6) padding-box,
+    url(stadium.png) 50% 50%/cover padding-box,var(--a-foil) border-box!important;
+  box-shadow:inset 0 0 0 2px #471d085e,inset 0 0 0 3px #f9cd6d52,inset 0 0 15px #06071d;
+}
+.e-panel .a-arena .a-gild{inset:0}
+.e-panel .a-gild>svg:nth-child(-n+4){width:38px}
+.e-panel .a-gild>svg:nth-child(5){width:96px;top:0;transform:translate(-50%,-40%)}
+.e-panel .a-arena:nth-child(odd){--a-stone:#fc2868}
+.e-panel .a-arena [data-name="경기 헤더 구분선"] {background:linear-gradient(90deg,transparent,#ffca7ca1,transparent)}
+.e-panel [data-name="리그별 경기 목록 · 전체"] .a-arena>div:nth-child(5) p,
+.e-panel .a-arena [data-name=scoreRow] [data-name=team]:first-child p{
+  color:#fff4e5;text-shadow:0 1px 3px #230404,0 1px 4px #060619,0 0 10px #f52f38;
+}
+.e-panel [data-name="리그별 경기 목록 · 전체"] .a-arena>div:nth-child(7) p,
+.e-panel .a-arena [data-name=scoreRow] [data-name=team]:last-child p{
+  color:#e1faff;text-shadow:0 1px 3px #02071d,0 1px 5px #061019,0 0 10px #297efe;
+}
+.e-panel .a-arena :is([data-name="scoreBox"] p),.e-panel [data-name="리그별 경기 목록 · 전체"] .a-arena>div:nth-child(6) p{
+  background:var(--a-type)!important;background-clip:text!important;-webkit-text-fill-color:transparent;
+  font:bold italic 26px/1.2 var(--serif);letter-spacing:-.06em;
+  filter:drop-shadow(0 2px 0 #82430c) drop-shadow(0 0 6px #ffb943aa);
+}
+.e-panel [data-name="리그별 경기 목록 · 전체"] .a-arena>div:nth-child(2) p,
+.e-panel [data-name="eventMetaRow"] p {color:#f1ebd9;text-shadow:0 1px 2px black}
+.e-panel .a-arena [data-name=marketOpenButton] p{color:#321400;text-shadow:none}
+.e-panel .a-arena [data-name=marketOpenButton]{background:var(--a-pressed);box-shadow:var(--a-inset),0 0 7px #feb14955}
+.e-panel .a-arena [data-name=primaryMarkets] [data-name="marketRow"]>:not(.wog-control),
+.e-panel [data-name="리그별 경기 목록 · 전체"] .a-arena>[data-name]:not(.wog-control,[data-name$="구분선"]){
+  background:linear-gradient(90deg,#0f172f,#18131f,#0b1629);box-shadow:inset 0 1px 4px #0008,inset 0 0 0 1px #c6b5d250;
+}
+
+/* Copper, sapphire and gold are the three button faces. */
+.e-scores .e-market button[data-picked],.stage.e-panel .wog-control[data-picked],.stage.e-panel .match-markets button{
+  --gem-rgb:61,165,255;
+  --gem-top:#305c94;
+  --gem-base:#0b2344;
+  --gem-rim:#e0bd79;
+  --gem-text:#acf7ff;
+  border:1px solid transparent;border-radius:6px;color:#fff7ec;
+  background:var(--a-cut) padding-box,
+    linear-gradient(175deg,var(--gem-top),var(--gem-base) 80%) padding-box,
+    linear-gradient(120deg,var(--gem-rim),#755936 22%,#fcda8a 42%,#8d6641 68%,#fff5bf) border-box;
+  box-shadow:inset 0 1px 1px #ffffff61,inset 0 -2px 1px #030615bd,inset 0 0 7px #0d061746,0 2px 0 #150f15,0 2px 4px #000a;
+  transition:transform .19s,box-shadow .17s;
+  text-shadow:0 1px 3px #000;
+}
+.e-scores .e-market button[data-picked]:first-child,
+.e-panel [data-name="리그별 경기 목록 · 전체"] .a-arena>[data-picked]:is(:nth-child(8),:has(+ [data-name]:not([data-picked]))),
+.e-panel .a-arena [data-name="marketRow"]>[data-picked]:first-child,
+.e-panel [data-name="marketGroup"] [data-name="marketRow"]>[data-picked]:first-child{
+  --gem-rgb:255,67,72;--gem-top:#902c48;--gem-base:#450e21;--gem-text:#ffdbac;
+}
+.e-panel [data-name="리그별 경기 목록 · 전체"] .a-arena>[data-picked][data-name^="무 ·"],
+.e-panel [data-name="marketRow"]>[data-picked]+[data-picked]:has(+ [data-picked]){
+  --gem-rgb:188,150,229;--gem-top:#483565;--gem-base:#1c1232;--gem-text:#fbdba3;
+}
+.e-scores .e-market button[data-picked] b,
+.e-panel [data-picked] :is(.bg-clip-text,[data-name=oddsValue]) p{color:var(--gem-text);font-weight:810}
+.e-panel .wog-control[data-picked] [data-name=oddsLabel] p,
+.e-panel [data-name="리그별 경기 목록 · 전체"] .a-arena>[data-picked]>:not(.bg-clip-text)>p{color:#fff6ea}
+.e-scores .e-market button[data-picked]:not([data-picked=true]):hover,
+.e-panel .wog-control[data-picked]:not([data-picked=true]):hover,.e-panel .match-markets button:not([aria-pressed=true]):hover{
+  box-shadow:var(--a-inset),inset 0 0 14px rgba(var(--gem-rgb),.45),0 0 13px rgba(var(--gem-rgb),.75);
+  transform:translateY(-1px);border-color:#ffdfa1;filter:brightness(1.2);
+}
+.e-scores .e-market button[data-picked=true],.e-panel [data-picked=true].wog-control,.e-panel .match-markets button[aria-pressed=true]{
+  outline:0!important;
+  border:1px solid #fff7c8!important;
+  background:var(--a-pressed)!important;
+  box-shadow:inset 0 0 5px #fffbca, inset 0 -3px 1px #b0560b,0 0 9px #f7ca4b,0 0 18px #ffa51b60;
+  transform:translateY(-1px);color:#351400!important;text-shadow:none;
+}
+.e-scores .e-market button[data-picked=true] b,.e-panel [data-picked=true].wog-control p{color:#301000!important;text-shadow:none!important}
+.a-spark{position:fixed;z-index:1000;pointer-events:none;width:8px;height:8px;background:#fff7be;box-shadow:0 0 7px 2px #ffd65c;clip-path:polygon(40% 40%,50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%)}
+#slip.e-sheet{
+  background:linear-gradient(#030e20a8,#070e1de8 30%,#080f1ef5 67%,#15112af7),url(stadium.png) center top/auto 50% no-repeat,#0b1024;
+  border-left:3px solid #ffc86b;box-shadow:inset 4px 0 #421d0d,inset 6px 0 #e9bd66,0 0 55px #d4a33245;
+}
+#slip .e-sheet-top,#slip [data-name="베팅 요약"]{border-bottom:1px solid #ffc35395;padding-block:10px}
+#slip .e-sheet-top{border-image:var(--a-foil) 1}
+#slip [data-name="아직 선택 내역 없음"]{background:#060819bb;box-shadow:inset 0 0 15px #000c;border:1px solid #f3be6c9c;border-radius:8px;overflow:hidden}
+#slip .slip-list{background:transparent;padding:9px}
+#slip [data-name="아직 선택 내역 없음"]:has(.slip-list)>p{display:none}
+#slip .slip-list button{padding:11px 9px!important;margin-bottom:7px}
+#slip .e-row button {padding:7px 12px!important}
+#slip [data-name="Amount input"]{padding:0}
+#slip .e-links button{padding:13px 0!important}
+#slip .e-gold {background:var(--a-pressed);font-size:18px;box-shadow:var(--a-inset),0 0 22px #ffbd4066}
+#slip [data-name="베팅 요약"]{background:linear-gradient(95deg,#163965,#080e1fb8);padding:18px;border:1px solid #ffc67f90;border-radius:7px}
+@media(max-width:1380px){
+  .e-scores .e-market {gap:.6em}
+  .e-scores .e-market button{padding-inline:.64em}
+  .e-scores .e-match.a-arena{padding-inline:14px}
+}
+@media(max-width:760px){
+  .e-scores .e-heading{gap:.7em;padding:.2em 0 .75em}
+  .e-scores .e-heading>a{font-size:12px;padding:.5em .75em}
+  .e-scores .e-filters{margin:0;gap:6px}
+  .e-scores .e-filters button{flex:1;padding:.56em .5em}
+  .e-scores .e-matches{gap:26px}
+  .e-scores .e-match.a-arena{padding-inline:16px}
+  .e-scores .e-market button{padding-inline:.48em}
+  .e-scores .a-duel .e-team i[aria-hidden]{width:min(18vw,88px)}
+  .e-scores .a-duel{font-size:clamp(14px,4vw,19px)}
+  .e-scores .e-team strong{font-size:clamp(29px,7.5vw,41px)}
+  .e-scores .e-summary{font-size:13px}
+}
+@media(max-width:480px){
+  .e-scores .e-market button{display:grid;justify-items:center;justify-content:stretch;gap:.18em}
+  .e-scores .e-market button span{max-width:100%}
+  .e-panel .a-gild>svg:nth-child(-n+4){width:29px}
+  .stage.e-panel [data-name=oddsButton] p{line-height:12px}
+  .stage.e-panel [data-name=oddsButton] [data-name=oddsLabel]{padding-inline:4px}
+  #slip .e-links button{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.a-gild::before,.a-arena .e-team i::before{animation:none}}
+body:has(.e-hero[data-paused=true]) :is(.a-gild,.a-arena .e-team i)::before{animation-play-state:paused}
+
+.e-scores .a-three-way{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,.52vw,14px)}
+.e-scores .a-three-way button{padding-inline:clamp(5px,.6vw,16px)}
+.e-scores .a-three-way span{display:flex;align-items:center;gap:.3em}
+.e-scores .a-three-way small{font:500 .76em/1.25 PretendardJP,sans-serif;opacity:.9}
+.e-scores .a-three-way button[data-picked]:nth-child(2){
+  --gem-rgb:188,150,229;--gem-top:#584476;--gem-base:#221338;--gem-text:#ffedbb;
+}
+@media(min-width:1051px) and (max-width:1200px){
+  .e-scores .a-three-way{grid-template-columns:1fr 1.25fr 1fr}
+  .e-scores .a-three-way button{padding-inline:5px;gap:.14em}
+}
+@media(max-width:410px){
+  .e-scores .e-summary span:first-child{gap:.36em}
+  .e-scores .e-summary em{padding-left:.42em}
+  .e-scores button.e-summary{font-size:12px}
+}
+
+/* Quieter corner engravings for the two non-interactive rankings. */
+.e-ranks .a-trim{position:absolute;inset:-2px;pointer-events:none;color:#55e5e9}
+.e-ranks>div+div .a-trim{color:#ffa05e}
+.a-trim>svg{position:absolute;width:clamp(30px,3.8vw,79px);height:auto;overflow:visible;filter:drop-shadow(0 1px 2px #361203);opacity:.92}
+.a-trim>svg:first-child{left:0;top:0}
+.a-trim>svg:nth-child(2){right:0;top:0;transform:scaleX(-1)}
+.a-trim>svg:nth-child(3){left:0;bottom:0;transform:scaleY(-1)}
+.a-trim>svg:nth-child(4){right:0;bottom:0;transform:scale(-1)}
+.a-trim>svg:nth-child(5){top:0;left:50%;width:clamp(68px,7vw,130px);transform:translate(-50%,-46%)}
+.a-trim::before{content:"";position:absolute;width:58%;left:21%;height:2px;top:.5px;background:linear-gradient(90deg,transparent,#ffc55a 25%,#fff5bb,#ffc55a 75%,transparent);box-shadow:0 0 10px #ffc16d77}
+@media(max-width:760px){
+  .e-ranks .e-heading{padding-inline:6px}
+  .e-ranks .a-trim>svg:nth-child(-n+4){width:26px}
+}
+
+/* The two archive panels share a gilt rail. Keep all artwork outside the scrollable rows. */
+[data-page=board] .stage.e-panel,[data-page=results] .stage.e-panel{
+  --skin-gold:#ffe391;--skin-mint:#6be9ff;--skin-line:#ffd58244;
+  --archive-scene:url(sanctuary.png);
+  --archive-foil:linear-gradient(112deg,#fff7b2 2%,#b7651e 9%,#ffce74 25%,#fff7d6 30%,#94511c 47%,#ffec8d 68%,#8c4819 81%,#fff3af);
+  --archive-gold:linear-gradient(175deg,#fffbd2 0%,#ffdf94 23%,#f0b257 48%,#d8842b 50%,#f6ad48 65%,#ffe391 100%);
+  --archive-glass:radial-gradient(128% 116% at 50% -12%,#ffffff30,transparent 51%,#01032236 52%,#02041b11 85%,#ffbc5522);
+  --archive-sapphire:linear-gradient(168deg,#245373,#0d2345 55%,#0b172a);
+  --archive-depth:inset 0 1px 1px #ffffe0b5,inset 0 -2px 2px #0009,0 2px 3px #02000dbd;
+  box-shadow:0 0 0 1px #7c450c, 0 0 24px #ffc55945,0 18px 42px #000a;
+  background:#050c21;
+  scrollbar-color:#f6c666 #0b1428;
+
+  &>[data-node-id]::before,&>[data-node-id]::after{
+    content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:12px;
+  }
+  &>[data-node-id]::before{
+    box-shadow:inset 0 0 0 1px #fff3ac,inset 0 0 0 3px #774014,inset 0 0 0 4px #ffdc86b0,inset 0 0 18px #000b;
+  }
+  &>[data-node-id]::after{
+    background:url(regalia-frame.png) left top,url(regalia-frame.png) right top,
+               url(regalia-frame.png) left bottom,url(regalia-frame.png) right bottom;
+    background-repeat:no-repeat;background-size:460px 205px;
+    mask-image:radial-gradient(ellipse 90px 63px at 0 0,#000 47%,transparent),
+               radial-gradient(ellipse 90px 63px at 100% 0,#000 47%,transparent),
+               radial-gradient(ellipse 90px 63px at 0 100%,#000 47%,transparent),
+               radial-gradient(ellipse 90px 63px at 100% 100%,#000 47%,transparent);
+  }
+  & :is([data-name="검색 및 게시글 수"],[data-name="경기결과 유형 탭"]){
+    background:linear-gradient(90deg,#081025d9,#0d13254f 38%,#0a0c2844 62%,#0c1028ed),
+               var(--archive-scene) center 53%/cover;
+    box-shadow:inset 0 -2px 0 #efbe71,inset 0 -8px 14px #03061aaa;
+  }
+  & :is([data-name="검색 및 게시글 수"],[data-name="경기결과 유형 탭"])::before{
+    content:"";position:absolute;inset:0;background:url(regalia-frame.png) center bottom / 720px auto no-repeat;
+    mask-image:linear-gradient(90deg,transparent 27%,#000 42% 58%,transparent 73%);
+    pointer-events:none;filter:drop-shadow(0 -1px 5px #fff8bc70);
+  }
+  & [data-name="제목 검색"]{
+    border:1px solid #ffe0a1b0;
+    background:linear-gradient(165deg,#01030f,#11172ada);
+    box-shadow:inset 1px 3px 6px #000b,0 1px 2px #ffdc7b75;
+  }
+  & [data-name="제목 검색"]:focus-within{box-shadow:inset 0 1px 3px #0009,0 0 14px #ffd662a6}
+  & [data-name="제목 검색"] input::placeholder{color:#d9ccbb}
+  & [data-name="검색 및 게시글 수"]>div:last-child p{color:#ffe5af;text-shadow:0 1px 4px #000}
+  & [data-name="표 헤더"]{
+    --skin-bar:var(--archive-glass),linear-gradient(100deg,#143052,#0c1a32 22%,#383050 49%,#121932 73%,#173352);
+    background:var(--skin-bar);
+    box-shadow:inset 0 4px 7px #ffffff18,inset 0 -2px 3px #000b;
+  }
+  & [data-name="표 헤더"] p{color:#ffdf9e;text-shadow:0 1px 3px #000;font-weight:750}
+  & [data-name="표 헤더"] [data-name$="구분선"],& [data-name="하단 바 구분선"]{background:var(--archive-foil)}
+  & :is([data-name="페이지 이동 및 글쓰기"],[data-name="페이지 이동"]){
+    background:linear-gradient(180deg,#09152bbd,#100a20dc),var(--archive-scene) center 74%/cover;
+    box-shadow:0 -5px 11px #02051c80;
+  }
+  & :is([data-name="페이지 1–10"],[data-name="경기결과 유형"])>.wog-control{
+    background:var(--archive-glass),var(--archive-sapphire);border:1px solid #f5c27c99;
+    box-shadow:var(--archive-depth);transition:filter .16s,box-shadow .16s;
+  }
+  & :is([data-name="페이지 1–10"],[data-name="경기결과 유형"])>.wog-control p{color:#fff1d4;text-shadow:0 1px 2px #000}
+  & [data-name="글쓰기 버튼"],& [data-name="페이지 1–10"]>.wog-control[aria-current=page],
+  & [data-name="경기결과 유형"]>.wog-control:is([aria-pressed=true],[data-name$=" · 선택"]:not([aria-pressed=false])){
+    background:var(--archive-gold);border:1px solid #ffefb1;
+    box-shadow:inset 0 1px #fffedf,inset 0 -2px 1px #a55b0b,0 2px 3px #040718,0 0 12px #ffb74488;
+  }
+  & [data-name="글쓰기 버튼"] p,& [data-name="페이지 1–10"]>.wog-control[aria-current=page] p,
+  & [data-name="경기결과 유형"]>.wog-control:is([aria-pressed=true],[data-name$=" · 선택"]:not([aria-pressed=false])) p{
+    color:#2e1502;text-shadow:0 1px #ffdf97;font-weight:860;
+  }
+  & [data-name="글쓰기 버튼"]:hover,& :is([data-name="페이지 1–10"],[data-name="경기결과 유형"])>.wog-control:hover{
+    filter:brightness(1.26);border-color:#ffe99c;box-shadow:var(--archive-depth),0 0 14px #fbc35499;
+  }
+  & :is([data-name="SCROLL · 경기결과 목록"],[data-name="SCROLL · 게시글 목록"]){
+    background:linear-gradient(#070919bf,#040819de),var(--archive-scene) center /cover;
+    scrollbar-color:#e5b767 #10132d;
+  }
+  & [data-name="행 구분선"]{background:linear-gradient(90deg,#f4ad4399,#fea93c45 22%,#84d9e839 55%,#e6ac5b73)}
+  & [data-name^="SCROLL · "]>.wog-control{
+    background:linear-gradient(180deg,#26396333,transparent 62%,#04030c26);
+    box-shadow:inset 0 1px 1px #daeaff0d;
+  }
+  & [data-name^="SCROLL · "]>.wog-control:nth-child(even){background-color:#1120446b}
+  & [data-name="SCROLL · 게시글 목록"]>[data-name^="고정 공지"]{
+    background:linear-gradient(180deg,#ffdbff10,transparent 33%,#14030c22),
+               linear-gradient(90deg,#6b213dce,#2b10278a 23%,#080b2480 64%,#2c2135cd);
+  }
+  & [data-name="SCROLL · 게시글 목록"]>[data-name^="고정 공지"]>div:nth-child(4) p{
+    color:#fff3de;text-shadow:0 1px 3px #150106;font-weight:710;
+  }
+  & [data-name="고정 공지 표시"]{height:100%;background:var(--archive-gold);box-shadow:0 0 12px 3px #e3722e85}
+  & [data-name$=" 배지"]{
+    background:var(--archive-glass),linear-gradient(#3c367f,#1f1447 79%,#482f76);
+    border:1px solid #b7aefe80;box-shadow:var(--archive-depth);
+  }
+  & [data-name$=" 배지"] p{color:#e8dbff;text-shadow:0 1px 3px #000}
+  & [data-name="관리자 배지"]{background:var(--archive-glass),var(--archive-sapphire);border-color:#81ddffb5}
+  & [data-name="관리자 배지"] p{color:#aff6ff}
+  & [data-name="BET 배지"]{background:var(--archive-glass),linear-gradient(#009982,#06403b);border-color:#6cffd7a8}
+  & [data-name="BET 배지"] p{color:#b5fff4}
+  & [data-name="공지 배지"]{
+    background:var(--archive-glass),linear-gradient(#ef5263,#b80d35 50%,#55091b 95%);border-color:#fed287;
+    box-shadow:var(--archive-depth),0 0 8px #f3194977;
+  }
+  & [data-name="공지 배지"] p{color:#fff3c4;font-weight:820}
+  & [data-name="SCROLL · 경기결과 목록"]>.wog-control>.border{
+    background:var(--archive-glass),linear-gradient(165deg,#273c5c,#0d1730 80%);
+    border:1px solid #8691c663;box-shadow:inset 0 1px 1px #dbeaff42,inset 0 -2px 2px #0304178c,0 1px 2px #0009;
+  }
+  & [data-name="SCROLL · 경기결과 목록"]>.wog-control>[data-name^="무 ·"]{
+    background:var(--archive-glass),linear-gradient(#312952,#120e24 88%);
+  }
+  & [data-name="SCROLL · 경기결과 목록"]>.wog-control>[data-name*="적중"]{
+    background:linear-gradient(115deg,#fffcda17,transparent 12% 68%,#fffbe22b 77%,transparent 86%),
+      var(--archive-glass),linear-gradient(170deg,#0ca8a7,#065968 66%,#073447);
+    box-shadow:inset 0 1px 1px #94fff4a8,inset 0 -2px 1px #062029b0,0 0 6px #0bffeb35;
+    border-color:#ffde8e;
+  }
+  & [data-name="SCROLL · 경기결과 목록"] [data-name*="적중"] p{color:#fffde6;text-shadow:0 1px 2px #020d24}
+  & [data-name="SCROLL · 경기결과 목록"]>.wog-control>div:nth-last-child(2) p{
+    color:#ffd076;font-weight:860;text-shadow:0 1px 2px #05051e,0 0 6px #ff9c364a;
+  }
+  & [data-name^="SCROLL · "]>.wog-control:is(:hover,:focus-visible){
+    box-shadow:inset 0 1px 0 #ffdd9f,inset 0 -2px 0 #fbc167,inset 0 0 26px #ffb3455e;
+    background-color:#472132cc;
+  }
+  @media(min-width:1100px){
+    & :is([data-name="제목 검색"],[data-name="경기결과 유형"]){left:76px}
+    & [data-name="검색 및 게시글 수"]>div:last-child{margin-left:-51px}
+    & [data-name="글쓰기 버튼"]{left:auto;right:76px}
+  }
+  @media(max-width:1099px){
+    &>[data-node-id]::after{
+      background-size:210px 93px;
+      mask-image:radial-gradient(ellipse 45px 29px at 0 0,#000 38%,transparent),
+        radial-gradient(ellipse 45px 29px at 100% 0,#000 38%,transparent),
+        radial-gradient(ellipse 64px 20px at 0 100%,#000 38%,transparent),
+        radial-gradient(ellipse 64px 20px at 100% 100%,#000 38%,transparent);
+    }
+    & :is([data-name="경기결과 유형 탭"],[data-name="검색 및 게시글 수"])::before{display:none}
+    & [data-name="SCROLL · 경기결과 목록"]>.wog-control [data-name^="무 ·"]::before{color:#fff9d9}
+    & [data-name="SCROLL · 게시글 목록"]>.wog-control>div:nth-last-child(-n+2) p{color:#c1c7df}
+  }
+  @media(max-width:365px){
+    & [data-name="SCROLL · 경기결과 목록"]>.wog-control>div:nth-child(5){left:119px}
+    & [data-name="SCROLL · 경기결과 목록"]>.wog-control>[data-name$=" · 경기 유형"]{left:150px;width:44px}
+  }
+}
+[data-page=results] .stage.e-panel{--archive-scene:url(stadium.png)}
+@media(min-width:1100px) and (prefers-reduced-motion:no-preference){
+  :is([data-page=board],[data-page=results]):not(:has(.e-hero[data-paused=true])) .stage.e-panel :is([data-name="검색 및 게시글 수"],[data-name="경기결과 유형 탭"])::before{
+    animation:a-crown 3.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes a-crown{to{filter:brightness(1.19) drop-shadow(0 0 11px #ffb11dbd)}}

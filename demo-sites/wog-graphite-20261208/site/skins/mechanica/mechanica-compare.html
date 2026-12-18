@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>배너 · 메인메뉴 최적화 비교 | WOG · Mechanica</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="machine.css">
+  <link rel="stylesheet" href="gallery-compare.css?v=71d883a5afe9">
+  <script defer src="engine.js?v=391389a8c15c"></script>
+  <script defer src="portals.js?v=3d853b4a4d90"></script>
+</head>
+<body class="mechanisms">
+  <header><nav>
+    <a href="index.html"><img src="mark.svg" alt="WOG"></a>
+    <b>MECHANICA</b>
+    <a href="gallery-compare.html" class="home">하단 카드 비교</a>
+    <a href="index.html" class="home">메카니카 홈 ↗</a>
+  </nav></header>
+  <main>
+    <div class="summary">
+      <h1>배너 · 메인메뉴 최적화 비교</h1>
+      <div class="metric">전체 삼각형 <span id="triangles"></span></div>
+      <div class="metric">웹 파일 <span id="bytes"></span></div>
+    </div>
+    <div class="tools">
+      <div role="group" aria-label="모델 선택" id="models">
+        <button aria-pressed="true">전체</button><button>상단 배너</button><button>스포츠</button><button>인플레이</button><button>E스포츠</button><button>카지노</button><button>슬롯</button><button>미니게임</button>
+      </div>
+      <div role="group" aria-label="비교 방법" id="modes">
+        <button aria-pressed="true">나란히 보기</button><button>겹쳐 보기</button>
+      </div>
+    </div>
+    <div class="e-portals" id="gallery-compare" data-render="loading"></div>
+    <p class="status" role="status">두 버전을 불러오는 중입니다.</p>
+    <p class="error" role="alert">3D 장면을 불러오지 못했습니다. WebGL 2 지원 여부를 확인하고 새로고침해 주세요.</p>
+    <div class="transport">
+      <button id="play" aria-label="일시정지">Ⅱ</button>
+      <output id="time" for="timeline">0.00</output>
+      <input id="timeline" type="range" aria-label="재생 시점" min="0" max="120" value="0" step=".01">
+      <span>120초</span>
+      <button id="reset">처음으로</button>
+    </div>
+    <p class="guide">두 버전은 같은 시점과 조명으로 움직입니다. <span id="hint">카드를 선택하면 확대됩니다.</span></p>
+  </main>
+  <template id="pair">
+    <article class="e-art">
+      <h2></h2>
+      <div class="frames">
+        <div class="mc-bed before"><b>최적화 전</b></div>
+        <div class="mc-bed after"><b>최적화 후</b></div>
+        <input class="wipe" type="range" min="0" max="100" value="50">
+      </div>
+      <div class="readout"></div>
+    </article>
+  </template>
+</body>
+</html>

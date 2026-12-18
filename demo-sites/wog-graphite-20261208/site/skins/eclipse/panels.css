@@ -1,0 +1,434 @@
+.stage.e-panel {
+  --frame-height: max(810px, calc(100svh - 112px));
+  --skin-line: rgba(158, 208, 198, .16);
+  --skin-gold: #edd19b;
+  --skin-mint: #88dfcd;
+  --skin-pool: #0a1b1c;
+  --skin-bar: linear-gradient(110deg,#153536,#102727 62%,#122b2b);
+  --skin-button: linear-gradient(155deg,#1b3839,#142e30);
+  width: min(100%,1244px);
+  height: calc(var(--frame-height) - 113px);
+  margin: 0 auto 48px;
+  border-radius: 15px;
+  overflow: auto hidden;
+  background: linear-gradient(135deg,#112c2cde,#071618ee 68%);
+  box-shadow: inset 0 0 0 1px #dfbe7a4d, 0 22px 65px #0004;
+  font-variant-numeric: proportional-nums;
+  scrollbar-width: thin;
+  scrollbar-color: #ae9665 #0c2525;
+}
+body[data-page] .stage.e-panel > [data-node-id] {
+  height:100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  background: transparent !important;
+  border-color: transparent;
+  box-shadow: none !important;
+}
+.e-panel > [data-name="SCROLL · center-content"] { width:1244px !important; overflow:hidden !important }
+.e-panel [data-name="mx-auto"] { top:0 !important;left:0 !important }
+.e-panel :is([data-name="section-card"], [data-name="스포츠 목록 패널"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent;
+}
+.e-panel :is([data-name=panel],[data-name="detailPanel"],[data-name="detailTabs"],[data-name=detailTab],[data-name=marketGroup]){
+  background: var(--skin-pool);
+  border-color: var(--skin-line);
+  box-shadow: none;
+}
+.e-panel [data-name="panel"] { border-radius:10px }
+.e-panel div.inset-0.pointer-events-none:not([data-name]),
+.e-panel [data-name^="Header texture"] { display:none }
+.e-panel .border { border-color:var(--skin-line);box-shadow:none }
+.e-panel .wog-control {
+  transition:background-color .15s, border-color .15s, box-shadow .15s;
+}
+.e-panel .wog-control:hover { filter:none; border-color:#d5bc84a1 }
+.e-panel .wog-control:focus-visible { outline:2px solid var(--skin-mint);outline-offset:-2px }
+.e-panel .bg-clip-text,.e-panel .bg-clip-text>p {background:none !important;color:var(--skin-gold);text-shadow:none}
+.e-panel :is([data-name="종목 필터"],[data-name="sportBar"],[data-name="검색 및 게시글 수"],[data-name="경기결과 유형 탭"]) {
+  border-color:transparent;
+  background:linear-gradient(105deg,#163536,#0e252644 65%);
+}
+.e-panel :is([data-name="종목 필터"],[data-name="경기결과 유형"],[data-name="페이지 1–10"]) > .wog-control,
+.e-panel :is([data-name=sportTab],[data-name=detailTab]) {
+  background:#071c1e90;
+  border-radius:7px;
+  filter:none;
+}
+@scope (.e-content) {
+.e-panel :is([data-name="종목 필터"],[data-name="sportList"]) {
+  display:flex; align-items:center; gap:7px; padding-inline:10px; width:100%; left:0;
+}
+.e-panel :is([data-name="종목 필터"]>.wog-control,[data-name=sportList]>[data-name=li]) {
+  position:relative; inset:auto; flex:1; min-width:0;
+}
+.e-panel [data-name=sportTab] {width:100%}
+.e-panel :is([data-name=sportTab],[data-name="종목 필터"]>.wog-control)>div:not(.inset-0) {left:50%;translate:-50% 0;transform:none}
+.e-panel [data-name="종목 필터"]>.wog-control>div:not([data-name]):has(>p) {top:56px}
+@media(min-width:1240px) {
+  .e-panel [data-name="종목 필터"]>.wog-control {display:flex;align-items:center;justify-content:center;gap:12px;height:60px}
+  .e-panel [data-name="종목 필터"]>.wog-control>div:not(.inset-0) {position:static;translate:none;width:auto}
+  .e-panel [data-name="종목 필터"]>.wog-control>div[data-name^="IMAGE ·"] {position:relative;inset:auto;width:26px;height:26px}
+  .e-panel [data-name="종목 필터"]>.wog-control>div:not([data-name]) p {font-size:15px;font-weight:600}
+  .e-panel [data-name="종목 필터"]>.wog-control>[data-name$=" 경기 수"] {order:2;min-width:28px;display:grid;place-items:center;height:20px;border-radius:6px}
+  .e-panel [data-name="종목 필터"] [data-name$=" 경기 수"]>div {position:static;translate:none;transform:none}
+}
+}
+.e-panel [data-name="종목 필터"]>.wog-control[aria-pressed=false],
+.e-panel [data-name="경기결과 유형"]>.wog-control[aria-pressed=false] { filter:none }
+.e-panel :is([data-name$=" 경기 수"],[data-name="sportCount"]) {
+  background:#a1e4d9 !important; border:0;
+}
+.e-panel :is([data-name$=" 경기 수"],[data-name="sportCount"]) p { color:#102c2d }
+.e-panel :is([data-name="리그 구분"],[data-name="leagueHeader"],[data-name="marketGroupHeader"],[data-name="header"],[data-name="표 헤더"]) {
+  background:var(--skin-bar) !important;
+  border-color:transparent;
+  box-shadow:none;
+}
+.e-panel :is([data-name="표 헤더"], [data-name="marketGroupHeader"], [data-name="리그 구분"]) p {
+  color:#c6e0db;
+  font-weight:600;
+}
+.e-panel :is([data-name="리그 구분 표시"],[data-name="고정 공지 표시"]) {background:#d6b77c}
+.e-panel :is([data-name="리그 구분"],[data-name="leagueHeader"]) {border-radius:5px}
+.e-panel :is([data-name$="구분선"],[data-name="Metadata separator"]) {background:var(--skin-line)}
+.e-panel [data-name="Selected tab underline"] {display:none}
+.e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "],
+.e-panel [data-name="eventCard"] {
+  border-radius:10px;
+  background:linear-gradient(147deg,#143132 0%,#102526 31%,#0b2021 90%) !important;
+  box-shadow:0 5px 13px #0002;
+}
+.e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "] > [data-name]:not(.wog-control,[data-name$="구분선"]),
+.e-panel [data-name="marketRow"] > :not(.wog-control) {background:#06171899}
+.e-panel :is([data-name="oddsValue"],[data-name="scoreSeparator"],[data-name="leagueName"]) p,
+.e-panel [data-picked] .bg-clip-text>p { color:var(--skin-gold) }
+.e-panel [data-name="marketOpenButton"], .e-panel [data-name="글쓰기 버튼"] {
+  background:linear-gradient(120deg,#f8e0ae,#d7b578);border-color:#f9e7be;
+}
+.e-panel [data-name="글쓰기 버튼"] p {color:#102525}
+.e-panel :is([data-picked],.match-markets button,[data-name="SCROLL · 경기결과 목록"]>.wog-control>.border) {
+  background:var(--skin-button);
+  border-color:#98ccbe20;
+  border-radius:5px;
+}
+.e-panel .match-markets section {border-color:var(--skin-line);background:#122d2e;color:var(--skin-gold)}
+.e-panel [data-name="scoreRow"]:hover p {color:var(--skin-mint)}
+.e-panel :is([data-picked],.match-markets button,[data-name="sportTab"],[data-name="detailTab"],[data-name="종목 필터"]>.wog-control,[data-name="경기결과 유형"]>.wog-control,[data-name="페이지 1–10"]>.wog-control):hover {
+  border-color:#b5e1d3a1;
+  background:#204643;
+}
+.e-panel :is([data-picked=true],.match-markets button[aria-pressed=true],[aria-pressed=true].changed-selection,[data-name$=" · 선택"]:not([aria-pressed=false],[aria-current=false]),[data-name="sportList"]>[data-name=li]:first-child>[data-name="sportTab"]:not([aria-pressed=false]),[data-name=detailTab]:first-child:not([aria-pressed=false]),.page-on[aria-current=page]) {
+  outline:none !important;
+  box-shadow:inset 0 0 0 1px #eed29d90;
+  border-color:transparent;
+  background:linear-gradient(125deg,#604f314f,#ad884839);
+}
+.e-panel :is([aria-pressed=true],.page-on[aria-current=page]) p {color:#fae2b5}
+.e-panel [data-name="SCROLL · 경기결과 목록"]>.wog-control>[data-name*="적중"] {
+  background:linear-gradient(120deg,#275f53,#1a4840);
+  border-color:#6ad2bd99;
+}
+.e-panel [data-name="SCROLL · 경기결과 목록"] [data-name*="적중"] p {color:#e4fff6}
+.e-panel [data-name$=" · 경기 유형"] p {color:#d6efea}
+
+/* The masthead supplies the title and home link for both lists. */
+.e-panel [data-name="페이지 제목"] {display:none}
+.e-panel [data-name="페이지 1–10"] [aria-current="false"] p {color:#c6dfd7}
+.e-panel :is([data-name="검색 및 게시글 수"],[data-name="경기결과 유형 탭"],[data-name="표 헤더"],[data-name="SCROLL · 경기결과 목록"],[data-name="SCROLL · 게시글 목록"]) {
+  translate:0 -48px;
+}
+.e-panel :is([data-name="SCROLL · 경기결과 목록"],[data-name="SCROLL · 게시글 목록"]) {
+  height:calc(var(--base-height) + var(--frame-height) - 893px) !important;
+  background:#08191980;
+}
+.e-panel [data-name="제목 검색"] {border-radius:8px;background:#071819c9}
+.e-panel [data-name="제목 검색"]:focus-within {border-color:var(--skin-gold)}
+.e-panel [data-name="제목 검색"] input {outline:none}
+.e-panel [data-name="경기결과 유형"] {border:0}
+.e-panel :is([data-name="페이지 이동 및 글쓰기"],[data-name="페이지 이동"]) {background:#0c2121}
+.e-panel :is([data-name="SCROLL · 경기결과 목록"],[data-name="SCROLL · 게시글 목록"])>.wog-control {background:transparent}
+.e-panel [data-name="SCROLL · 게시글 목록"]>[data-name^="고정 공지"] {background:#ceb16e0a}
+.e-panel [data-name$=" 배지"] {background:#152f31;border-color:#71bcab55}
+.e-panel [data-name$=" 배지"] p {color:var(--skin-mint)}
+.e-panel [data-name="공지 배지"] {background:#ffdc9c15;border-color:#e2bc784f}
+.e-panel [data-name="공지 배지"] p {color:var(--skin-gold)}
+.e-panel :is([data-name="SCROLL · 경기결과 목록"],[data-name="SCROLL · 게시글 목록"])>.wog-control:hover {background:#316a6138}
+.e-panel [data-name="SCROLL · 게시글 목록"]>.wog-control>div:has(>p):nth-child(3) {
+  max-width:765px; overflow:clip; overflow-clip-margin:2px; text-overflow:ellipsis;
+}
+
+.e-panel :is([data-name=oddsValue],[data-name=marketOpenButton],[data-name=startTime],[data-name=marketGroupHeader],[data-name=sportCount],[data-name=detailTab]) p {white-space:nowrap}
+.e-panel [data-name=headerTop] [data-name=title] { display:flex; align-items:center; gap:6px; width:460px }
+.e-panel [data-name=headerTop] [data-name=title]>div {position:static;transform:none;translate:none;width:auto;white-space:nowrap}
+.e-panel [data-name=oddsValue] p {font-weight:700}
+.e-panel [data-name=oddsLabel] p {white-space:nowrap;text-overflow:ellipsis;overflow:clip;overflow-clip-margin:2px}
+.e-panel [data-name=marketOpenButton] p {color:#0d2120}
+.e-panel [data-name="SCROLL · marketList"] .match-markets button {color:#e9f4ee}
+
+@scope (.e-content) {
+/* Preserve the exported desktop geometry. Smaller screens switch to single-column matches. */
+@media (min-width:1100px) and (max-width:1383px) {
+  .stage.e-panel {zoom:calc(90vw / 1244px)}
+}
+@media (max-width:1239px) {
+  [data-page=domestic] .e-panel {max-width:636px}
+  [data-page=domestic] .e-panel > [data-node-id] {width:636px !important}
+  .e-panel [data-name="스포츠 목록 패널"] {width:618px !important}
+  .e-panel :is([data-name="SCROLL · 국내형 리그 및 경기 목록"],[data-name="종목 필터"]) {width:616px !important}
+  .e-panel [data-name="리그별 경기 목록 · 전체"],
+  .e-panel [data-name="리그별 경기 목록 · 전체"]>div {
+    display:grid; gap:10px; height:auto !important; width:596px !important;
+  }
+  .e-panel [data-name="리그별 경기 목록 · 전체"] {padding-bottom:10px}
+  .e-panel [data-name="리그별 경기 목록 · 전체"]>div,
+  .e-panel [data-name="리그별 경기 목록 · 전체"]>div>div {
+    position:relative !important;left:0 !important;top:0 !important;
+  }
+  .e-panel [data-name="리그 구분"] {display:flex;align-items:center;gap:12px;width:100%;padding:0 12px}
+  .e-panel [data-name="리그 구분"]>div {position:static;transform:none;translate:none;width:auto}
+  .e-panel [data-name="리그 구분"] [data-name="리그 구분 표시"] {width:2px}
+  .e-panel [data-name="리그 구분"]>div:nth-last-child(2) {display:none}
+  [data-page=european] .stage.e-panel {height:auto;max-width:627px}
+  body[data-page=european] .stage.e-panel>div,
+  [data-page=european] .e-panel :is([data-name=mx-auto],[data-name=min-h-0],[data-name=layoutShell],[data-name=section-card],[data-name=layoutGrid]) {
+    width:627px !important; height:auto !important; position:relative !important;inset:auto !important;
+  }
+  [data-page=european] .e-panel [data-name=layoutGrid] {
+    display:flex;flex-direction:column-reverse;gap:12px;padding:8px;
+  }
+  [data-page=european] .e-panel [data-name=layoutGrid]>[data-name=panel] { position:relative !important;inset:auto !important}
+}
+@media (max-width:1099px) {
+  :is([data-page=board],[data-page=results]) .e-panel > [data-node-id],
+  :is([data-page=board],[data-page=results]) .e-panel > [data-node-id]>[data-name],
+  .e-panel :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>.wog-control { width:100% !important }
+  .e-panel [data-name="표 헤더"] {display:none}
+  .e-panel [data-name="SCROLL · 게시글 목록"] {top:111px;height:calc(var(--base-height) + var(--frame-height) - 845px) !important}
+  .e-panel [data-name="SCROLL · 경기결과 목록"] {top:125px;height:calc(var(--base-height) + var(--frame-height) - 853px) !important}
+  .e-panel [data-name="페이지 1–10"] {left:50%;transform:translateX(-50%)}
+  .e-panel [data-name="검색 및 게시글 수"]>div:last-child {left:calc(100% - 16px)}
+  .e-panel [data-name="글쓰기 버튼"] {left:auto;right:15px}
+  .e-panel [data-name="SCROLL · 게시글 목록"]>.wog-control {height:67px}
+  .e-panel [data-name="SCROLL · 게시글 목록"]>.wog-control>div:has(>p):nth-child(3),
+  .e-panel [data-name="SCROLL · 게시글 목록"]>[data-name^="고정 공지"]>div:nth-child(4) {left:95px;top:21px;width:calc(100% - 108px);overflow:hidden}
+  .e-panel [data-name="SCROLL · 게시글 목록"]>.wog-control>div:has(>p):nth-child(2) {left:47px;top:21px}
+  .e-panel [data-name="SCROLL · 게시글 목록"]>.wog-control>div:nth-last-child(2) {left:95px;top:45px;color:#a1bdb8}
+  .e-panel [data-name="SCROLL · 게시글 목록"]>.wog-control>div:last-child {left:calc(100% - 60px);top:45px;color:#a1bdb8}
+  .e-panel [data-name="SCROLL · 게시글 목록"] [data-name="공지 배지"] {left:17px !important;width:58px !important;top:10px !important}
+  .e-panel [data-name="SCROLL · 게시글 목록"] :is([data-name="레벨 배지"],[data-name="관리자 배지"]) {left:30px;top:35px}
+  .e-panel [data-name="SCROLL · 게시글 목록"] [data-name="BET 배지"] {left:187px;top:36px}
+  .e-panel [data-name="SCROLL · 게시글 목록"] [data-name="행 구분선"] {top:auto;bottom:0}
+  .e-panel [data-name="SCROLL · 경기결과 목록"]>.wog-control {height:112px}
+  .e-panel [data-name="SCROLL · 경기결과 목록"] [data-name="행 구분선"] {top:auto;bottom:0}
+  .e-panel [data-name="SCROLL · 경기결과 목록"] :is([data-name^="홈 ·"],[data-name^="원정 ·"]) {left:10px;top:38px;width:calc(100% - 83px)}
+  .e-panel [data-name="SCROLL · 경기결과 목록"] [data-name^="원정 ·"] {top:73px}
+  .e-panel [data-name="SCROLL · 경기결과 목록"] :is([data-name^="홈 ·"],[data-name^="원정 ·"]) > div:has(>p) {
+    width:calc(100% - 70px);left:8px;transform:none;translate:0 -50%;text-align:left;
+  }
+  .e-panel [data-name="SCROLL · 경기결과 목록"] [data-name^="홈 ·"]>div:has(>p):nth-child(3),
+  .e-panel [data-name="SCROLL · 경기결과 목록"] [data-name^="원정 ·"]>div:has(>p):nth-child(2) {width:52px;left:auto;right:8px;text-align:right}
+  .e-panel [data-name="SCROLL · 경기결과 목록"] [data-name^="무 ·"] {left:auto;right:10px;top:38px;width:57px;height:67px}
+  .e-panel [data-name="SCROLL · 경기결과 목록"] [data-name^="무 ·"]>div:has(>p) {left:50%;top:50%}
+  .e-panel [data-name="SCROLL · 경기결과 목록"] [data-name^="무 ·"]::before {content:"무";position:absolute;top:4px;left:0;right:0;text-align:center;font-size:11px;color:#92c4bc}
+  .e-panel [data-name="SCROLL · 경기결과 목록"]>.wog-control>div:nth-last-child(2){left:calc(100% - 82px)}
+  .e-panel [data-name="SCROLL · 경기결과 목록"]>.wog-control>div:last-child{left:calc(100% - 30px)}
+}
+@media (max-width:830px) {
+  .e-panel [data-name="페이지 1–10"] {display:flex;align-items:center;justify-content:center;gap:2px;position:relative;left:0;width:100%;padding:0 4px;transform:none}
+  .e-panel [data-name="페이지 1–10"]>.wog-control {position:relative;inset:auto;flex:1;max-width:34px;min-width:0}
+  .e-panel [data-name="페이지 1–10"]>.wog-control:is(:first-child,:last-child) {flex:0 0 36px}
+  .e-panel [data-name="페이지 1–10"]>.wog-control>div:has(>p) {left:50%;font-size:12px}
+  .e-panel [data-name="글쓰기 버튼"] {top:calc(195px - var(--frame-height))}
+  .e-panel [data-name="검색 및 게시글 수"]>div:last-child {display:none}
+  .e-panel [data-name="제목 검색"] {left:12px;width:calc(100% - 130px)}
+  .e-panel [data-name="페이지 이동 및 글쓰기"] {overflow:visible}
+  .e-panel [data-name="경기결과 유형"] {left:12px}
+}
+@media (max-width:706px) {
+  :is([data-page=domestic],[data-page=european]) .stage.e-panel {zoom:max(.84,calc(90vw / 636px))}
+  .e-panel [data-name="SCROLL · 경기결과 목록"]>.wog-control>div:nth-child(-n+6) {margin-left:-14px}
+}
+
+@media (max-width:595px) {
+  body[data-page=domestic] .stage.e-panel>[data-node-id],
+  .e-panel :is([data-name="SCROLL · 국내형 리그 및 경기 목록"],[data-name="종목 필터"],[data-name="리그별 경기 목록 · 전체"],[data-name="리그별 경기 목록 · 전체"]>div,[data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]),
+  body[data-page=european] .stage.e-panel>div,
+  [data-page=european] .stage.e-panel :is([data-name=mx-auto],[data-name=min-h-0],[data-name=layoutShell],[data-name=section-card],[data-name=layoutGrid],[data-name=panel],[data-name=sportBar],[data-name="SCROLL · leagueList"],[data-name=leagueHeader],[data-name=eventList],[data-name=eventCard],[data-name=detailPanel],[data-name=detailTabs],[data-name="SCROLL · marketList"],[data-name=marketRows],[data-name=marketGroupHeader],[data-name=header]) {
+    width:100% !important;
+  }
+  .e-panel [data-name="스포츠 목록 패널"] {width:calc(100% - 16px) !important}
+  .e-panel [data-name="리그별 경기 목록 · 전체"] {left:0 !important; padding:0 2px}
+  .e-panel [data-name="리그 구분"] {min-width:0;overflow:hidden;white-space:nowrap}
+  .e-panel :is([data-name="종목 필터"],[data-name=sportList]) {
+    gap:4px;padding-inline:1px;
+  }
+  .e-panel [data-name="종목 필터"]>.wog-control>div:not([data-name]) p {font-size:12px}
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]>div:nth-child(3) {
+    left:auto;right:12px;translate:0 -50%;transform:none;text-align:right;width:54%;
+  }
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]>div:nth-child(6) {left:50%}
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]>div:nth-child(5) {width:39%}
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]>div:nth-child(7) {left:calc(100% - 11px);width:39%}
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]>div[data-name]:not([data-name$="구분선"]) {
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    grid-column:span 2;position:relative;inset:auto;width:auto;
+  }
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "] {
+    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:97px 4px 13px;gap:4px;
+  }
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]:not(:has(>div:nth-child(16)[data-picked]))>div[data-picked]:nth-child(-n + 9) {
+    grid-column:span 3;
+  }
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]>div[data-name]>:has(>p) {
+    position:static;transform:none;translate:none;width:100%;height:auto;text-align:center;white-space:nowrap;
+  }
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-name*=" vs "]>div[data-name] p {line-height:16px;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-picked] .bg-clip-text {order:2}
+  .e-panel [data-name="리그별 경기 목록 · 전체"] [data-picked] .bg-clip-text>p {font-size:14px}
+  .e-panel :is([data-name=leagueSection],[data-name=marketGroup]) {left:3px;width:calc(100% - 6px)}
+  .e-panel [data-name=marketGroupHeader] [data-name=lucide] {left:auto;right:6px}
+  .e-panel [data-name=eventCard] {padding-inline:5px}
+  .e-panel [data-name=team] {width:calc(50% - 28px);min-width:0;flex:1}
+  .e-panel :is([data-name=teamName],[data-name=teamName]>div,[data-name=leagueName],[data-name=leagueName]>div,[data-name=marketCenter]>div,[data-name=marketCenter]>div>div) {width:100%;min-width:0}
+  .e-panel [data-name=leagueMeta] {flex:1}
+  .e-panel [data-name=marketTitle] p {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .e-panel [data-name=marketTitle]>div {min-width:0}
+  .e-panel [data-name=marketRow] {display:flex;gap:4px;left:0;width:100%}
+  .e-panel [data-name=marketRow]>div {
+    position:relative;left:0;flex:1;min-width:0;
+  }
+  .e-panel [data-name=marketRow] [data-name=lineBox] {order:1;flex:0 0 74px}
+  .e-panel [data-name="marketCenter"] p {font-size:11px}
+  .e-panel [data-name=marketRow]>div:last-child {order:2}
+  .e-panel [data-name=oddsButton] {display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .e-panel [data-name=oddsButton] :is([data-name="oddsValue"],[data-name="oddsLabel"],[data-name="span"],.flex) {width:100%;position:static;transform:none;translate:none;height:auto;text-align:center}
+  .e-panel [data-name=oddsValue] {order:2}
+  .e-panel [data-name=oddsButton] p {position:static;transform:none;translate:none;line-height:15px}
+  .e-panel [data-name="headerTop"] {width:calc(100% - 15px)}
+  .e-panel [data-name="headerTop"] [data-name="title"] {width:100% !important;overflow:hidden}
+  .e-panel [data-name="headerTop"] [data-name="startTime"] {display:none}
+  .e-panel [data-name="detailTabs"] {display:flex;gap:3px;align-items:center}
+  .e-panel [data-name="detailTab"] {flex:1;position:relative;inset:auto;overflow:hidden}
+  .e-panel [data-name="detailTab"]>div {left:50%;translate:-50% -50%;transform:none}
+}
+}
+
+/* The sports slip shares the same selection controls at every width. */
+.e-content:has(.e-dock) {
+  --rail:clamp(280px,21vw,360px);
+  --gaps:clamp(12px,1.1vw,20px);
+  --bound:1244px;
+  --offset:calc(var(--bar) + 14px);
+  margin-block:16px 44px;
+}
+#slip.e-sheet.e-dock {
+  border:1px solid #edb35f;
+  border-radius:15px;
+  box-shadow:inset 0 0 0 2px #69370d,inset 0 0 0 4px #f5c472a3,0 0 24px #e6972033,0 10px 28px #000a;
+  position:sticky;
+  top:var(--offset);
+  color:#fff4d6;
+  font-size:clamp(13px,.85vw,15px);
+  padding:clamp(13px,.95vw,18px);
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  scrollbar-color:#cca965 #0a172d;
+  scrollbar-width:thin;
+}
+#slip.e-dock .e-sheet-top {position:relative;justify-content:start;gap:.65em;margin:0;padding:5px 0 11px}
+#slip.e-dock h2 {font-size:clamp(21px,1.4vw,26px)}
+.e-slip-count {
+  display:inline-block;min-width:2.1em;border:1px solid #ffe9a8;border-radius:6px;
+  padding:.16em .45em;background:var(--a-pressed);color:#271202;font-size:13px;text-align:center;
+  box-shadow:var(--a-inset),0 0 10px #f6a52e55;
+}
+.e-slip-rate {margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750;font-variant-numeric:tabular-nums;color:#ffdd8c}
+[data-slip-toggle] {display:none}
+#slip-controls {display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:thin;padding:10px 2px 6px;flex:1}
+#slip-controls>* {flex-shrink:0}
+#slip.e-dock .e-row,#slip.e-dock [data-name="Amount input"],#slip.e-dock .e-gold {margin:0}
+#slip.e-dock [data-name="Amount input"] {height:42px}
+#slip.e-dock [data-name="아직 선택 내역 없음"] {height:auto;flex:1 0 100px}
+#slip.e-dock .slip-list {scrollbar-width:thin;padding:6px}
+#slip.e-dock .slip-list button {font-size:13px;line-height:1.38;overflow-wrap:anywhere;padding:7px 8px!important;margin-bottom:5px}
+#slip.e-dock .slip-list button:last-child {margin-bottom:0}
+#slip.e-dock .e-links {gap:7px}
+#slip.e-dock .e-links button {padding:10px 0!important;white-space:nowrap;font-size:clamp(12px,.86vw,14px)}
+#slip.e-dock [data-name="베팅 요약"] {padding:12px;margin-top:4px;gap:8px;grid-template-columns:auto minmax(0,1fr)}
+#slip.e-dock [data-name="베팅 요약"] p:nth-child(even) {overflow-wrap:anywhere}
+#slip.e-dock .e-gold {padding:11px;font-size:16px}
+#slip.e-dock input:focus-visible {outline:2px solid #ffe5a2;outline-offset:-2px}
+
+@media(min-width:860px){
+  .e-content:has(.e-dock) {
+    width:min(96vw,calc(var(--bound) + var(--gaps) + var(--rail)));
+    display:grid;grid-template-columns:minmax(0,1fr) var(--rail);
+    gap:var(--gaps);align-items:start;
+  }
+  .e-content:has(.e-dock) .stage.e-panel {
+    --density:min(1,calc((96vw - var(--rail) - var(--gaps)) / var(--bound)));
+    --frame-height:max(810px,calc((100svh - var(--offset) - 16px) / var(--density) + 113px));
+    width:var(--bound);zoom:var(--density);margin:0;
+  }
+  #slip.e-dock {
+    container:slip / size;
+    height:min(calc(100dvh - var(--offset) - 14px),clamp(410px,calc(100svh - var(--bar) - clamp(150px,12vw,248px) - 32px),854px));
+  }
+}
+@media(min-width:860px) and (max-width:1239px){
+  .e-content:has(.e-dock) {--bound:636px;--rail:clamp(275px,28vw,330px)}
+  [data-page=european] .e-content:has(.e-dock) {--bound:627px}
+}
+@media(max-height:850px){
+  #slip.e-sheet.e-dock {padding:12px;font-size:13px}
+}
+@container slip (max-height:640px){
+  #slip.e-dock #slip-controls {gap:7px;padding-top:8px}
+  #slip.e-dock .e-links button {padding:8px 0!important}
+  #slip.e-dock [data-name="Amount input"] {height:37px}
+  #slip.e-dock [data-name="베팅 요약"] {padding:10px;gap:6px;margin:0}
+  #slip.e-dock .e-row button {padding:6px 10px!important}
+  #slip.e-dock .e-gold {padding:9px}
+}
+@container slip (max-height:560px){
+  #slip.e-dock .e-sheet-top {padding-block:0 6px}
+  #slip.e-dock h2 {font-size:20px}
+  #slip.e-dock #slip-controls {gap:5px;padding-block:6px 3px}
+  #slip.e-dock [data-name="아직 선택 내역 없음"] {flex-basis:74px}
+  #slip.e-dock .slip-list {padding:4px}
+  #slip.e-dock .slip-list button {padding:3px 7px!important;line-height:1.22}
+  #slip.e-dock .e-row button {padding:4px 10px!important}
+  #slip.e-dock .e-links {gap:5px}
+  #slip.e-dock .e-links button {padding:6px 0!important;font-size:13px}
+  #slip.e-dock [data-name="베팅 요약"] {padding:7px;gap:3px}
+  #slip.e-dock .e-gold {padding:6px;font-size:15px}
+}
+@container slip (max-height:455px){
+  #slip.e-dock [data-name="베팅 요약"] p:nth-child(-n+2) {display:none}
+}
+@media(max-width:859px){
+  .e-content:has(.e-dock) {margin-block:12px}
+  .e-content:has(.e-dock) .stage.e-panel {margin-bottom:0}
+  #slip.e-sheet.e-dock {
+    top:auto;bottom:6px;z-index:7;max-width:636px;margin:10px auto 0;
+    padding:6px 14px;max-height:69dvh;
+    background:linear-gradient(155deg,#123654,#071323 64%,#0c2135);
+  }
+  #slip.e-dock .e-sheet-top {padding:6px 32px 6px 0;border:none}
+  #slip.e-dock h2 {font-size:19px}
+  #slip.e-dock button[data-slip-toggle] {
+    position:absolute;inset:-5px -10px;display:flex;justify-content:end;align-items:center;
+    background:none!important;box-shadow:none;border:none!important;color:#ffdc85;
+  }
+  #slip.e-dock [data-slip-toggle][aria-expanded=true] svg {transform:rotate(180deg)}
+  #slip.e-dock:has([data-slip-toggle][aria-expanded=false]) #slip-controls {display:none}
+  #slip.e-dock [data-name="아직 선택 내역 없음"] {flex-basis:118px}
+  #slip.e-dock #slip-controls {gap:7px}
+  #slip.e-dock [data-name="베팅 요약"] {padding:9px;gap:5px;margin-top:0}
+  #slip.e-dock .e-gold {padding:8px}
+}
+

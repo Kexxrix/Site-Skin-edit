@@ -1,0 +1,433 @@
+/* 武陵 · appearance layer for the unmodified 1920px Graphite frame. */
+:root{
+ --ink:#173932;--dim:#466158;--jade:#07564e;--vermilion:#963727;
+ --wire:#b49f71;--rim:#a9aa90;--rich:#ffde97;--milk:#fcf6e5;
+ --grain:url("silk.svg");
+ --paper:var(--grain),linear-gradient(118deg,#fcf7e8ed,#f4efdbeb 65%,#edefdbee);
+ --key:var(--grain),linear-gradient(180deg,#fffef4 0%,#f7f1dc 45%,#f1e9d1 100%);
+ --well:var(--grain),linear-gradient(170deg,#dbe2d3,#f2edda 76%);
+ --green:var(--grain),linear-gradient(155deg,#226557,#125049 60%,#073b36);
+ --red:var(--grain),linear-gradient(153deg,#b95039,#a13927 60%,#872c21);
+ --foil:var(--grain),linear-gradient(145deg,#ffedb9,#e4bd75 76%,#d8af6d);
+ --panel:linear-gradient(91deg,#07322ef5,#154a42c2 34%,#16484261 64%,#072d29a6),url("lacquer.png") center 83% / cover #0e3c35;
+ --edge:inset 0 1px 0 #fff9,0 1px 2px #1d342326;
+ --fg:var(--ink);--accent:var(--vermilion);
+}
+html{color-scheme:light}
+html,body{background:#d7dfcc;color:var(--ink)}
+body{background:linear-gradient(#f0e9cc34,#d9d5b839),url(paradise.png) center center/cover fixed}
+.stage>[data-node-id],.stage [data-name=app-body]{background:transparent!important}
+.stage :where(.border,.border-2):not(.provider-card,.provider-card *){
+ border-color:var(--rim);box-shadow:var(--edge)
+}
+.stage :where(div[class*="drop-shadow-"]):not(.provider-card *,.provider-card){filter:none}
+.stage :where(div[class*="shadow-[inset"]):not(.provider-card *){box-shadow:inset 0 1px .6px #fff4}
+.stage p:not(:where(.provider-card p,[data-name^="배너 이미지 슬롯"] p)){
+ color:var(--fg);text-shadow:none
+}
+.stage .bg-clip-text:not(.provider-card *,[data-name^="배너 이미지 슬롯"] *){
+ background:none!important;filter:none
+}
+.stage .bg-clip-text:not(.provider-card *,[data-name^="배너 이미지 슬롯"] *) p{background:none!important;color:var(--accent)}
+.stage [data-wash=paper]:not(.provider-card *){background:var(--paper)!important}
+.stage [data-wash=key]:not(.provider-card *){background:var(--key)!important}
+.stage [data-wash=well]{background:var(--well)!important;box-shadow:inset 0 2px 4px #283e2c1c}
+.stage [data-wash=foil]{background:var(--foil)!important}
+.stage [data-name]:has(>[data-wash=key]){--fg:var(--ink);--accent:var(--vermilion)}
+.stage [data-name]:has(>[data-wash=foil]){--fg:#442e12;--accent:#442e12;border-color:#b39056}
+.stage [data-name]:has(>[data-wash=paper]){border-color:#887c56;box-shadow:0 2px 5px #122f2838,inset 0 0 0 1px #ffedbd}
+.stage [data-name=Divider],.stage [data-name$="구분선"],.stage [data-name="헤더 하단 금속 이음선"]{
+ background:linear-gradient(90deg,#946d3830,#bc9a59aa 50%,#946d3830)!important
+}
+.stage [data-name="선택된 메뉴"],.stage [data-name="현재 메뉴 표시"]{background:var(--foil)!important}
+.stage [data-name="Selected tab indicator"]{background:#bd733d!important}
+.stage .wog-control:focus-visible,.route-link:focus-visible{outline-color:#b3732b}
+.stage .wog-control:hover:not(.provider-card,.shortcut-card,.nav-motion,[data-name^="배너 이미지 슬롯"]){filter:brightness(1.035)}
+.stage :is([data-picked=false],[data-name]:has(>[data-wash=key])).wog-control:hover{
+ border-color:#307a67;box-shadow:inset 0 0 0 1px #60988766,0 1px 4px #16423329
+}
+.wog-input,.wog-input.amount{color:var(--ink);outline-color:var(--jade);caret-color:var(--jade)}
+.wog-input::placeholder{color:#3c574e}
+.wog-dialog{background:var(--paper),#faf5e3;color:var(--ink);border-color:#967747;box-shadow:0 18px 72px #001b1a80,inset 0 0 0 4px #f1e8cc,inset 0 0 0 5px #aa8f61}
+.wog-dialog h2,.wog-dialog label{color:var(--jade)}
+.wog-dialog::backdrop{background:#031e1cbc}
+.wog-dialog button,.wog-dialog button:hover{background:var(--green);border-color:#887745;color:var(--milk)}
+.wog-dialog input,.wog-dialog textarea{background:#fffbed;color:var(--ink);border-color:var(--rim)}
+.wog-dialog img{background:var(--panel);border-radius:5px}
+.local-empty{color:#45645a}
+
+/* A lacquered lintel. All links retain the shapes and hit areas of the shared header. */
+.stage [data-name="app-header"]{--fg:var(--milk);--accent:var(--rich);background:#0c3935;box-shadow:0 2px 5px #061e1b4a}
+.stage [data-name="gnbBgGradient"]{
+ background:linear-gradient(90deg,#092c29 0,#092e2aed 126px,#0c332dc9 164px,#10372e00 255px),
+ linear-gradient(90deg,#09352e27,#123f37b0 24%,#05322edb 57%,#15393377 87%),
+ url(lacquer.png) left 23% / 100% auto #0b332f!important;box-shadow:inset 0 -1px #d2b77a,inset 0 2px #d9ba80
+}
+[data-name=gnbBgOverlay] img,[data-name=brandWrap]>[data-name$="· ORIGINAL CSS"]{opacity:0}
+.murim-breeze{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage [data-name="홈으로 이동"]::after{
+ position:absolute;content:"武\a陵";white-space:pre;top:15px;left:161px;padding:1px 2px 2px;
+ font:700 12px/13px Batang,"Noto Serif CJK KR",serif;background:#9c3024;color:#ffedbc;
+ border:1px solid #e9bf84;border-radius:3px;box-shadow:inset 0 0 0 1px #7d261e;transform:rotate(-5deg);pointer-events:none
+}
+.stage [data-name=brandImage]{filter:sepia(.25) brightness(1.2)}
+.stage [data-name="header-top-bar"]{
+ background:var(--paper),#f4eddc!important;--fg:#334a3c;box-shadow:inset 0 -1px #a18a56
+}
+.stage [data-name=topbar-right] [data-name=item] [data-wash=key]{background:#ecdfbc7a!important}
+.stage [data-name=topbar-right] [data-name=lucide]{filter:brightness(.45) saturate(1.25)}
+.stage :is([data-name="GNB · 비로그인"],[data-name="GNB utility"]) .border{
+ --fg:var(--milk);border-color:#c7aa6a9e;box-shadow:0 1px 1px #0004
+}
+.stage :is([data-name="GNB · 비로그인"],[data-name="GNB utility"]) [data-wash=key]{background:var(--green)!important}
+.stage [data-name="GNB · 비로그인"] [data-name="회원가입"] [data-wash=key]{background:var(--red)!important}
+
+/* Inlaid menu ornaments. The original 120 × 62 links and submenu bridge stay fixed. */
+.stage .nav-motion{
+ --brush-color:linear-gradient(100deg,#074238d9,#116254 32%,#0d5045 68%,#073934e6);
+ --brush-text:#ffe3a0;--reveal:.36s cubic-bezier(.18,.77,.2,1)
+}
+.stage .nav-current .nav-motion{
+ --brush-color:linear-gradient(100deg,#752a1aeb,#bb4b32 35%,#a63321 68%,#84291ee6);
+ --brush-text:#fff4cc
+}
+.stage .nav-motion [data-name="현재 메뉴 표시"]{opacity:0}
+.stage .nav-motion [data-name=badge]{
+ --fg:#fff4d5;border-color:#dbb874!important;background:var(--red)!important;
+ box-shadow:inset 0 0 0 1px #58211163,0 1px 2px #02110cc2
+}
+.stage .nav-motion:has([data-label="해외형 스포츠"]) [data-name=badge]{background:var(--green)!important}
+.stage .nav-motion [data-name=badge]::before{content:none}
+.stage .nav-zone .nav-motion::after{
+ inset:0;width:auto;height:auto;transform:none;
+ background:radial-gradient(ellipse 60px 48px at 50% 53%,#52837799,#022b25b5 68%,transparent)
+}
+.stage .nav-zone .nav-motion::before{content:none;background:none}
+.murim-inlay,.stage .nav-zone .nav-sweep{
+ position:absolute;left:50%;top:19px;width:var(--inlay-width);height:var(--inlay-height);transform:translate(-50%,-50%)
+}
+.murim-inlay{
+ overflow:hidden;filter:drop-shadow(0 1px 1.4px #04211dcf);
+ transform:translate(-50%,-31%) scale(.62) rotate(-9deg);transition:transform .23s ease
+}
+.murim-inlay img{
+ position:absolute;max-width:none;left:var(--atlas-x);top:var(--atlas-y);
+ width:var(--atlas-width);height:var(--atlas-height)
+}
+.stage .nav-zone .nav-sweep{
+ mask:url("murim-menu.png") var(--atlas-x) var(--atlas-y) / var(--atlas-width) var(--atlas-height) no-repeat;animation:none;
+ background:linear-gradient(110deg,transparent 38%,#fff6cd60 46%,#fffde2e6 50%,transparent 61%) 120% 0 / 290% 100% no-repeat
+}
+.stage .nav-sparks{opacity:0;transition:opacity .18s;color:#f1cc7a}
+.stage .nav-sparks svg{
+ position:absolute;inset:0 auto auto 0;width:50%;height:100%;stroke-width:1.1;
+ clip-path:inset(0 0 0 100%);transition:clip-path .2s ease
+}
+.stage .nav-sparks svg+svg{left:50%;transform:scaleX(-1)}
+.stage .nav-sparks path[stroke="none"]{opacity:.88}
+.stage .nav-motion:has([data-name=badge]) svg+svg path[stroke="none"]{display:none}
+.stage .nav-zone .nav-title{
+ font-size:16px;line-height:20px;color:#fffbed;
+ text-shadow:0 1px 2px #021d18;transition:transform .25s ease,color .2s
+}
+.stage .nav-zone .nav-title::before,.stage .nav-zone .nav-title::after{
+ content:"";position:absolute;inset:auto;left:50%;width:calc(100% + 27px);min-width:76px;max-width:114px;
+ transform:translateX(-50%) scaleX(.05);opacity:0;transition:transform .2s ease,opacity .18s
+}
+.stage .nav-zone .nav-title::before{
+ z-index:-1;height:22px;top:-1px;background:var(--grain),var(--brush-color);
+ clip-path:polygon(1% 9%,17% 6%,15% 1%,99% 4%,94% 17%,100% 13%,97% 42%,100% 50%,94% 68%,99% 71%,95% 88%,100% 92%,72% 97%,5% 95%,0 87%,5% 78%,0 63%,3% 49%,0 34%,6% 25%)
+}
+.stage .nav-zone .nav-title::after{
+ bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#f0c473 20%,#ffeeb7 50%,#efbd68 80%,transparent)
+}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .murim-inlay{
+ transform:translate(-50%,-50%);transition:transform .4s cubic-bezier(.2,.86,.34,1.16) .03s
+}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-sparks{opacity:1}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-sparks svg{
+ clip-path:inset(0);transition:clip-path .48s ease-out .04s
+}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-title{
+ color:var(--brush-text);transform:translate(-50%,calc(-50% + 15px));transition:transform var(--reveal),color .23s
+}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-title::before,
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-title::after{
+ opacity:1;transform:translateX(-50%);transition:transform var(--reveal),opacity .18s
+}
+@media(prefers-reduced-motion:no-preference){
+ .stage .nav-zone:is(:hover,:focus-within) .nav-sweep{animation:murim-pearl .68s ease-out .16s both}
+ @keyframes murim-pearl{
+  0%{opacity:0;background-position:120% 0}30%{opacity:.78}
+  100%{opacity:0;background-position:-20% 0}
+ }
+}
+.stage .nav-sub-panel{
+ background:linear-gradient(#062f2cc9,#062c24aa),var(--panel);border-color:#cbab69;
+ box-shadow:0 9px 19px #041a1873,inset 0 0 0 2px #0c3c33,inset 0 0 0 3px #d7b06b66;
+ clip-path:inset(0 0 100%);transition:clip-path .25s ease,opacity .2s,transform .22s ease-out
+}
+.stage .nav-open .nav-sub-panel{clip-path:inset(0 -26px -30px)}
+.stage .nav-sub-panel button{
+ color:#fff6dc;position:relative;transition:color .18s,background-color .18s
+}
+.stage .nav-sub-panel button:is(:hover,:focus-visible){background-color:#2d695a9c;color:#ffe0a0}
+.stage .nav-sub-panel button:is(:hover,:focus-visible) span{background:none;-webkit-text-fill-color:currentColor}
+.stage .nav-sub-panel button::before,.stage .nav-sub-panel button::after{
+ content:"";position:absolute;top:11px;left:9px;width:4px;height:4px;
+ background:#facf81;opacity:0;transform:rotate(45deg) scale(0);transition:opacity .16s,transform .22s
+}
+.stage .nav-sub-panel button::after{left:auto;right:9px}
+.stage .nav-sub-panel button:is(:hover,:focus-visible)::before,
+.stage .nav-sub-panel button:is(:hover,:focus-visible)::after{opacity:1;transform:rotate(45deg)}
+
+/* Inlaid headings, seal labels and the two rails. */
+.stage :is([data-name="이벤트 섹션 헤더"],[data-name="패널 헤더 면"],[data-name="스포츠 섹션 헤더"],[data-name="리그 구분"],[data-name="표 헤더"],[data-name=leagueHeader],[data-name=marketGroupHeader],[data-name=header],[data-name=border-b],[data-name=h4],[data-name="페이지 제목"]){
+ background:var(--panel)!important;--fg:#fff8e4;--accent:#ffdfa1;box-shadow:inset 0 1px #e8c785ac,inset 0 -1px #a78952
+}
+.stage [data-name="이벤트 섹션 헤더"]{background:linear-gradient(90deg,#092e2eef,#113b36b0 22%,transparent 52%,transparent 80%,#0b3933e0)!important;box-shadow:none}
+.stage [data-name="패널 헤더 면"]~div:not(.border):nth-child(-n+5){--fg:#fff7e2;--accent:#ffdd92}
+.stage :is([data-name="EVENT"],[data-name="GAMES"],[data-name="PLAY"],[data-name="HOT"],[data-name="LIVE"],[data-name$="title-badge"],[data-name="BET"],[data-name="bet-amount-badge"]){
+ --fg:#fff0c3!important;border-color:#d1aa68!important;box-shadow:0 0 0 1px #481b1863,inset 0 0 0 2px #e4b773!important
+}
+.stage :is([data-name="EVENT"],[data-name="GAMES"],[data-name="PLAY"],[data-name="HOT"],[data-name="LIVE"],[data-name$="title-badge"],[data-name="BET"],[data-name="bet-amount-badge"])>[aria-hidden=true]{background:var(--red)!important;box-shadow:inset 0 0 0 2px #993528,inset 0 0 0 3px #f7c68468}
+.stage [data-name="퀵 메뉴 바로가기"]>[data-wash=paper],.stage :is([data-name="계정 바로가기 · 비로그인"],[data-name="회원 정보"],[data-name=search-card])>[data-wash=paper]{background:var(--panel)!important}
+.stage [data-name="퀵 메뉴 바로가기"]>.border:nth-child(-n+4){--fg:#fff4d7;border-color:#ab965f}
+.stage [data-name="퀵 메뉴 바로가기"]>.border:nth-child(-n+4)>[data-wash=key]{background:var(--green)!important}
+.stage :is([data-name=search-row],[data-name="아직 선택 내역 없음"],[data-name="베팅 요약"],[data-name="Amount input"],[data-name=bet-summary],[data-name=bet-input],[data-name=balance-row]){--fg:var(--ink);--accent:var(--jade);border-color:#a89b75}
+.stage [data-name=sport-row]{background:#fff9e966!important;border-color:#ae9b6d55;box-shadow:none}
+.stage [data-name=sport-row]:hover{background:#b6d8c48f!important}
+.stage [data-name=sport-chevron] img{filter:brightness(.42) sepia(.2)}
+.stage :is([data-name=sidebar-section],[data-name=section-card],[data-name="베팅 슬립"])>[data-wash=paper]{background:var(--paper),url(paradise.png) 70% 74% / auto 100%!important}
+.stage [data-name="아직 선택 내역 없음"]>:first-child:not(.slip-list),.stage [data-name=bet-empty]>[aria-hidden=true]:first-child{background:linear-gradient(#fff3dabb,#f8efd4e6),url(paradise.png) center/cover!important}
+.stage [data-name="슬립 슬롯 · 아이콘 안쪽 면"]>:first-child,.stage [data-name=icon-wrap]{background:var(--green)!important}
+.stage .slip-list{background:var(--well),#f6f1e1}
+.stage .slip-list button{color:var(--jade);border-color:#a88c5d70}
+.stage .slip-list button:hover{color:var(--vermilion)}
+.stage [data-name*="베팅하기"],.stage [data-name=bet-submit]{--fg:#fff6d9!important;border-color:#d9b06b!important}
+.stage [data-name*="베팅하기"]>[aria-hidden=true]:first-child,.stage [data-name=bet-submit]{background:var(--red)!important;box-shadow:inset 0 0 0 3px #923726,inset 0 0 0 4px #daab63,inset 0 -8px 8px #7813084d}
+.stage [data-name^="우측 배너 "] [data-name^="IMAGE · rail-banner-"]{background:var(--panel)}
+.stage [data-name^="IMAGE · rail-banner-"]>img{mix-blend-mode:lighten;filter:contrast(1.12) saturate(.83)}
+
+
+/* Painted surfaces stay within their original image slots. */
+.stage [data-name="IMAGE · event-bg"]{opacity:1}
+.stage [data-name="이벤트 영상 위 테마 틴트"]{background:linear-gradient(180deg,#04282324,transparent 45%,#0f35334d)!important}
+.stage [data-name^="배너 이미지 슬롯"]{
+ border-color:#cfab6d!important;box-shadow:0 5px 10px #0819146b;isolation:isolate
+}
+.stage [data-name^="배너 이미지 슬롯"]::after,.stage .shortcut-card::before{
+ content:"";position:absolute;inset:3px;pointer-events:none;z-index:2;
+ border-radius:3px;border:1px solid #ffdf998c;
+ background:linear-gradient(#ffedbe,#cb934b) left top/18px 2px no-repeat,linear-gradient(#fee7ae,#cb9951) left top/2px 18px no-repeat,
+ linear-gradient(#c08c43,#fff1cd) right bottom/18px 2px no-repeat,linear-gradient(#c18d44,#fae2ad) right bottom/2px 18px no-repeat
+}
+.stage [data-name^="배너 이미지 슬롯"]:is([aria-pressed=true],[data-name$="· 활성"]:not([aria-pressed=false])){
+ border-color:#ffdc95!important;box-shadow:0 6px 14px #051e1ec9,0 0 0 1px #442c16
+}
+.stage [data-name^="배너 이미지 슬롯"] [data-name="브랜드와 카피 대비"]{background:linear-gradient(#061e1ad6 0%,#041a1644 16%,transparent 26% 43%,#041f1e24 50%,#051c19ab 65%,#071b18ea 86%)!important}
+.stage [data-name^="배너 이미지 슬롯"] [data-name="WOG · 브랜드 로고"]{filter:drop-shadow(0 2px 2px #000) brightness(1.16)}
+.stage [data-name^="배너 이미지 슬롯"] .bg-clip-text p{filter:drop-shadow(0 2px 2px #051512)}
+.stage img[src$="/cheongryong.png"]{object-position:34% center}
+.stage img[src$="/jujak.png"]{object-position:50% 0}
+.stage [data-name="‹"],.stage [data-name="›"]{--fg:var(--milk)!important;border-color:#dab474}
+.stage [data-name="‹"]>[data-wash=key],.stage [data-name="›"]>[data-wash=key]{background:var(--green)!important}
+.stage .shortcut-card{border-color:#9d7e45}
+.stage .shortcut-card>.prism-surface{background-image:url(legends.png);background-size:201% 411%;background-position:var(--x) var(--y)}
+.stage [data-name="IMAGE · shortcut-sports"]{--x:0%;--y:0%}
+.stage [data-name="IMAGE · shortcut-inplay"]{--x:100%;--y:0%}
+.stage [data-name="IMAGE · shortcut-esports"]{--x:0%;--y:44.3%}
+.stage [data-name="IMAGE · shortcut-casino"]{--x:100%;--y:44.3%}
+.stage [data-name="IMAGE · shortcut-minigame"]{--x:0%;--y:88.6%}
+.stage .shortcut-card>.prism-surface::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 36%,#061d1952 62%,#071614c9)}
+.stage .shortcut-card>.prism-surface::after{background:radial-gradient(130px at var(--light-x) var(--light-y),#ffe3a0bb,transparent);mask:none;mix-blend-mode:screen}
+.stage .shortcut-card .shortcut-lettering img{filter:brightness(1.16) saturate(.65)}
+.stage [data-name="IMAGE · sports-field"]{opacity:.29}
+.stage [data-name="스포츠 카드 배경 틴트"]{background:linear-gradient(#e4ddc660,#d9e1cc88)!important}
+.stage [data-name="06 · 카지노 및 슬롯"] [data-name]:has(>img[src$="/garden.png"]),.stage :is([data-name="IMAGE · casino_poster.webp"],[data-name="IMAGE · slot_poster.webp"]){
+ background-image:url(garden.png);background-size:201% 201%;background-position:var(--wx,0%) var(--wy,0%)
+}
+.stage [data-name="IMAGE · casino-microgaming"],.stage [data-name="IMAGE · slot-microgaming"],.stage [data-name="IMAGE · casino_poster.webp"]{--wx:100%}
+.stage [data-name="IMAGE · slot-pragmatic"],.stage [data-name="IMAGE · slot-microgaming"],.stage [data-name="IMAGE · slot_poster.webp"]{--wy:100%}
+.stage [data-name="IMAGE · casino_poster.webp"]{background-size:201% 343%;background-position:100% 1%}
+.stage [data-name="IMAGE · slot_poster.webp"]{background-size:244% 203%;background-position:94% 100%}
+.stage img:is([src$="/garden.png"],[src$="/legends.png"]){opacity:0}
+.stage [data-name="파트너 로고 보드"]>[aria-hidden=true]:first-child{background:var(--panel)!important}
+.stage [data-name^="원본 영상 포스터"]>img{object-fit:cover;object-position:50% 48%}
+.stage [data-name="타이틀 대비 · 중앙 명암"]{background:linear-gradient(90deg,transparent 13%,#09211ed9 48%,transparent 88%)!important}
+.stage [data-name^="원본 타이틀 아트"] img{filter:sepia(.24) saturate(.67) brightness(1.21) drop-shadow(0 2px 3px #08251e94)}
+.stage [data-name$="타이틀 배너"]{border-color:#bfa16a}
+
+/* League sheets, switch states and tables. */
+.stage [data-name="스포츠 목록 패널"],.stage [data-name="panel"],.stage [data-name="section-card"]:has(>[data-name=layoutGrid]){background:var(--paper)!important}
+.stage [data-name="종목 필터"],.stage [data-name=sportBar],.stage [data-name=detailTabs]{background:var(--panel)!important}
+.stage :is([data-name="종목 필터"],[data-name="경기결과 유형 탭"],[data-name=sportBar],[data-name=detailTabs]) [role=button]{filter:none!important}
+.stage :is([data-name="종목 필터"],[data-name="경기결과 유형 탭"],[data-name=sportBar],[data-name=detailTabs]) [role=button]>[aria-hidden=true]:first-child{background:var(--key)!important}
+.stage :is([data-name="축구"],[data-name="농구"],[data-name="야구"],[data-name="배구"],[data-name="아이스하키"],[data-name="전체 · 선택"],[data-name=sportTab]){--fg:var(--ink)}
+.stage :is([data-name$=" 경기 수"],[data-name=sportCount]){background:var(--green)!important;--fg:#fff2cc;box-shadow:inset 0 0 0 1px #a49760}
+.stage [data-name$=" 경기 수"]>div:first-child{background:none!important}
+.stage :is([data-name*=" vs "],[data-name=eventCard],[data-name=marketGroup]){--fg:#172d29;--accent:#963727;background:var(--paper)!important}
+.stage [data-name*=" vs "]>[data-wash=paper]{background:linear-gradient(90deg,#fffbeaf2,#f4f0ddc6),url(paradise.png) 52% 27% / cover!important}
+.stage [data-name*=" vs "] :is([class*="bg-[rgba(26,25,24"],[data-name$="배당 미표시"]){background:#d1d7c8b8!important}
+.stage [data-name="리그 구분 표시"]{background:#dfa761}
+.stage :is([data-name=oddsButton],[data-name=lineBox]){background:var(--key)!important;--fg:var(--ink)}
+.stage :is([data-name=oddsValue],[data-name=startTime],[data-name=leagueName]){--fg:var(--accent)}
+.stage [data-name=header] .updated-title{color:var(--milk)}
+.stage [data-name="Header texture · subtle overlay"]{opacity:0}
+.stage [data-name="user-card"],.stage [data-name="bet-card"],.stage [data-name="bet-amount-section"]{background:var(--paper)!important}
+.stage .match-markets section{color:var(--ink);background:var(--paper);border-color:var(--rim)}
+.stage .match-markets button{color:var(--jade);background:var(--key);border-color:var(--rim)}
+.stage :is([data-picked=true],[aria-pressed=true].changed-selection,[data-name="종목 필터"] [aria-pressed=true],[data-name=sportTab][aria-pressed=true],[data-name=detailTab][aria-pressed=true],.page-on[aria-current="page"]){
+ --fg:#fff8dc!important;--accent:#ffde9a!important;background:var(--green)!important;outline:1px solid #a78043!important;outline-offset:-1px
+}
+.stage :is([data-picked=true],[aria-pressed=true].changed-selection,[data-name="종목 필터"] [aria-pressed=true],[data-name=sportTab][aria-pressed=true],[data-name=detailTab][aria-pressed=true],.page-on[aria-current="page"])>[aria-hidden=true]:first-child{background:var(--green)!important}
+.stage :is([data-picked=true],[aria-pressed=true].changed-selection) [data-name=oddsValue]{--fg:#ffe0a2}
+.stage :is([data-name="검색 및 게시글 수"],[data-name="경기결과 유형 탭"],[data-name^="페이지 이동"],[data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"]){background:var(--paper)!important}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>[data-name]{background-color:#f6f0dcd1!important}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>[data-name]:nth-child(even){background-color:#e7e8d6bf!important}
+.stage [data-name="SCROLL · 게시글 목록"]>[data-name^="고정 공지"]{background:#d8e6d9!important}
+.stage [data-name="SCROLL · 게시글 목록"]>[data-name]:hover{background-color:#e8d7b7!important}
+.stage :is([data-name$=" 배지"],[data-name="댓글 수"],[data-name$=" · 경기 유형"]){--fg:var(--milk);background:var(--green)!important}
+.stage :is([data-name="공지 배지"],[data-name="관리자 배지"]){background:var(--red)!important}
+.stage :is([data-name="슬립 유지 · OFF"],[data-name=toggle]){--fg:#ffe9b1}
+
+.murim-wind{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.murim-flight{position:absolute;top:0;height:100%;pointer-events:none}
+.murim-blossoms{
+ position:absolute;top:22px;left:0;z-index:5;pointer-events:none;
+ mask-image:linear-gradient(transparent,#0009 30%,#000 55%,transparent 96%)
+}
+@media(prefers-reduced-motion:reduce){
+ .murim-wind,.murim-blossoms,.murim-flight,.murim-breeze{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ /* Only the painting moves. The lettering, frame and carousel controls stay still. */
+ .stage [data-name^="배너 이미지 슬롯"] [data-name^="Sunburst 아트워크"] img{
+  transform-origin:50% 32%;transition:scale .7s ease-out
+ }
+ .stage [data-name^="배너 이미지 슬롯"]:is([aria-pressed=true],[data-name$="· 활성"]:not([aria-pressed=false])) [data-name^="Sunburst 아트워크"] img{
+  animation:murim-breathe 6.8s ease-in-out -1.5s infinite alternate
+ }
+ @keyframes murim-breathe{
+  from{transform:scale(1.004)}
+  to{transform:scale(1.065) translate(-.7%,.7%)}
+ }
+ /* The palace lanterns and the mist below the fox share the two small rail paintings. */
+ .stage :is([data-name="IMAGE · casino_poster.webp"],[data-name="IMAGE · slot_poster.webp"],
+  [data-name="IMAGE · casino-microgaming"],[data-name="IMAGE · slot-pragmatic"],
+  [data-name="원본 영상 포스터 · casino_poster.webp"])::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 20% 33% at 13% 28%,#ffd28aaf,transparent);
+  mix-blend-mode:screen;animation:murim-lantern 4.8s ease-in-out infinite
+ }
+ @keyframes murim-lantern{
+  0%,100%{opacity:.25}38%{opacity:.9}57%{opacity:.52}71%{opacity:.7}
+ }
+ .stage [data-name="IMAGE · casino-microgaming"]::after{
+  background:radial-gradient(ellipse 20% 27% at 11% 10%,#ffb751bd,transparent);animation-delay:-1.3s
+ }
+ .stage [data-name="IMAGE · slot-pragmatic"]::after{
+  background:radial-gradient(circle at 60% 10%,#ffe4aa80,transparent 30%);animation-duration:9s
+ }
+ .stage [data-name="원본 영상 포스터 · casino_poster.webp"]::after{
+  background:radial-gradient(circle at 89.7% 19%,#ffbe6099,transparent 3%),
+   radial-gradient(circle at 93.8% 23%,#ffb857ab,transparent 3.5%);animation-duration:5.8s
+ }
+ .stage [data-name="IMAGE · slot_poster.webp"]::after{
+  inset:0 -45%;background:radial-gradient(ellipse 38% 13% at 36% 70%,#cbe7ffb5,transparent),
+   radial-gradient(ellipse 42% 10% at 68% 63%,#fff2d98c,transparent);
+  animation:murim-cloud 7.5s ease-in-out -3s infinite alternate
+ }
+ @keyframes murim-cloud{
+  from{opacity:.34;transform:translate(-17%,3%)}
+  to{opacity:.93;transform:translate(20%,-6%)}
+ }
+ .stage [data-name=gnbBgGradient]::after{
+  content:"";position:absolute;bottom:0;left:0;width:16%;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#f6c77999,#fffbd5,#f6c77999,transparent);
+  animation:murim-gilt 13s ease-in-out -1s infinite
+ }
+ @keyframes murim-gilt{
+  0%{opacity:0;transform:translateX(0)}
+  10%,42%{opacity:1}
+  54%,100%{opacity:0;transform:translateX(525%)}
+ }
+ /* Let the picture respond inside its mat, leaving neighbouring cards untouched. */
+ .stage .shortcut-card:hover:has(>.prism-surface.tracking-light){scale:1}
+ .stage :is(.shortcut-card>.prism-surface,[data-name=quick-movie-video]>div,.provider-card [data-name="로고 대비"]){
+  transition:scale .58s cubic-bezier(.2,.63,.26,1)
+ }
+ .stage :is(.shortcut-card,[data-name$=" 바로가기 영상"]):is(:hover,:focus-within) :is(.prism-surface,[data-name=quick-movie-video]>div),
+ .stage [data-name^="배너 이미지 슬롯"]:is(:hover,:focus-visible) [data-name^="Sunburst 아트워크"] img,
+ .stage .provider-card[data-motion^=casino].motion-on [data-name="로고 대비"]{scale:1.047}
+
+ /* A short stroke marks the hovered action. The ink settles once on selection. */
+ .stage :where([data-name$=" 바로가기"]:has(>.route-link),[data-name$=" 바로가기"].wog-control,
+  [data-name=sport-row],[data-picked],[data-name="종목 필터"] .wog-control,[data-name=sportTab],
+  [data-name=detailTab],[data-name="경기결과 유형 탭"] .wog-control)::after{
+  content:"";position:absolute;left:7%;right:7%;bottom:1px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ba8d40 30%,#efd18a 50%,#ba8d40 70%,transparent);
+  transform:scaleX(0);opacity:0;transition:transform .26s ease-out,opacity .18s
+ }
+ .stage :where([data-name$=" 바로가기"],[data-name=sport-row],[data-picked=false],[data-name="종목 필터"] .wog-control,
+  [data-name=sportTab],[data-name=detailTab],[data-name="경기결과 유형 탭"] .wog-control):is(:hover,:focus-within)::after{
+  transform:scaleX(1);opacity:1
+ }
+ .stage [data-picked=true]::after{
+  inset:0;height:auto;border-radius:inherit;opacity:0;transform:none;
+  background:radial-gradient(ellipse at center,#fbe8ad4d,transparent 72%);
+  animation:murim-ink .46s ease-out both
+ }
+ @keyframes murim-ink{
+  from{opacity:1;transform:scale(.16,.55)}
+  to{opacity:0;transform:scale(1.36,1.2)}
+ }
+ .stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>[data-name],
+ .stage [data-name=sport-row]{transition:background-color .22s}
+ .stage [data-name="SCROLL · 경기결과 목록"]>[data-name]:hover{background-color:#e8e0c5!important}
+ .wog-dialog[open]{animation:murim-open .2s ease-out}
+ @keyframes murim-open{from{opacity:0;translate:0 5px}}
+ .murim-enter .stage{animation:murim-unroll .36s cubic-bezier(.29,.63,.56,1)}
+ @keyframes murim-unroll{
+  from{opacity:.65;clip-path:polygon(0 0,1% 0,3% 17%,1% 28%,5% 43%,2% 60%,3% 68%,0% 82%,3% 100%,0 100%)}
+  to{opacity:1;clip-path:polygon(0 0,106% 0,101% 17%,108% 28%,100% 43%,107% 60%,103% 68%,105% 82%,100% 100%,0 100%)}
+ }
+}
+
+/* Some exported panels paint directly on the frame, others on the first fill layer. */
+.stage [data-name="회원 정보"] [data-name=bet-head]{--fg:var(--milk)}
+.stage [data-name="레벨 0"]{--fg:#372608}
+.stage [data-name="레벨 0"]>[aria-hidden=true]:first-child{background:var(--foil)!important}
+.stage :is([data-name=convertButton],[data-name=max],[data-name=clear],[data-name=authLogoutButton])>[aria-hidden=true]:first-child{background:var(--green)!important}
+.stage :is([data-name=convertButton],[data-name=max],[data-name=clear],[data-name=authLogoutButton]) p{color:var(--milk)}
+.stage :is([data-name="슬립 유지 · OFF"],[data-name=toggle])>[aria-hidden=true]:first-child{background:var(--green)!important}
+.stage :is([data-name="슬립 유지 · OFF"],[data-name=toggle]) p{color:#fff9cc}
+.stage [data-name="제목 검색"]>[aria-hidden=true]:first-child,.stage [data-name=search-row]>[aria-hidden=true]:first-child{background:var(--key)!important}
+.stage [data-name="제목 검색"] img,.stage [data-name=search-row] img{filter:brightness(.42) saturate(.94)}
+.stage [data-name="경기결과 유형"]{background:var(--green)!important}
+.stage :is([data-name="종목 필터"],[data-name="리그 구분"])>[aria-hidden=true]:first-child{background:var(--panel)!important}
+.stage [data-name="리그 구분"] p{color:var(--milk)}
+.stage [data-name$=" 경기 수"] p,.stage [data-name=sportCount] p{color:var(--milk)}
+.stage [data-name="국내형 스포츠 · 메인 패널"]{background:var(--panel)!important}
+.stage [data-name=detailPanel],.stage [data-name=sidebar-l] :is([data-name=sidebar-section],[data-name=section-card]){background:var(--paper)!important}
+.stage [data-name=sidebar-l] :is([data-name=search-card],[data-name="퀵 메뉴 바로가기"]){background:var(--panel)!important}
+.stage [data-name=sidebar-l] [data-name="퀵 메뉴 바로가기"] [class*="from-[#3d3524]"]{background:var(--green)!important}
+.stage [data-name=sidebar-l] [data-name=section-card] [data-name=border-b]:not(:has([data-name="latest-game-title-badge"])){background:none!important;--fg:var(--ink)}
+.stage :is([data-name=balance-row],[data-name=bet-limit-status],[data-name=bet-input],[data-name=bet-summary])>[aria-hidden=true]:first-child{background:var(--well)!important}
+.stage [data-name=detailTabs] [data-name=detailTab],.stage [data-name=oddsButton]>[aria-hidden=true]:first-child{background:var(--key)!important}
+.stage [data-name=detailTabs] [aria-pressed=false] p{color:var(--ink)}
+.stage [data-name=bet-summary-row] [data-name=value]>div:first-child p{white-space:nowrap;width:100%;min-width:max-content;align-self:flex-end}
+.stage [data-name=marketCenter]{background:var(--well)!important}
+.stage [data-name=eventCard]{background:linear-gradient(90deg,#fffbeaf2,#f4f0ddc6),url(paradise.png) center / cover!important}
+.stage [data-name=detailTabs] [data-name=detailTab]:first-child:not(.changed-selection),
+.stage [data-name=detailTabs] [data-name=detailTab][aria-pressed=true],
+.stage :is([data-name="종목 필터"],[data-name="경기결과 유형"],[data-name="슬롯 분류"]) [data-name$="· 선택"]:not(.changed-selection)>[aria-hidden=true]:first-child,
+.stage [data-name=detailPanel] [data-name=oddsButton][data-picked=true]>[aria-hidden=true]:first-child,
+.stage [data-name=sportList]>:first-child>[data-name=sportTab]:not(.changed-selection)>[aria-hidden=true]:first-child{background:var(--green)!important}
+.stage :is([data-name="종목 필터"],[data-name="경기결과 유형"],[data-name="슬롯 분류"]) [data-name$="· 선택"]:not(.changed-selection),
+.stage [data-name=sportList]>:first-child>[data-name=sportTab]:not(.changed-selection),
+.stage [data-name=detailTab]:first-child:not(.changed-selection){--fg:#fff8de!important;--accent:#ffdf93!important}
+.stage :is([data-name=detailTab],[data-name=sportTab],[data-name="경기결과 유형"] .wog-control)[aria-pressed=false]{--fg:var(--ink);--accent:var(--ink)}
+.stage .wog-control:is([aria-pressed=true].changed-selection,[data-picked=true])>[aria-hidden=true]:first-child{background:var(--green)!important}
+.stage .wog-control:is([aria-pressed=true].changed-selection,[data-picked=true]) p{color:var(--milk)}
+.stage .wog-control[data-picked=true] :is(.bg-clip-text,[data-name=oddsValue]) p{color:#ffdf96}

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배너 · 로고 화질 비교 | WOG</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Pretendard;src:url(fonts/PretendardJPVariable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f4cc86;--rule:#32353a;--dim:#a5a9b3}
+body{background:#101114;color:#faf9f6;font:15px/1.4 Pretendard,"Malgun Gothic",sans-serif;margin:0;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+main{max-width:1300px;padding:0 28px 25px;margin:auto}
+header,section,.total,.tools,.summary,.switch,.foot,.heading,.meta{display:flex;align-items:center}
+header,.tools,.foot{justify-content:space-between;gap:12px}
+header{padding:21px 0;border-bottom:1px solid var(--rule)}
+.heading{gap:22px}
+.heading img{width:110px;filter:brightness(0) invert(1)}
+h1{margin:0;font-size:22px;font-weight:720;letter-spacing:-.04em;border-left:1px solid #414349;padding-left:22px}
+.total{gap:12px;color:#e4e5e9;font-size:21px;font-weight:650}
+.total small{font-weight:500;color:var(--dim);font-size:14px;margin-right:6px}
+.total b{color:var(--gold)}
+.total strong{font-size:15px;background:#352b1e;border:1px solid #664d2e;padding:5px 10px;border-radius:6px;color:var(--gold)}
+.total svg{width:20px;color:#9196a0}
+button{font:inherit;letter-spacing:inherit;font-weight:600;background:none;border:none;color:#babec7;cursor:pointer;border-radius:6px;padding:7px 14px;white-space:nowrap}
+button:hover{color:#fff;background-color:#292d33}
+button:focus-visible,.view:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:22px 0 18px}
+nav button{position:relative;text-align:left;overflow:hidden;border:1px solid #383a42;border-radius:9px;background-color:#23252c;height:84px;color:#fff;padding:0;isolation:isolate;font-size:16px;letter-spacing:-.03em}
+nav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 37%;z-index:-2;opacity:.87}
+nav .mark{width:76%;height:76%;inset:5% 0 auto auto;object-fit:contain;opacity:.8}
+nav button:after{position:absolute;content:"";inset:0;background:linear-gradient(80deg,#050609c4,transparent 80%),linear-gradient(0deg,#080911ef,transparent 85%);z-index:-1}
+nav span{position:absolute;bottom:9px;left:12px;text-shadow:0 1px 4px #000}
+nav button:is(:hover,[aria-pressed=true]) img{opacity:1}
+nav [aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);color:var(--gold)}
+.tools{margin:0 0 12px}
+section{gap:6px}
+#scenes button{border:1px solid #343840;font-weight:570;padding:7px 18px}
+#scenes [aria-pressed=true]{background:#f3e6cf;border-color:#f3e6cf;color:#1a1611;font-weight:750}
+.switch{padding:3px;background:#1a1c21;border-radius:8px;gap:1px;border:1px solid #2e3137}
+.switch button{font-size:14px;padding:5px 13px}
+.switch [aria-pressed=true]{background:#373b44;color:white;box-shadow:0 1px 4px #0003}
+.view{position:relative;width:100%;overflow:hidden;border-radius:10px;aspect-ratio:var(--ratio,3);background-color:#1e2026;cursor:ew-resize;touch-action:pan-y;user-select:none;isolation:isolate}
+.view.light{background-color:#faf7ef}
+.view.zoomed{cursor:grab;touch-action:none}.view.zoomed .line svg{pointer-events:auto;cursor:ew-resize}
+.view.drag{cursor:grabbing}
+.layer,.line,.tag{position:absolute;pointer-events:none}
+.layer{inset:0;overflow:hidden}
+.layer img{display:block;position:absolute;width:var(--w);height:var(--h);left:var(--x);top:var(--y);max-width:none}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#after{clip-path:inset(0 0 0 var(--split))}
+.line{top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 5px #0009}
+.line svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:42px;height:42px;box-shadow:0 2px 12px #0007;background:white;padding:8px}
+#divider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.tag{display:flex;gap:10px;align-items:center;top:15px;left:15px;padding:8px 12px;background:#080c11de;border:1px solid #ffffff4d;color:white;border-radius:6px;font-size:14px;font-weight:620}
+.tag small{font-size:12px;font-weight:540;letter-spacing:.02em;color:#c3c8d1}
+.tag b{font-weight:700;border-left:1px solid #ffffff40;padding-left:10px}
+.tag.new{right:15px;left:auto;color:var(--gold)}
+.foot{padding:14px 0 16px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.meta{font-size:14px;gap:12px;color:var(--dim)}
+.meta b{font-size:17px;color:#fff}
+.meta em{font-style:normal;color:var(--gold);font-weight:650}
+#hint{font-size:14px;color:var(--dim);text-align:center;margin:17px 0 0}
+[hidden]{display:none!important}
+@media(max-height:840px) and (min-width:850px){
+ header{padding:13px 0}nav{margin:15px 0;height:68px}nav button{height:68px}.foot{padding:10px 0}#hint{margin-top:10px}
+}
+@media(max-width:950px){
+ header{flex-wrap:wrap;padding:16px 0}.heading{gap:13px}.heading img{width:86px}h1{font-size:18px;padding-left:13px}
+ .total{font-size:17px;gap:8px}.total strong{font-size:13px}nav{display:flex;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 7px;margin:12px 0;scroll-snap-type:x proximity}
+ nav button{flex:0 0 129px;scroll-snap-align:center;height:68px;font-size:15px}main{padding:0 15px 18px}
+}
+@media(max-width:700px){
+ .heading,.total{width:100%}.total{justify-content:space-between;gap:5px;font-size:clamp(14px,4.4vw,17px)}.total small{margin-right:auto;font-size:13px}.total strong{padding:5px 7px}
+ .tools{flex-wrap:wrap;gap:8px}.view{aspect-ratio:auto;height:clamp(215px,56vw,300px)}.tag{font-size:12px;top:8px;left:8px;gap:5px;padding:5px 7px}.tag.new{right:8px}.tag b{padding-left:5px}.tag small{display:none}
+ .line svg{width:32px;height:32px;padding:6px}section{max-width:100%;gap:3px}.meta{width:100%;justify-content:space-between;font-size:13px;gap:4px}
+ .meta b{font-size:15px}.foot{justify-content:center}.switch button,#scenes button{font-size:13px;padding:7px 11px}#hint{font-size:13px;text-wrap:balance}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="heading"><picture><source srcset="assets/offer/wog-lion.avif" type="image/avif"><img src="assets/offer/wog-lion.png" alt="WOG"></picture><h1>배너 · 로고 화질 비교</h1></div>
+ <div class="total"><small>전체 17개</small><span id="sumOld"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12h20m-8-8 8 8-8 8"/></svg><b id="sumNew"></b><strong id="saving"></strong></div>
+</header>
+<nav id="themes" aria-label="스킨 선택"></nav>
+<div class="tools">
+ <section id="scenes" aria-label="장면 선택"></section>
+ <div class="switch" role="group" aria-label="확대 비율" id="zooms"><button data-scale="0">전체 보기</button><button data-scale="1">100%</button><button data-scale="2">200%</button></div>
+</div>
+<div id="view" class="view" style="--split:50%">
+ <div class="layer" id="before"></div><div class="layer" id="after"></div>
+ <div class="tag" id="leftTag">원본 <small>PNG</small><b id="old"></b></div>
+ <div class="tag new" id="rightTag">최적화 <small>AVIF</small><b id="new"></b></div>
+ <span class="line" id="line"><svg viewBox="0 0 24 24" stroke="#111720" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+ <input id="divider" type="range" min="0" max="100" value="50" aria-label="원본 표시 비율" aria-describedby="hint">
+</div>
+<div class="foot">
+ <div class="meta" aria-live="polite"><b id="selected"></b><span id="resolution"></span><em id="saved"></em></div>
+ <div class="switch" role="group" id="modes" aria-label="비교 방식"><button data-split="100">원본만</button><button data-split="50">분할 비교</button><button data-split="0">최적화본만</button></div>
+</div>
+<p id="hint" role="status"></p>
+</main>
+<script>
+const groups=[
+ {
+  "name": "무릉도원",
+  "items": [
+   {
+    "id": "murim-tiger",
+    "name": "백호",
+    "focus": 0.694,
+    "w": 2172,
+    "h": 724,
+    "before": 3455118,
+    "after": 589506
+   },
+   {
+    "id": "murim-phoenix",
+    "name": "봉황",
+    "focus": 0.71,
+    "w": 2172,
+    "h": 724,
+    "before": 2932336,
+    "after": 540849
+   },
+   {
+    "id": "murim-dragon",
+    "name": "청룡",
+    "focus": 0.7,
+    "w": 2172,
+    "h": 724,
+    "before": 3263832,
+    "after": 604667
+   }
+  ]
+ },
+ {
+  "name": "오션 파라다이스",
+  "items": [
+   {
+    "id": "ocean-turtle-reef",
+    "name": "바다거북",
+    "focus": 0.655,
+    "w": 2172,
+    "h": 724,
+    "before": 2635478,
+    "after": 362665
+   },
+   {
+    "id": "ocean-dolphin-reef",
+    "name": "돌고래",
+    "focus": 0.67,
+    "w": 2172,
+    "h": 724,
+    "before": 2400877,
+    "after": 286632
+   },
+   {
+    "id": "ocean-manta-reef",
+    "name": "가오리",
+    "focus": 0.72,
+    "w": 2172,
+    "h": 724,
+    "before": 2308727,
+    "after": 315092
+   }
+  ]
+ },
+ {
+  "name": "홍콩 느와르",
+  "items": [
+   {
+    "id": "noir-night",
+    "name": "야행",
+    "focus": 0.68,
+    "w": 2172,
+    "h": 724,
+    "before": 2381020,
+    "after": 323217
+   },
+   {
+    "id": "noir-pursuit",
+    "name": "추격",
+    "focus": 0.69,
+    "w": 2172,
+    "h": 724,
+    "before": 2867169,
+    "after": 433211
+   },
+   {
+    "id": "noir-rendezvous",
+    "name": "밀회",
+    "focus": 0.744,
+    "w": 2172,
+    "h": 724,
+    "before": 2004321,
+    "after": 170985
+   }
+  ]
+ },
+ {
+  "name": "골드러시",
+  "items": [
+   {
+    "id": "goldrush-nugget",
+    "name": "살롱",
+    "focus": 0.72,
+    "w": 2172,
+    "h": 724,
+    "before": 2576130,
+    "after": 461947
+   }
+  ]
+ },
+ {
+  "name": "그래파이트",
+  "items": [
+   {
+    "id": "graphite-watch",
+    "name": "시계",
+    "focus": 0.72,
+    "w": 2172,
+    "h": 724,
+    "before": 2261131,
+    "after": 301910
+   },
+   {
+    "id": "graphite-gt",
+    "name": "스포츠카",
+    "focus": 0.64,
+    "w": 2172,
+    "h": 724,
+    "before": 2078545,
+    "after": 201985
+   },
+   {
+    "id": "graphite-stadium",
+    "name": "경기장",
+    "focus": 0.66,
+    "w": 2172,
+    "h": 724,
+    "before": 2327434,
+    "after": 219286
+   }
+  ]
+ },
+ {
+  "name": "클리어",
+  "items": [
+   {
+    "id": "clear-watch",
+    "name": "시계",
+    "focus": 0.71,
+    "w": 2172,
+    "h": 724,
+    "before": 2524181,
+    "after": 277941
+   },
+   {
+    "id": "clear-gt",
+    "name": "스포츠카",
+    "focus": 0.68,
+    "w": 2020,
+    "h": 778,
+    "before": 2473660,
+    "after": 287665
+   },
+   {
+    "id": "clear-stadium",
+    "name": "경기장",
+    "focus": 0.67,
+    "w": 2172,
+    "h": 724,
+    "before": 2406792,
+    "after": 229222
+   }
+  ]
+ },
+ {
+  "name": "공통 로고",
+  "items": [
+   {
+    "id": "wog-lion",
+    "name": "WOG",
+    "focus": 0.5,
+    "w": 2128,
+    "h": 739,
+    "before": 1254856,
+    "after": 411234
+   }
+  ]
+ }
+];
+const $=id=>document.getElementById(id), view=$('view'), divider=$('divider');
+const size=n=>n>=1e6?(n/1e6).toFixed(2)+' MB':(n/1e3).toFixed(1)+' KB';
+const reduction=(a,b)=>((1-b/a)*100).toFixed(1)+'% 절감';
+const all=groups.flatMap(g=>g.items),sum=k=>all.reduce((s,r)=>s+r[k],0);
+$('sumOld').textContent=size(sum('before'));
+$('sumNew').textContent=size(sum('after'));
+$('saving').textContent=reduction(sum('before'),sum('after'));
+let current,zoom=0,split=50,dx=0,dy=0,drag=null,version=0;
+function choose(btn,on){btn.setAttribute('aria-pressed',String(on))}
+function makeButton(parent,name,fn){
+ const b=document.createElement('button'),s=document.createElement('span');
+ s.textContent=name;b.append(s);b.onclick=fn;parent.append(b);return b;
+}
+function divide(n){
+ split=Math.round(Math.max(0,Math.min(100,n)));
+ view.style.setProperty('--split',split+'%');divider.value=split;divider.setAttribute('aria-valuetext','원본 '+split+'%, 최적화본 '+(100-split)+'%');
+ $('line').hidden=split===100||split===0;
+ $('leftTag').hidden=split===0||split<50&&split*view.clientWidth/100<186;
+ $('rightTag').hidden=split===100||split>50&&(100-split)*view.clientWidth/100<186;
+ for(const b of $('modes').children)choose(b,+b.dataset.split===(split===0||split===100?split:50));
+}
+function layout(){
+ if(!current)return;
+ const w=view.clientWidth,h=view.clientHeight,s=zoom||Math.min(w/current.w,h/current.h);
+ const iw=current.w*s,ih=current.h*s;
+ const limit=(d,n)=>Math.sign(d)*Math.min(Math.abs(d),Math.max(0,n/2));
+ dx=limit(dx,iw-w);dy=limit(dy,ih-h);
+ for(const [k,v] of Object.entries({w:iw,h:ih,x:(w-iw)/2+dx,y:(h-ih)/2+dy}))view.style.setProperty('--'+k,Math.round(v)+'px');
+ divide(split);
+}
+function setZoom(z){
+ zoom=z;view.classList.toggle('zoomed',!!zoom);
+ for(const b of $('zooms').children)choose(b,+b.dataset.scale===z);
+ dx=z?(.5-current.focus)*current.w*z:0;dy=0;layout();
+ $('hint').textContent=z?'중앙선을 좌우로 옮겨 비교하세요. 이미지를 드래그하면 확대 영역을 이동할 수 있습니다.':'이미지 위에서 좌우로 드래그해 원본과 최적화본을 비교하세요. 확대하면 세부 묘사를 확인할 수 있습니다.';
+}
+function loadImage(path,alt){
+ const im=new Image();im.alt=alt;im.src='assets/offer/'+path;im.draggable=false;return im;
+}
+async function select(g,item){
+ const token=++version;
+ current=item;view.setAttribute('aria-busy','true');
+ for(const b of $('themes').children)choose(b,b.dataset.theme===g.name);
+ $('scenes').replaceChildren();view.classList.remove('light');
+ if(g.items.length>1){
+  for(const r of g.items)choose(makeButton($('scenes'),r.name,()=>select(g,r)),item===r);
+ }else if(item.id==='wog-lion'){
+  for(const [i,label] of ['어두운 배경','밝은 배경'].entries()){
+   const b=makeButton($('scenes'),label,()=>{view.classList.toggle('light',i===1);for(const el of $('scenes').children)choose(el,el===b)});
+   choose(b,i===0);
+  }
+ }else $('scenes').textContent='세 번째 배너';
+ $('selected').textContent=g.name+' · '+item.name;$('resolution').textContent=item.w+' × '+item.h+' px';
+ $('saved').textContent=reduction(item.before,item.after);$('old').textContent=size(item.before);$('new').textContent=size(item.after);
+ view.style.setProperty('--ratio',item.w/item.h);
+ $('before').replaceChildren();$('after').replaceChildren();
+ const a=loadImage(item.id+'.png',item.name+' 원본'),b=loadImage(item.id+'.avif',item.name+' 최적화본');
+ $('hint').textContent='두 이미지를 불러오고 있습니다.';
+ try{
+  await Promise.all([a.decode(),b.decode()]);if(version!==token)return;
+  $('before').append(a);$('after').append(b);
+  setZoom(zoom);divide(50);
+ }catch{if(version===token)$('hint').textContent='이미지를 불러올 수 없습니다. AVIF를 지원하는 브라우저에서 열어 주세요.'}
+ finally{if(version===token)view.setAttribute('aria-busy','false')}
+}
+for(const g of groups){
+ const b=makeButton($('themes'),g.name,()=>{select(g,g.items[0]);b.scrollIntoView({block:'nearest',inline:'nearest'})});
+ const im=loadImage(g.items[0].id+'.avif','');if(g.items[0].id==='wog-lion')im.className='mark';
+ b.dataset.theme=g.name;b.prepend(im);
+}
+for(const b of $('zooms').children)b.onclick=()=>setZoom(+b.dataset.scale);
+for(const b of $('modes').children)b.onclick=()=>divide(+b.dataset.split);
+divider.oninput=()=>divide(+divider.value);
+function move(e){
+ if(!drag||drag.id!==e.pointerId)return;
+ if(drag.pan){dx=drag.dx+e.clientX-drag.x;dy=drag.dy+e.clientY-drag.y;layout()}
+ else divide((e.clientX-view.getBoundingClientRect().left)*100/view.clientWidth);
+}
+view.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ const x=e.clientX-view.getBoundingClientRect().left;
+ const pan=!!zoom&&(split===0||split===100||Math.abs(x-view.clientWidth*split/100)>25);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan,dx,dy};view.classList.toggle('drag',pan);
+ view.setPointerCapture(e.pointerId);move(e);
+};
+view.onpointermove=move;
+view.onlostpointercapture=()=>{drag=null;view.classList.remove('drag')};
+new ResizeObserver(layout).observe(view);
+const start=groups.find(g=>g.items.some(x=>x.id===location.hash.slice(1)))||groups[0];
+select(start,start.items.find(x=>x.id===location.hash.slice(1))||start.items[0]);
+$('themes').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});
+</script>
+</body>
+</html>
+

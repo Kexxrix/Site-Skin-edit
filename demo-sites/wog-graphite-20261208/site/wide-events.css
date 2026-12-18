@@ -1,0 +1,147 @@
+/* Full-bleed offers in the existing 1244 × 320 home frame. */
+.wide-events{
+  --accent:#ffdc87;--ink:#fffdf4;--from:#fff9cc;--to:#f3aa32;
+  --cta:linear-gradient(115deg,#ffe198,#fff5c8 46%,#edae42);
+  --label:#301b07;--shade:0 2px 8px #0009;
+  isolation:isolate;background:#061815;color:var(--ink);overflow:hidden;
+}
+.wide-art,.wide-petals{position:absolute;inset:0;pointer-events:none}
+.wide-art{
+  background:url(assets/offer/graphite-watch.png) center 43% / cover no-repeat;background-image:image-set("assets/offer/graphite-watch.avif" type("image/avif"),"assets/offer/graphite-watch.png");
+}
+.wide-events[data-event="1"] .wide-art{background-image:url(assets/offer/graphite-gt.png);background-image:image-set("assets/offer/graphite-gt.avif" type("image/avif"),"assets/offer/graphite-gt.png");background-position:center}
+.wide-events[data-event="2"] .wide-art{background-image:url(assets/offer/graphite-stadium.png);background-image:image-set("assets/offer/graphite-stadium.avif" type("image/avif"),"assets/offer/graphite-stadium.png");background-position:center 17%}
+.wide-lead{
+  position:absolute;inset:0 auto 0 88px;display:flex;align-items:flex-start;
+  justify-content:center;color:var(--ink);flex-direction:column;text-shadow:var(--shade);
+}
+.wide-brand{display:flex;align-items:center;height:58px;filter:drop-shadow(0 2px 4px #0005)}
+.wide-brand img{display:block;object-fit:contain}
+.wide-copy{margin:13px 0 22px;font-size:23px;line-height:1.35;font-weight:650;letter-spacing:-.7px}
+.wide-copy h1{
+  font-size:57px;line-height:1.16;letter-spacing:-2.5px;font-weight:900;white-space:nowrap;
+  margin:0 0 7px;color:var(--ink)
+}
+.wide-copy strong{
+  /* Keep the painted edge of the last glyph inside the gradient, even with negative tracking. */
+  padding-inline: .06em var(--ink-end,.08em);margin-inline:-.06em calc(-1 * var(--ink-end,.08em));
+  font-weight:inherit;color:transparent;background:linear-gradient(var(--from) 18%,var(--to) 92%);
+  background-clip:text;-webkit-background-clip:text;text-shadow:none;filter:drop-shadow(var(--shade))
+}
+.wide-copy b{color:var(--accent);font-weight:850}
+.wide-events button{
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  margin:0;background:none;border:0;color:inherit;line-height:1;transition:filter .18s,background-color .18s
+}
+.wide-events button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wide-events button:hover{filter:brightness(1.15)}
+.wide-events svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.wide-actions{display:flex;align-items:center;gap:20px}
+.wide-actions button{font:750 17px/1 PretendardJP,sans-serif;letter-spacing:-.4px;gap:5px;height:42px}
+.wide-actions .event-detail{
+  color:var(--label);padding:0 20px;background:var(--cta);border:1px solid #ffffff6b;
+  box-shadow:inset 0 1px 0 #fff4,0 3px 8px #0004;border-radius:6px;gap:12px;
+}
+.wide-actions .event-all{text-shadow:var(--shade);font-size:16px}
+.wide-actions .event-all:hover{color:var(--accent)}
+.wide-events :is(.event-prev,.event-next){
+  position:absolute;top:50%;translate:0 -50%;width:38px;height:54px;
+  color:white;border-radius:7px;background:#02091063;border:1px solid #fff5;
+}
+.wide-events :is(.event-prev,.event-next):hover{background-color:#020910ae}
+.wide-events :is(.event-prev,.event-next) svg{width:23px;height:23px}
+.wide-events .event-prev{left:15px}
+.wide-events .event-next{right:15px}
+.wide-events .event-pager{
+  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;
+  align-items:center;justify-content:center;padding:0 7px;background:#04081166;border-radius:16px;
+}
+.wide-events .event-pager button{width:24px;height:26px}
+.wide-events .event-pager button::after{
+  content:"";width:8px;height:8px;border-radius:8px;background:#ffffffb3;
+  box-shadow:0 1px 4px #0007;transition:width .18s,background-color .18s;
+}
+.wide-events .event-pager button[aria-current=true]::after{width:22px;background:var(--accent)}
+.wide-events .event-pager button:hover::after{background:white}
+
+/* The artwork is separate from the logo and offer copy. */
+:is([data-skin="clear"],[data-skin="light"]) .wide-events{
+  --ink:#25222b;--accent:#a4580b;--from:#a9670f;--to:#6c3012;
+  --cta:linear-gradient(125deg,#413328,#231c1a);--label:#fff1d3;--shade:0 2px 3px #fffc;background:#f7efe0
+}
+:is([data-skin="clear"],[data-skin="light"]) .wide-art{background-image:url(assets/offer/clear-watch.png);background-image:image-set("assets/offer/clear-watch.avif" type("image/avif"),"assets/offer/clear-watch.png")}
+:is([data-skin="clear"],[data-skin="light"]) .wide-events[data-event="1"] .wide-art{background-image:url(assets/offer/clear-gt.png);background-image:image-set("assets/offer/clear-gt.avif" type("image/avif"),"assets/offer/clear-gt.png")}
+:is([data-skin="clear"],[data-skin="light"]) .wide-events[data-event="2"] .wide-art{background-image:url(assets/offer/clear-stadium.png);background-image:image-set("assets/offer/clear-stadium.avif" type("image/avif"),"assets/offer/clear-stadium.png");background-position:center 22%}
+[data-skin="clear"] .wide-events[data-event="1"] .wide-art::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 20%,#fff5e6a6 35%,transparent 43%);
+}
+:is([data-skin="clear"],[data-skin="light"]) .wide-brand{filter:brightness(.63) saturate(1.2) drop-shadow(0 1px 1px #fff)}
+:is([data-skin="clear"],[data-skin="light"]) .wide-events .event-pager button[aria-current=true]::after{background:#ffd679}
+
+[data-skin="murim"] .wide-events{
+  --ink:#fff5db;--from:#fff5bf;--to:#edb35e;--accent:#ffd98a;--shade:0 2px 5px #011917;
+  --cta:linear-gradient(#bf553b,#8d281e);--label:#ffefbe;
+}
+[data-skin="murim"] .wide-art{background-image:url(assets/offer/murim-tiger.png);background-image:image-set("assets/offer/murim-tiger.avif" type("image/avif"),"assets/offer/murim-tiger.png");background-position:center 7%}
+[data-skin="murim"] .wide-events[data-event="1"] .wide-art{background-image:url(assets/offer/murim-phoenix.png);background-image:image-set("assets/offer/murim-phoenix.avif" type("image/avif"),"assets/offer/murim-phoenix.png");background-position:center 29%}
+[data-skin="murim"] .wide-events[data-event="2"] .wide-art{background-image:url(assets/offer/murim-dragon.png);background-image:image-set("assets/offer/murim-dragon.avif" type("image/avif"),"assets/offer/murim-dragon.png");background-position:center 16%}
+[data-skin="murim"] .wide-events::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#031b20a6,transparent 50%);
+}
+[data-skin="murim"] .wide-lead,[data-skin="murim"] .wide-events button,[data-skin="murim"] .event-pager{z-index:2}
+[data-skin="murim"] .wide-brand,[data-skin="murim"] .wide-copy h1{font-family:Batang,"Noto Serif CJK KR",serif}
+[data-skin="murim"] .wide-brand{height:45px;color:var(--accent);font-size:28px;font-weight:800;letter-spacing:6px;gap:8px}
+[data-skin="murim"] .wide-brand small{
+  background:#a92e22;border:1px solid #fdcd84;color:#ffe7aa;letter-spacing:0;
+  font-size:13px;line-height:1.05;padding:3px;writing-mode:vertical-rl;border-radius:3px
+}
+[data-skin="murim"] .wide-brand::after{content:"";width:100px;height:1px;background:linear-gradient(90deg,#fad581,transparent)}
+[data-skin="murim"] .wide-actions .event-detail{border-radius:3px;border-color:#f4c580;outline:1px solid #e8b96982;outline-offset:-4px}
+
+
+[data-skin="totoro"] .wide-events{
+  --accent:#ffe09d;--ink:#fff9e4;--from:#fff6b3;--to:#ffbf54;
+  --cta:linear-gradient(#fff4ca,#ffcc72);--label:#204633;--shade:0 2px 5px #06251f;
+}
+[data-skin="totoro"] .wide-events .wide-art{
+  background:linear-gradient(90deg,#041f19ed,#0a3029b3 26%,transparent 60%),
+    url(assets/totoro/image-event-bg-09672bb28ffe2b.png) center 23% / cover;
+}
+[data-skin="totoro"] .wide-events[data-event="1"] .wide-art{
+  background:linear-gradient(90deg,#081d30ed,#0a223ca3 26%,transparent 60%),
+    url(assets/totoro/14-11c11e8f1115b9.png) center 13% / cover;
+}
+[data-skin="totoro"] .wide-events[data-event="2"] .wide-art{
+  background:linear-gradient(90deg,#062a1ff2,#20391db3 25%,transparent 62%),
+    url(assets/totoro/image-sports-field-3354eb4cdf6d6a.png) center 65% / cover;
+}
+[data-skin="totoro"] .wide-brand{margin-left:-5px}
+[data-skin="totoro"] .wide-actions .event-detail{border-radius:26px}
+[data-skin="yamato"] .wide-events{
+  --accent:#8ceaff;--from:#e2faff;--to:#65cdff;--ink:#fff;
+  --cta:linear-gradient(#e94b32,#b22018 69%,#88180d);--label:#fff;
+  --shade:0 2px 5px #00102d;
+}
+[data-skin="yamato"] .wide-events .wide-art{
+  background:url(assets/yamato/yamato-art-96631b85e4e03d.png) center / cover;
+}
+[data-skin="yamato"] .wide-art::before{
+  content:"";position:absolute;inset:0 0 0 35%;
+  background:url(assets/offer/yamato-crew.png) center / cover no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 16%);
+}
+[data-skin="yamato"] .wide-events[data-event="1"] .wide-art::before{
+  background:url(assets/yamato/yamato-art3-1a269ca6b588a4.png) center / 548px auto no-repeat;
+}
+[data-skin="yamato"] .wide-events[data-event="2"] .wide-art::before{
+  background:url(assets/yamato/slot-hero-cosmo-zero-062aa1fbffc4.png) center 50% / cover no-repeat;
+}
+[data-skin="yamato"] .wide-brand{height:75px;margin-left:-5px}
+[data-skin="yamato"] .wide-copy{margin:6px 0 18px}
+[data-skin="yamato"] .wide-copy h1{font-style:italic;--ink-end:.26em;word-spacing:2px}
+[data-skin="yamato"] .wide-actions .event-detail{border-color:#ffac80;border-radius:3px}
+@media(prefers-reduced-motion:reduce){
+  .wide-events button,.wide-events .event-pager button::after{transition:none}
+}

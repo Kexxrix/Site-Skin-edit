@@ -1,0 +1,7 @@
+# Preserve mixed line endings and byte-sensitive exported assets on all platforms.
+site/** -text
+*.md text eol=lf
+*.py text eol=lf
+*.cmd text eol=crlf
+.gitignore text eol=lf
+.gitattributes text eol=lf

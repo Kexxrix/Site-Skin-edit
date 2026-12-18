@@ -1,0 +1,65 @@
+@font-face {
+  font-family: ForestFraunces;
+  src: url("../../fonts/Fraunces-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: ForestInter;
+  src: url("../../fonts/Inter-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.forest-display { font-family: ForestFraunces, Georgia, serif; font-weight: 600; }
+.forest-latin { font-family: ForestInter, PretendardJP, sans-serif; }
+.forest-scene-video { opacity: 0; pointer-events: none; }
+.forest-scene-video.is-playing { opacity: 1; }
+.forest-shortcut-lettering {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 240px;
+  height: 132px;
+  max-width: none;
+  pointer-events: none;
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Local file URLs work as backgrounds but not as external CSS masks. */
+  .shortcut-card:hover > .prism-surface.tracking-light + .forest-shortcut-lettering.shortcut-lettering::after {
+    background: var(--lettering-mask) center / cover no-repeat;
+    filter: brightness(1.9);
+    mask: linear-gradient(110deg, transparent 43%, #0004 46%, #000b 48.7%,
+      #000 49.6% 50.4%, #000b 51.6%, #0003 54%, transparent 57%) -5% 0 / 220% 100% no-repeat;
+    animation: forest-letter-sweep 1s linear;
+  }
+  @keyframes forest-letter-sweep { from { mask-position: 100% 0; } }
+}
+html[data-skin="totoro"] {
+  --ink: #2d3235;
+  --muted-ink: #555d62;
+  --panel: #eff0f1;
+  --panel-top: #fff;
+  --panel-edge: #c9ced0;
+}
+[data-skin="totoro"] .nav-title { color: #fff; }
+.league-heading-surface, [data-name="leagueHeader"] {
+  background: #e9ebec;
+}
+[data-skin="totoro"] :is([data-picked=true], .changed-selection[aria-pressed=true]) {
+  outline-color: #37674e !important;
+}
+[data-name="brandImage"] { height: 56px; top: 3px; }
+[data-name="Totoro Casino · 헤더 로고"] { width: 100%; height: 100%; }
+[data-name="Totoro Casino · 이벤트 크레스트"] {
+  width: 50%;
+  height: auto;
+  aspect-ratio: 1906 / 825;
+  left: 25%;
+  top: 5px;
+}
+[data-name="SCROLL · 카지노 콘텐츠"] { overflow: hidden auto; }
+[data-skin="totoro"] [data-name="06 · 카지노 및 슬롯"] [data-name$="-mark"] { background: none; }
+[data-name^="원본 제공사 로고 ·"] { box-shadow: none; }
+[data-name^="원본 제공사 로고 ·"] > img { filter: drop-shadow(0 1px 2px #111d12ed); }
+.provider-card:focus-visible,
+.provider-card:hover { outline: 2px solid #bfa263; outline-offset: -2px; }

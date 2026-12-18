@@ -1,0 +1,219 @@
+/* Each card keeps its original hit area while its visual layers move. */
+.provider-card[data-motion]:hover { filter: none; }
+[data-motion] > * { pointer-events: none; }
+.provider-card.motion-on { z-index: 60; }
+.motion-logo { z-index: 5; }
+.motion-title { z-index: 6; }
+.motion-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fade, .24s) ease-out;
+}
+.motion-playing .motion-video { opacity: 1; }
+[data-motion] [data-name="하단 텍스트 대비"] { transition: opacity var(--fade, .24s) ease-out; }
+[data-motion$="-featured"] [data-name^="원본 제공사 로고"],
+[data-motion="casino-standard"] .motion-logo {
+  transition: left var(--move, .24s), top var(--move, .24s), width var(--move, .24s), height var(--move, .24s);
+}
+[data-motion^="casino-"].motion-on .motion-logo {
+  left: var(--hover-left);
+  top: var(--hover-top);
+  width: var(--hover-width);
+  height: var(--hover-height);
+}
+[data-motion^="casino-"] .motion-title {
+  width: max-content;
+  max-width: 95%;
+  transition: left var(--move, .24s), top var(--move, .24s), translate var(--move, .24s), font-size var(--move, .24s);
+}
+[data-motion^="casino-"].motion-on .motion-title {
+  left: var(--brand-center);
+  translate: -50% -50%;
+}
+[data-motion^="casino-"].motion-on .motion-title p,
+.motion-cta-label {
+  background: linear-gradient(#fff0a1 3.5%, #fff3bf 49.04%, #b1a57a 51.44%);
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 1px #000b);
+}
+[data-motion="casino-featured"].motion-on .motion-title {
+  top: calc(116 * var(--u));
+  font-size: calc(20.4 * var(--u));
+}
+[data-motion="casino-featured"].motion-on .motion-title p {
+  background-image: linear-gradient(90deg,#b57a28,#e99d2b 49.52%,#b57a28);
+}
+[data-motion="casino-featured"] .motion-video { z-index: 2; }
+[data-motion="casino-featured"] :is([data-name^="원본 카드 배경"],[data-name^="원본 인물"],[data-name="로고 대비"]) { transition: opacity .24s ease-out; }
+[data-motion="casino-featured"].motion-playing :is([data-name^="원본 카드 배경"],[data-name^="원본 인물"],[data-name="로고 대비"],[data-name="하단 텍스트 대비"]) { opacity: 0; }
+.motion-cta {
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity .24s ease-out, transform .24s ease-out;
+}
+.motion-on .motion-cta { opacity: 1; }
+[data-motion="casino-featured"] .motion-cta {
+  left: calc(41 * var(--u));
+  top: calc(172 * var(--u));
+  width: calc(175 * var(--u));
+  height: calc(46 * var(--u));
+  gap: calc(10 * var(--u));
+  font-size: calc(26.18 * var(--u));
+  border: 1px solid transparent;
+  background: linear-gradient(#3f3f3f,#161616 53.85%) padding-box, linear-gradient(#fff0a1,#fff3bf 46%,#b1a57a) border-box;
+  transform: translateY(calc(6 * var(--u)));
+}
+[data-motion="casino-featured"].motion-on .motion-cta { transform: translateY(calc(-30 * var(--u))); }
+[data-motion="casino-featured"] .motion-cta-label { color: white; background: none; filter: none; }
+.motion-live-dot {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  border-radius: 50%;
+  background: #ff3838;
+  position: relative;
+}
+.motion-live-dot::after { content: ""; position: absolute; inset: -30%; border-radius: inherit; background: #ff383847; }
+.motion-on .motion-live-dot { animation: wog-live-breathe 1.8s ease-in-out infinite; }
+.motion-on .motion-live-dot::after { animation: wog-live-pulse 1.8s ease-out infinite; }
+@keyframes wog-live-breathe {
+  0%,100% { transform: scale(.94); box-shadow: 0 0 7px #ff38386b; }
+  50% { transform: scale(1.06); box-shadow: 0 0 11px #ff38389e; }
+}
+@keyframes wog-live-pulse {
+  0% { opacity: .28; transform: scale(.72); }
+  72%,100% { opacity: 0; transform: scale(1.36); }
+}
+
+.provider-card[data-motion="casino-standard"] {
+  --move: .4s;
+  overflow: visible;
+  box-shadow: none;
+  border-color: transparent;
+}
+.motion-depth {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--frame-color);
+  border-radius: inherit;
+  box-shadow: var(--frame-shadow);
+  transform: perspective(calc(900 * var(--u))) translateY(0) rotateX(0);
+  transition: transform .4s, box-shadow .4s;
+}
+.motion-print { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.motion-on .motion-depth {
+  transform: perspective(calc(900 * var(--u))) translateY(-3%) rotateX(30deg);
+  box-shadow: 0 0 7px #ff950042, 1.5px 18px 18px -7px #00000094;
+}
+.motion-print [data-name^="원본 인물"] { transition: opacity .3s ease-out; }
+.motion-playing .motion-print [data-name^="원본 인물"] { opacity: 0; }
+.motion-popout {
+  position: absolute;
+  z-index: 4;
+  inset: calc(-110 * var(--u)) calc(-64 * var(--u)) 0;
+  right: calc(var(--pop-right, -64) * var(--u));
+  overflow: hidden;
+}
+.motion-popout::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(28 * var(--u));
+  background: linear-gradient(transparent,#00000014 68%,#0000002e);
+  opacity: 0;
+  transition: opacity .4s;
+}
+.motion-playing .motion-popout::after { opacity: .32; }
+.motion-popout .motion-video {
+  inset: auto auto 0 50%;
+  width: calc(260 * var(--u));
+  max-width: none;
+  height: calc(382 * var(--u));
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
+  transform: translate(calc(-50% + var(--pop-x)),calc(73 * var(--u))) scale(.78);
+  filter: drop-shadow(0 5px 7px #00000024);
+  transition: opacity .22s ease-in, transform .34s cubic-bezier(.42,0,.74,1), filter .22s ease-in;
+}
+.motion-playing .motion-popout .motion-video {
+  filter: drop-shadow(0 10px 12px #0000003d);
+  transform: translate(calc(-50% + var(--pop-x)),calc(-19 * var(--u))) scale(.84);
+  transition: opacity .24s ease-out, transform .44s cubic-bezier(.22,.68,.24,1), filter .36s ease-out;
+}
+[data-motion="casino-standard"].motion-on .motion-title { top: calc(149.5 * var(--u)); font-size: calc(26.3 * var(--u)); }
+[data-motion="casino-standard"] .motion-cta {
+  left: 23.8%;
+  top: 68.96%;
+  width: 52.39%;
+  height: 16.48%;
+  background: #000;
+  box-shadow: 0 0 6px #ff9500a6, inset 0 1px 6px #ffbb0047;
+  font-size: calc(23 * var(--u));
+  letter-spacing: .08em;
+  transform: translateY(calc(10 * var(--u)));
+}
+[data-motion="casino-standard"].motion-on .motion-cta { transform: translateY(0); }
+@property --wog-card-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes wog-card-spin { to { --wog-card-angle: 360deg; } }
+.motion-depth::after, [data-motion="casino-standard"] .motion-cta::before,
+[data-motion="casino-standard"] .motion-cta::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--wog-card-angle),transparent 245deg,#6fb2ffbf 318deg,#ffffff2e 348deg,transparent);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .22s;
+}
+[data-motion="casino-standard"] .motion-cta::before, [data-motion="casino-standard"] .motion-cta::after {
+  padding: calc(2 * var(--u));
+  background: conic-gradient(from var(--wog-card-angle),transparent 250deg,#f6bf3100 280deg,#f6bf31 320deg,#f6bf3100);
+}
+[data-motion="casino-standard"] .motion-cta::after { filter: blur(8px); }
+.motion-on .motion-depth::after { opacity: 1; animation: wog-card-spin 6s linear infinite; }
+[data-motion="casino-standard"].motion-on .motion-cta::before,
+[data-motion="casino-standard"].motion-on .motion-cta::after { opacity: 1; animation: wog-card-spin 2.6s linear infinite; }
+
+[data-motion^="slots-"] .motion-video { z-index: 1; transition-timing-function: ease; }
+[data-motion^="slots-"] [data-name="원본 이미지 색조 통일"] { z-index: 3; transition: opacity var(--fade); }
+[data-motion^="slots-"] [data-name="하단 텍스트 대비"] { z-index: 4; }
+[data-motion^="slots-"]::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  inset: auto 0 0;
+  opacity: 0;
+  transition: opacity var(--fade);
+}
+[data-motion^="slots-"].motion-playing::after { opacity: 1; }
+[data-motion^="slots-"].motion-playing :is([data-name="원본 이미지 색조 통일"],[data-name="하단 텍스트 대비"]) { opacity: 0; }
+[data-motion="slots-standard"] { --fade: .15s; transition: opacity .15s; }
+[data-motion="slots-standard"].motion-on { opacity: .95; }
+[data-motion="slots-standard"]::after { height: 50%; background: linear-gradient(to top,#000b,#0004,transparent); }
+[data-motion="slots-featured"] { --fade: .35s; --move: .35s; }
+[data-motion="slots-featured"]::after { height: 42%; background: linear-gradient(transparent,#0000004d 58%,#000000b8); }
+[data-motion="slots-featured"] [data-name^="원본 카드 배경"] { transition: opacity .35s; }
+[data-motion="slots-featured"].motion-playing [data-name^="원본 카드 배경"] { opacity: 0; }
+[data-motion="slots-featured"] [data-name^="원본 캐릭터"] { z-index: 2; transition: opacity .35s, transform .35s; }
+[data-motion="slots-featured"].motion-playing [data-name^="원본 캐릭터"] { opacity: 0; transform: translateY(50px); }
+[data-motion="slots-featured"].motion-on .motion-logo { width: 213px; height: 89px; top: 1px; left: calc(50% - 106.5px); }
+[data-motion="slots-featured"].motion-on .motion-logo img { object-position: center top; }
+

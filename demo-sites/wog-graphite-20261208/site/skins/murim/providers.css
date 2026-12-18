@@ -1,0 +1,122 @@
+/* Existing graphite card boxes, titles, logos and motion controls retain their own geometry. */
+[data-skin=murim] .provider-card:not([data-motion=casino-standard]),
+[data-skin=murim] .provider-card .motion-depth {
+  border-color:#ac915e;
+  box-shadow:0 1px 3px #10272140,0 0 0 1px #193f36;
+}
+[data-skin=murim] .provider-card [data-name="하단 텍스트 대비"] {
+  background:linear-gradient(transparent,#0b2a28a8 49%,#071c1cf2 100%);
+}
+[data-skin=murim] .provider-card > div > p {
+  color:#fff6da;
+  text-shadow:0 1px 3px #031713,0 0 5px #031713b0;
+}
+[data-skin=murim] .provider-card [data-name^="원본 제공사 로고"] img {
+  filter:drop-shadow(0 1px 2px #071d19ce);
+}
+[data-skin=murim] .provider-card [data-name="원본 이미지 색조 통일"] {
+  background:linear-gradient(118deg,#0e403d7d,#22595112 65%,#021f2452);
+}
+/* This inset is attached to the moving plate for standard cards. */
+[data-skin=murim] .provider-card:not([data-motion=casino-standard])::before,
+[data-skin=murim] .provider-card .motion-print::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:3px;
+  border:1px solid #e5c78782;
+  border-radius:4px;
+  box-shadow:0 0 0 4px #0a302bb5,inset 0 0 6px #0d302b80;
+  z-index:7;
+  background:url(providers/fret.svg) left top / 24px 24px no-repeat;
+}
+/* Sprite sections replace the existing full-bleed image wash. No resize of the layer. */
+[data-skin=murim] [data-page=casino] .provider-card [data-name="로고 대비"] {
+  background:linear-gradient(90deg,#071d1d 0,#041c20ac 17%,rgba(8,32,31,.19) 49%,transparent 71%),
+    linear-gradient(transparent var(--portrait-fade,79%),#092625 var(--portrait-end,105%)),
+    var(--portrait-sheet) var(--portrait-at) / var(--portrait-size,204% auto) no-repeat #123c39;
+}
+[data-skin=murim] [data-page=casino] .provider-card [data-name^="원본 인물"],
+[data-skin=murim] [data-page=casino] .provider-card [data-name^="원본 카드 배경"],
+[data-skin=murim] [data-page=casino] .provider-card .motion-video {visibility:hidden}
+[data-skin=murim] .provider-card[data-motion=casino-featured].motion-playing [data-name="로고 대비"],
+[data-skin=murim] .provider-card[data-motion=casino-featured].motion-playing [data-name="하단 텍스트 대비"] {opacity:1}
+[data-skin=murim] [data-page=casino] .provider-card.motion-on .motion-cta {
+  background:linear-gradient(160deg,#285d53,#0c3634);
+  border:1px solid #d9bc7a;
+  box-shadow:inset 0 0 2px #e4c58689,0 1px 4px #031f1bcc;
+}
+[data-skin=murim] [data-page=casino] .provider-card.motion-on .motion-cta-label,
+[data-skin=murim] [data-page=casino] .provider-card.motion-on .motion-title > p {
+  color:#fff4cb;
+  background:none;
+}
+[data-skin=murim] [data-page=casino] .motion-depth::after,
+[data-skin=murim] [data-page=casino] .motion-cta::before,
+[data-skin=murim] [data-page=casino] .motion-cta::after {content:none}
+
+.provider-card[data-name="에볼루션"],
+.provider-card[data-name="프라그마틱 플레이"] {
+  --portrait-sheet:url(providers/royal.png);
+  --portrait-size:100% auto;
+}
+.provider-card[data-name="에볼루션"] {--portrait-at:center 1.5%}
+.provider-card[data-name="프라그마틱 플레이"] {--portrait-at:center 85%}
+
+.provider-card[data-name="TG 스피드"],
+.provider-card[data-name="닭싸움"],
+.provider-card[data-name="두윈"],
+.provider-card[data-name="드림게임"] {
+  --portrait-sheet:url(providers/seasons.png);
+  --portrait-size:312% auto;
+  --portrait-fade:58%;
+  --portrait-end:82%;
+}
+.provider-card[data-name="TG 스피드"] {--portrait-at:25.5% 0}
+.provider-card[data-name="닭싸움"] {--portrait-at:85.5% 0}
+.provider-card[data-name="두윈"] {--portrait-at:25.5% calc(100% - 31px)}
+.provider-card[data-name="드림게임"] {--portrait-at:91% calc(100% - 31px)}
+
+.provider-card[data-name="로얄 카지노"],
+.provider-card[data-name="마이크로게이밍 카지노"],
+.provider-card[data-name="벳 게임즈 TV"],
+.provider-card[data-name="빅게이밍"] {
+  --portrait-sheet:url(providers/palace.png);
+}
+.provider-card[data-name="로얄 카지노"] {--portrait-at:1% 0}
+.provider-card[data-name="마이크로게이밍 카지노"] {--portrait-at:98.5% 0}
+.provider-card[data-name="벳 게임즈 TV"] {--portrait-at:1% 100%}
+.provider-card[data-name="빅게이밍"] {--portrait-at:100% 100%}
+
+.provider-card[data-name="사게이밍"],
+.provider-card[data-name="섹시카지노"],
+.provider-card[data-name="스카이윈드"],
+.provider-card[data-name="엑스피지"] {
+  --portrait-sheet:url(providers/water.png);
+}
+.provider-card[data-name="사게이밍"] {--portrait-at:1.8% 0}
+.provider-card[data-name="섹시카지노"] {--portrait-at:98.5% 0}
+.provider-card[data-name="스카이윈드"] {--portrait-at:1.8% 100%}
+.provider-card[data-name="엑스피지"] {--portrait-at:100% 100%}
+
+.provider-card[data-name="오리엔탈 게이밍"],
+.provider-card[data-name="올벳 라이브"],
+.provider-card[data-name="윈퍼니티"],
+.provider-card[data-name="이주기"] {
+  --portrait-sheet:url(providers/flowers.png);
+}
+.provider-card[data-name="오리엔탈 게이밍"] {--portrait-at:1.8% 0}
+.provider-card[data-name="올벳 라이브"] {--portrait-at:98.5% 0}
+.provider-card[data-name="윈퍼니티"] {--portrait-at:1% 100%}
+.provider-card[data-name="이주기"] {--portrait-at:100% 100%}
+
+.provider-card[data-name="프리티 게이밍"],
+.provider-card[data-name="플레이텍 카지노"],
+.provider-card[data-name="핫로드"],
+.provider-card[data-name="호게이밍"] {
+  --portrait-sheet:url(providers/mist.png);
+}
+.provider-card[data-name="프리티 게이밍"] {--portrait-at:1.8% 0}
+.provider-card[data-name="플레이텍 카지노"] {--portrait-at:98.5% 0}
+.provider-card[data-name="핫로드"] {--portrait-at:1.8% 100%}
+.provider-card[data-name="호게이밍"] {--portrait-at:100% 100%}

@@ -1,0 +1,57 @@
+@font-face {
+  font-family: YamatoFraunces;
+  src: url("../../fonts/Fraunces-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: YamatoInter;
+  src: url("../../fonts/Inter-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.yamato-display { font-family: YamatoFraunces, Georgia, serif; }
+.yamato-latin { font-family: YamatoInter, PretendardJP, sans-serif; }
+html[data-skin="yamato"] {
+  color-scheme: dark;
+  --ink: #f1f4fa;
+  --muted-ink: #b7c5d7;
+  --panel: #122034;
+  --panel-top: #243750;
+  --panel-edge: #364963;
+}
+[data-skin="yamato"] .nav-sub-panel button:is(:hover, :focus-visible) { background: #34485f; }
+[data-skin="yamato"] .nav-sub-panel button:is(:hover, :focus-visible) span { -webkit-text-fill-color: white; }
+/* Keep the gleam clipped to the icon when the page is opened from disk. */
+[data-skin="yamato"] .nav-sweep {
+  background: var(--header-icon) center / 52px 52px no-repeat;
+  filter: brightness(2);
+  mask: linear-gradient(110deg, transparent 36%, #000c 50%, transparent 66%) 150% 0 / 230% 100%;
+}
+[data-skin="yamato"] .nav-zone:is(:hover, :focus-within) .nav-sweep { animation-name: yamato-icon-shine; }
+@keyframes yamato-icon-shine {
+  0% { opacity: 0; mask-position: 150% 0; }
+  5%, 22% { opacity: .85; }
+  50%, 100% { opacity: 0; mask-position: -95% 0; }
+}
+[data-skin="yamato"] .wog-dialog h2, [data-skin="yamato"] .slip-list button { color: #ffc298; }
+[data-skin="yamato"] :is([data-picked=true], .changed-selection[aria-pressed=true]) { outline-color: #f66552 !important; }
+[data-name="SCROLL · 카지노 콘텐츠"] { overflow: hidden auto; }
+[data-skin="yamato"] [data-name="06 · 카지노 및 슬롯"] [data-name$="-mark"] { background: none; }
+.yamato-scene-video { opacity: 0; pointer-events: none; }
+.yamato-scene-video.is-playing { opacity: 1; }
+[data-name="YAMATO ART · 좌측 레일 카지노"] :is(img, video) {
+  object-position: 50% 4%;
+}
+/* Only the still has a transparent gutter. Keep the full width of the moving shot. */
+[data-name="YAMATO ART · 좌측 레일 카지노"] img { transform: scale(1.1); }
+[data-name="YAMATO ART · 홈 바로가기 casino"] > :is(img, video) { object-position: center top; }
+[data-name="슬롯 바로가기 영상"] > [data-name="quick-movie-video"] { top: 0; }
+[data-name="YAMATO ART · 좌측 레일 슬롯"] :is(img, video) { object-position: right center; }
+[data-name^="YAMATO ART · 홈 추천 casino-"] img {
+  object-position: 50% 25%;
+  transform: scale(1.075);
+}
+[data-name^="원본 제공사 로고 ·"] { box-shadow: none; }
+[data-name^="원본 제공사 로고 ·"] > img { filter: drop-shadow(0 1px 2px #030a16ad); }
+.provider-card:is(:hover, :focus-visible) { outline: 2px solid #c9544e; outline-offset: -2px; }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 883 108" preserveAspectRatio="none">
+<defs>
+<linearGradient id="metal" x2=".14" y2="1">
+ <stop stop-color="#80888b"/><stop offset=".06" stop-color="#fff"/><stop offset=".22" stop-color="#bbbfc3"/><stop offset=".39" stop-color="#f8fafc"/><stop offset=".55" stop-color="#e7eae9"/><stop offset=".58" stop-color="#858c92"/><stop offset=".78" stop-color="#b7bcc2"/><stop offset=".98" stop-color="#eff5f8"/><stop offset="1" stop-color="#8c9298"/>
+</linearGradient>
+<linearGradient id="rake"><stop stop-color="#34383f"/><stop offset=".07" stop-color="#fff"/><stop offset=".16" stop-color="#383c40"/><stop offset=".21" stop-color="#fbffff"/><stop offset=".34" stop-color="#727679"/><stop offset=".42" stop-color="#fff"/><stop offset=".46" stop-color="#41464c"/><stop offset=".65" stop-color="#effaff"/><stop offset=".7" stop-color="#595e64"/><stop offset=".89" stop-color="#fff"/><stop offset=".99" stop-color="#63696e"/></linearGradient>
+<filter id="rough" x="0%" y="0%" width="100%" height="100%"><feTurbulence baseFrequency=".12 .63" numOctaves="4" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/><feComposite operator="in" in2="SourceGraphic"/></filter>
+<path id="letters" fill-rule="evenodd" d="M0 89V0h31l26 47L83 0h31v89H87V40L65 79H49L27 40v49Z
+M122 89V0h85v21h-57v13h50v19h-50v15h59l-5 21Z
+M217 17L234 0h72v23h-54l-7 7v29l6 7h55l-5 23h-67l-17-17Z
+M314 0h28v32h41V0h28v89h-28V56h-41v33h-28Z
+M416 89l31-89h47l31 89h-30l-5-16h-40l-5 16zM456 53h28l-11-33h-6Z
+M530 89V0h30l41 48V0h27v89h-29l-42-48v48Z
+M636 0h28v89h-28Z
+M672 17l17-17h72v23h-54l-7 7v29l6 7h55l-5 23h-67l-17-17Z
+M759 89l31-89h47l31 89h-30l-5-16h-40l-5 16zM799 53h28l-11-33h-6Z"/>
+</defs>
+<g transform="translate(38 5) scale(.967 1) skewX(-21)" stroke-linejoin="bevel">
+<use xlink:href="#letters" transform="translate(3 7)" fill="#050608" stroke="#060809" stroke-width="8"/>
+<use xlink:href="#letters" transform="translate(3 5)" fill="#292d30" stroke="url(#rake)" stroke-width="4"/>
+<use xlink:href="#letters" fill="url(#metal)" stroke="#17191a" stroke-width="4"/>
+<use xlink:href="#letters" fill="url(#metal)" stroke="url(#rake)" stroke-width="3"/>
+<use xlink:href="#letters" fill="url(#metal)" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/>
+<use xlink:href="#letters" opacity=".42" filter="url(#rough)"/>
+</g></svg>

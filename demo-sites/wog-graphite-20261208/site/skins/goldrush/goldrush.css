@@ -1,0 +1,431 @@
+/* Gold Rush · scarlet sunsets, ink and tooled brass. */
+:root{
+ --fg:#fff7e6;--accent:#ffd27f;--rim:#c18c5aaf;--jade:#80e6d4;--gold:#ffda88;
+ --hide:url(surfaces.png) 0 0/204% 205% no-repeat;
+ --walnut:url(surfaces.png) 100% 0/203% 204% no-repeat;
+ --damask:url(surfaces.png) 100% 100%/203% 204% no-repeat;
+ --parchment:url(surfaces.png) 0 100%/202% 203% no-repeat;
+ --paper:linear-gradient(124deg,#1b0909db,#0d0807e5 67%,#270a07cd),var(--hide);
+ --deep:linear-gradient(155deg,#23090ac2,#0e0707cf),var(--walnut);
+ --key:linear-gradient(180deg,#381713b8,#150907ed 48%,#0b0706e0),var(--walnut);
+ --well:linear-gradient(120deg,#1e130e,#110d0a 65%,#23160d);
+ --red:linear-gradient(180deg,#e63521,#ba130c 46%,#820701 76%,#b2210b);
+ --jade-key:linear-gradient(#167f78,#09514e 48%,#063135);
+ --sun:linear-gradient(#fff2ad,#ffcb6d 50%,#c48034);
+ --glint:inset 0 1px #ffda916b,inset 0 -2px #8c4c1c68,0 0 0 1px #130800,0 2px 4px #070100b8;
+ --bar:linear-gradient(100deg,#7e0e098c,#36100bcc 34%,#180808c9 66%,#430a0694),var(--hide);
+ --pin:radial-gradient(circle at 40% 33%,#fffdce 2%,#ffcd68 22%,#b2651a 39%,#401606 60%,#ffd895 69%,#281200 74%,transparent 77%);
+ --studs:var(--pin) 4px 4px/10px 10px no-repeat,var(--pin) right 4px top 4px/10px 10px no-repeat,
+   var(--pin) 4px calc(100% - 4px)/10px 10px no-repeat,var(--pin) right 4px bottom 4px/10px 10px no-repeat;
+}
+html{background:#1c100b;color-scheme:dark}
+body{color:var(--fg);background:#1c100b}
+.gr-view{position:fixed;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;background:#3e1d0b url(railway-town.png) center 45%/cover}
+.gr-view::before{
+ content:"";position:absolute;inset:0;background:linear-gradient(#12080640,#28100712 30%,#19090657 94%),
+ radial-gradient(ellipse at 50% 50%,#220e05a6,transparent 70%)
+}
+.gr-haze{position:absolute;bottom:0;left:0;width:100%;height:54%}
+.stage>[data-node-id],.stage [data-name=app-body]{background:transparent!important}
+.stage :where(.border,.border-2):not(.provider-card,.provider-card *){
+ border-color:var(--rim);box-shadow:var(--glint);border-radius:4px
+}
+.stage :where(div[class*="drop-shadow-"]):not(.provider-card *,.provider-card){filter:none}
+.stage :where(div[class*="shadow-[inset"]):not(.provider-card *){box-shadow:inset 0 1px #ffe8be14}
+.stage p:not(:where(.provider-card p)){color:var(--fg);text-shadow:0 1px 2px #010306c4}
+.stage .bg-clip-text:not(.provider-card *){background:none!important;filter:none}
+.stage .bg-clip-text:not(.provider-card *) p{background:none!important;color:var(--accent)}
+.stage [data-wash=paper]:not(.provider-card *){background:var(--paper)!important}
+.stage [data-wash=key]:not(.provider-card *){background:var(--key)!important}
+.stage [data-wash=well]{background:var(--well)!important;box-shadow:inset 0 2px 5px #0006}
+.stage [data-wash=foil]{background:var(--red)!important}
+.stage [data-name]:has(>[data-wash=paper]){
+ border-color:#eeb562b8;box-shadow:var(--glint)
+}
+.stage :is([data-name=Divider],[data-name$="구분선"],[data-name="헤더 하단 금속 이음선"]){
+ background:linear-gradient(90deg,#c8a57820,#b896688a,#c8a57825)!important
+}
+.stage :is([data-name="선택된 메뉴"],[data-name="Selected tab indicator"]){background:var(--gold)!important}
+.stage .wog-control:focus-visible,.route-link:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.stage .wog-control:hover:not(.provider-card,.shortcut-card,.nav-motion){filter:brightness(1.2)}
+.stage [data-name]:has(>[data-wash=key]):is(.wog-control:hover,:has(>.route-link:hover)){
+ border-color:#fad096;box-shadow:inset 0 0 10px #faac5e33,0 0 9px #ff78333d
+}
+.stage .route-link:hover{background:#f9ac5417}
+.wog-input,.wog-input.amount{color:white;outline-color:var(--gold);caret-color:var(--gold)}
+.wog-input::placeholder,.local-empty{color:#dadacb}
+.wog-dialog{
+ background:var(--paper);
+ color:#fff7ef;border-color:#e1ad72;box-shadow:0 12px 72px #000b,var(--glint)
+}
+.wog-dialog h2,.wog-dialog label{color:var(--gold)}
+.wog-dialog::backdrop{background:#010509bb}
+.wog-dialog button,.wog-dialog button:hover{background:var(--red);border-color:#f68b64;color:#fff8ef}
+.wog-dialog input,.wog-dialog textarea{background:#151312;color:white;border-color:var(--rim)}
+.wog-dialog img{background:var(--deep)}
+
+/* The station.  Keep every 120 × 62 target in the original grid. */
+.stage [data-name=app-header]{background:#180b06;isolation:isolate;box-shadow:0 2px 12px #050202aa}
+.stage [data-name="GNB v8"]{background:transparent}
+.stage [data-name="GNB v8"]>[data-name$="· ORIGINAL CSS"]{background:linear-gradient(90deg,#81501d,#ffecac,#9b531f,#ffe399,#713211)!important;box-shadow:none}
+.stage [data-name=brandWrap]{overflow:visible}
+.stage [data-name=gnbBgGradient]{
+ background:linear-gradient(90deg,#480a06bf,#250504b8 23%,#0b0605d1 55%,#430706b5),var(--walnut)!important;
+ box-shadow:inset 0 -1px #e8b576aa,inset 0 1px #db9d5947
+}
+.stage [data-name=gnbBgGradient]::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(115deg,transparent 36%,#ffac490b 43%,#ffcf772b 45%,transparent 51%,#ffc27424 63%,transparent 68%) 105% 0/300% 100%
+}
+.stage [data-name=gnbBgOverlay] img,.stage [data-name=brandWrap]>[data-name$="· ORIGINAL CSS"]{opacity:0}
+.stage [data-name=brandImage]{visibility:hidden}
+.stage [data-name="홈으로 이동"]::before{
+ content:"";position:absolute;left:26px;top:4px;width:54px;height:54px;
+ background:url(relics.png) left top/300% 200%;filter:drop-shadow(0 2px 2px #0c0502)
+}
+.stage [data-name="홈으로 이동"]::after{
+ content:"WOG";position:absolute;top:0;left:86px;letter-spacing:-.05em;font:900 42px/46px Georgia,serif;
+ background:linear-gradient(#fed489,#fff5c7 30%,#f1ab44 56%,#ffe694 73%,#a64c10);
+ background-clip:text;color:transparent;filter:drop-shadow(0 2px #6d2406) drop-shadow(0 2px 2px #090401);pointer-events:none
+}
+.stage [data-name=brandWrap]::after{
+ content:"WAY OF GLORY";position:absolute;top:44px;left:90px;font:800 10px/11px PretendardJP,sans-serif;letter-spacing:.27em;color:var(--gold);pointer-events:none
+}
+.stage [data-name="header-top-bar"]{background:var(--deep)!important;box-shadow:inset 0 -1px #ffc365c9}
+.stage [data-name=topbar-right] [data-name=item] [data-wash=key]{background:linear-gradient(#ffe5a014,#9c7f4d12)!important}
+.stage [data-name=topbar-right] [data-name=lucide]{filter:grayscale(1) brightness(1.55) sepia(.35)}
+.stage :is([data-name="GNB · 비로그인"],[data-name="GNB utility"]) .border{border-color:#ffcc8780}
+.stage [data-name="GNB · 비로그인"] [data-name="회원가입"] [data-wash=key]{background:var(--red)!important}
+.stage .nav-motion{--title-gold:linear-gradient(#fff9dd,#ffe2a0 63%,#efb96e)}
+.stage .nav-motion [data-name="현재 메뉴 표시"]{opacity:0}
+.stage .nav-motion [data-name=badge]{border-color:#7eeed48c!important;background:#065e50!important;box-shadow:0 0 6px #46ebc255}
+.stage .nav-motion:has([data-label="인플레이"]) [data-name=badge]{background:#ac180d!important;border-color:#ff9879!important;box-shadow:0 0 6px #fb2f1c66}
+.stage .nav-zone .nav-title{font-size:16px;font-weight:790;color:#fffaee;text-shadow:0 1px 3px black}
+.stage .nav-zone .nav-motion::after{
+ inset:0;width:100%;height:100%;transform:none;background:radial-gradient(ellipse at 50% 98%,#dc791ab5,transparent 78%);
+ border-bottom:2px solid #ffcf7c;box-shadow:0 3px 10px -6px #ff8223
+}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-title{transform:translate(-50%,calc(-50% + 14px))}
+.stage .nav-zone .nav-motion::before{
+ width:30px;height:30px;top:17px;background:url(relics.png) center top/300% 200% no-repeat;
+ transform:translate(-50%,-30%) scale(.4) rotate(-140deg);
+ transition:opacity .18s,transform .5s cubic-bezier(.15,.86,.3,1.24);filter:drop-shadow(0 1px 3px #190a04)
+}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-motion::before{transform:translate(-50%,-50%) scale(1)}
+.stage .nav-sweep,.stage .nav-sparks{display:none}
+.stage .nav-sub-panel{background:var(--deep);border-color:#d59b5eab;box-shadow:0 8px 18px #0008,var(--glint)}
+.stage .nav-sub-panel button:is(:hover,:focus-visible){background:#a9251c99;color:white}
+.stage .nav-sub-panel button:is(:hover,:focus-visible) span{background:none;-webkit-text-fill-color:#fff5cd}
+
+/* Section titles and side rails. */
+.stage :is([data-name="패널 헤더 면"],[data-name="스포츠 섹션 헤더"],[data-name=border-b],[data-name=h4]){
+ background:var(--bar)!important;--fg:#fff3d3;--accent:var(--gold);box-shadow:inset 0 1px #ffe8ba2a,inset 0 -1px #e4a66462
+}
+.stage :is([data-name="GAMES"],[data-name="PLAY"],[data-name="HOT"],[data-name="LIVE"],[data-name$="title-badge"],[data-name="BET"],[data-name="bet-amount-badge"]){
+ --fg:#ffefc9;--accent:#ffefc9;--color:var(--jade-key);border-color:#70d6b6b0!important;border-radius:2px!important;
+ box-shadow:0 0 5px #33e59b38!important;overflow:hidden
+}
+.stage :is([data-name="LIVE"],[data-name="HOT"],[data-name="latest-game-title-badge"],[data-name="BET"]){
+ --fg:white;--color:var(--red);border-color:#ff8762bd!important;box-shadow:0 0 6px #ff352546!important
+}
+.stage :is([data-name="GAMES"],[data-name="PLAY"],[data-name="HOT"],[data-name="LIVE"],[data-name$="title-badge"],[data-name="BET"],[data-name="bet-amount-badge"])>[aria-hidden=true]{background:var(--color)!important;box-shadow:inset 0 1px #fff7ca35}
+.stage :is([data-name="퀵 메뉴 바로가기"],[data-name="계정 바로가기 · 비로그인"],[data-name="회원 정보"],[data-name=search-card])>[data-wash=paper]{background:var(--deep)!important}
+.stage :is([data-name="퀵 메뉴 바로가기"],[data-name="회원 정보"],[data-name="계정 바로가기 · 비로그인"]) .border{
+ border-color:#d5964aad;box-shadow:var(--glint)
+}
+.stage :is([data-name=search-row],[data-name="아직 선택 내역 없음"],[data-name="베팅 요약"],[data-name="Amount input"],[data-name=bet-summary],[data-name=bet-input],[data-name=balance-row]){--accent:var(--gold);border-color:var(--rim)}
+.stage [data-name=sidebar-section]:has([data-name=sports-title-badge])>[data-wash=paper]::after{
+ content:"";position:absolute;bottom:7px;left:8px;right:8px;height:63px;pointer-events:none;
+ background:linear-gradient(90deg,#1f0d05aa,transparent,#1f0d05aa),url(high-stakes.png) center 100% /100% 310%;
+ mask-image:linear-gradient(transparent,black 86%);opacity:.72
+}
+.stage [data-name=sport-row]{background:#20161226!important;border-color:#fed99b23;box-shadow:none}
+.stage [data-name=sport-row]:hover{background:#a525205a!important}
+.stage [data-name=sport-chevron] img{filter:brightness(1.6) sepia(.5)}
+.stage :is([data-name=sidebar-section],[data-name=section-card],[data-name="베팅 슬립"])>[data-wash=paper]{background:var(--paper)!important}
+.stage :is([data-name="슬립 슬롯 · 아이콘 안쪽 면"],[data-name=bet-empty] [data-name=icon-wrap]){border:0;overflow:visible;box-shadow:none;background:none!important}
+.stage :is([data-name="슬립 슬롯 · 아이콘 안쪽 면"]>div,[data-name="슬립 빈 상태 아이콘"],[data-name=bet-empty] [data-name=icon-wrap]>div){visibility:hidden}
+.stage :is([data-name="슬립 슬롯 · 아이콘 안쪽 면"],[data-name=bet-empty] [data-name=icon-wrap])::after{
+ content:"";position:absolute;inset:-5px;background:url(relics.png) center bottom/300% 200%;filter:drop-shadow(0 2px 2px #270904)
+}
+.stage :is([data-name="아직 선택 내역 없음"],[data-name=bet-empty])>[aria-hidden=true]:first-child:not(.slip-list){
+ background:linear-gradient(0deg,#130804da,#10080582),url(railway-town.png) center 51% /cover!important
+}
+.stage .slip-list{background:#1b110a}
+.stage .slip-list button{color:#ffedcb;border-color:var(--rim)}
+.stage .slip-list button:hover{color:#fff}
+.stage :is([data-name*="베팅하기"],[data-name=bet-submit]){border-color:#ef915d!important;box-shadow:0 1px 9px #df321832}
+.stage [data-name*="베팅하기"]>[aria-hidden=true]:first-child,.stage [data-name=bet-submit]{background:var(--red)!important;box-shadow:inset 0 1px #ffc49b88,inset 0 -3px 6px #580d0977}
+.stage :is([data-name*="베팅하기"],[data-name=bet-submit]) p{color:#fff0ce;text-shadow:0 1px #5c0609}
+
+.stage :is([data-name="아직 선택 내역 없음"],[data-name=bet-empty])>[aria-hidden=true]:first-child:not(.slip-list)::before{
+ content:"";position:absolute;top:16%;left:1%;width:20%;aspect-ratio:1;background:url(relics.png) right bottom/300% 200%;
+ filter:drop-shadow(0 0 8px #ff950764);transform-origin:52% 5%
+}
+.stage :is([data-name="베팅 슬립"],[data-name=bet-card],[data-name="퀵 메뉴 바로가기"],[data-name="계정 바로가기 · 비로그인"],
+ [data-name="스포츠 섹션 헤더"],[data-name="패널 헤더 면"],[data-name=section-card],[data-name="07 · TOP 5 랭킹"]>.border){
+ box-shadow:var(--glint),inset 0 0 0 3px #301505,inset 0 0 0 4px #e4a85094
+}
+.stage [data-name="스포츠 섹션 헤더"]::before,.stage [data-name="패널 헤더 면"]::before{
+ content:"";position:absolute;inset:3px;box-shadow:inset 0 1px #f8c06f60,inset 0 -1px #f8c06f4a;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#ebb460 22%,#b17939 44%,transparent 44%,transparent 56%,#b17939 56%,#ebb460 78%,transparent) center/320px 1px no-repeat,
+ radial-gradient(ellipse at 50% 0,transparent 60%,#e7a94c 65%,transparent 70%) center 52%/100px 16px no-repeat
+}
+.stage [data-name="스포츠 섹션 헤더"]::after,.stage [data-name="패널 헤더 면"]::after{
+ content:"";position:absolute;width:30px;height:30px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
+ background:url(relics.png) left top/300% 200%;filter:drop-shadow(0 1px 2px #180600)
+}
+.stage :is([data-name*="베팅하기"],[data-name=bet-submit])::after{
+ content:"";position:absolute;inset:5px;border:1px solid #ffcc7d96;pointer-events:none;
+ background:var(--pin) 9px center/11px 11px no-repeat,var(--pin) right 9px center/11px 11px no-repeat;border-radius:4px
+}
+.stage [data-name="우측 배너 · 6장"]>[data-name^="우측 배너 "]{background:#0d1112;isolation:isolate;box-shadow:0 1px 4px #0008}
+.rush-notice{
+ --x:50%;--y:50%;--light:#fbd28a;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:2px;padding-right:87px;white-space:nowrap;border-radius:inherit;
+ background:linear-gradient(90deg,#41140ec2,#260c06c9 52%,#14070488),var(--damask);
+ color:#fff8e4;text-align:center;text-shadow:0 2px 4px #000
+}
+.rush-notice::before{
+ content:"";position:absolute;right:0;top:-14px;width:91px;height:91px;background:url(treasures.png) var(--x) var(--y) /306% 306%;
+ mask-image:linear-gradient(90deg,transparent,black 23%)
+}
+.rush-notice::after{content:"";position:absolute;inset:3px;pointer-events:none;border:1px solid #e8b16a52;border-left-color:#ffc171}
+.rush-notice strong,.rush-notice span,.rush-notice small{position:relative;z-index:1}
+.rush-notice strong{font-size:20px;line-height:24px;font-weight:890;letter-spacing:-.052em}
+.rush-notice span{font-size:13px;font-weight:670;line-height:16px;letter-spacing:-.025em;color:#e7dfcd}
+.rush-notice em{font-style:normal;color:var(--light)}
+.rush-notice:is([data-name$="-2"],[data-name$="-4"]){--light:#76ebc3;background:linear-gradient(90deg,#032628ed,#031519c2 62%,#351306ab),var(--damask)}
+.rush-notice[data-name$="-2"]{--x:100%}
+.rush-notice[data-name$="-3"]{--x:0%;--y:100%}
+.rush-notice[data-name$="-4"]{--y:100%}
+.rush-notice[data-name$="-5"]{--x:100%;--y:100%}
+.rush-notice[data-name$="-6"]{--light:#ff8b7a}
+.rush-notice[data-name$="-6"]::before{
+ content:"19";display:grid;place-content:center;right:25px;top:3px;width:43px;height:43px;border-radius:50%;
+ background:#120706;color:#fff;font-size:25px;font-weight:880;letter-spacing:-.04em;border:3px solid #fa4732;mask:none;box-shadow:0 0 9px #ff301755
+}
+.rush-notice small{position:absolute;bottom:1px;right:13px;width:67px;font-size:9.5px;font-weight:800;color:white;line-height:12px}
+.stage [data-name="레벨 0"]>[aria-hidden=true]:first-child,.stage :is([data-name=convertButton],[data-name=max],[data-name=clear],[data-name=authLogoutButton],[data-name="슬립 유지 · OFF"],[data-name=toggle])>[aria-hidden=true]:first-child{background:var(--key)!important}
+.stage :is([data-name=balance-row],[data-name=bet-limit-status],[data-name=bet-input],[data-name=bet-summary],[data-name=search-row])>[aria-hidden=true]:first-child{background:var(--well)!important}
+.stage [data-name=bet-summary-row] [data-name=value]>div:first-child p{white-space:nowrap;width:100%;min-width:max-content;align-self:flex-end}
+.stage [data-name=sidebar-l] :is([data-name=sidebar-section],[data-name=section-card]),
+.stage :is([data-name=user-card],[data-name=bet-card],[data-name=bet-amount-section]){background:var(--paper)!important}
+.stage [data-name=sidebar-l] :is([data-name=search-card],[data-name="퀵 메뉴 바로가기"]){background:var(--deep)!important}
+.stage [data-name=sidebar-l] [data-name="퀵 메뉴 바로가기"] [class*="from-[#3d3524]"]{background:var(--key)!important}
+.stage [data-name=sidebar-l] [data-name=section-card] [data-name=border-b]:not(:has([data-name="latest-game-title-badge"])){background:none!important}
+
+.stage [data-name="스포츠 섹션 헤더"]>[data-name="국내형 스포츠"]>[aria-hidden=true]:first-child{background:var(--red)!important}
+.stage [data-name="슬롯 분류"]>[data-name$="· 선택"]>[aria-hidden=true]:first-child{background:var(--red)!important}
+.stage :is([data-name="퀵 메뉴 바로가기"],[data-name=user-actions]) [data-wash=foil]{background:var(--sun)!important}
+/* Sports filter on the stagecoach trail. */
+.stage :is([data-name="종목 필터"],[data-name=sportBar]){
+ background:linear-gradient(90deg,#2c140be3,#2513046b 41%,#210c0222),url(high-stakes.png) center 92% /100% auto!important;
+ border-color:var(--rim);isolation:isolate
+}
+.stage [data-name="종목 필터"]>[aria-hidden=true]:first-child{background:transparent!important}
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [role=button]{filter:none!important;--fg:white}
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [role=button]>[aria-hidden=true]:first-child{background:var(--key)!important}
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [role=button]:is(:hover,:focus-visible){box-shadow:inset 0 0 16px #ff7f5877;border-color:#eaac6f}
+.stage :is([data-name$=" 경기 수"],[data-name=sportCount]){background:#062b28db!important;--fg:white;box-shadow:0 0 0 1px #6adcc899}
+.stage [data-name$=" 경기 수"]>div:first-child{background:none!important}
+.stage :is([data-name="종목 필터"],[data-name="슬롯 분류"]) [data-name$="· 선택"]:not(.changed-selection)>[aria-hidden=true]:first-child,
+.stage [data-name=sportList]>:first-child>[data-name=sportTab]:not(.changed-selection)>[aria-hidden=true]:first-child,
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [aria-pressed=true]>[aria-hidden=true]:first-child{background:var(--red)!important}
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [aria-pressed=true]{border-color:#fbdc97;outline:1px solid #fdcb7b!important;outline-offset:-1px}
+.stage :is([data-name="종목 필터"],[data-name=sportBar]) [aria-pressed=false]>[aria-hidden=true]:first-child{background:var(--key)!important}
+
+
+/* 1244 × 320. Blender render and two illustrated panoramas. */
+.stage .rush-events{
+ isolation:isolate;scroll-margin-top:105px;color:#fff7ee;background:#200b05;
+ border-color:#ffc677;box-shadow:0 2px 9px #0009,0 0 12px #e8551812
+}
+.rush-events::after{
+ content:"";position:absolute;inset:2px;pointer-events:none;border-radius:inherit;background:var(--studs);border:1px solid #fbbe6666;
+ box-shadow:inset 0 1px 1px #ffdaa34d,inset 0 -1px #fad1965e,inset 0 0 40px #08070955
+}
+.event-scene,.event-scene i,.event-scene::after,.event-dust{
+ position:absolute;inset:0;pointer-events:none
+}
+.event-scene{isolation:isolate;overflow:hidden}
+.event-scene i{
+ opacity:0;transition:opacity .65s ease
+}
+.event-scene i:first-child{background:#200a08 url(dry-creek.png) center/cover no-repeat}
+.express-film{display:block;width:100%;height:100%;object-fit:cover}
+.express-film[hidden]{display:none}
+.event-scene i:nth-child(2){background-position:50% 50%}
+.event-scene .mesa{display:block;width:100%;height:100%;background:#913215 center 54%/cover no-repeat}
+.event-scene .mesa[hidden]{display:none}
+[data-event="1"] .event-scene::after{
+ background:linear-gradient(90deg,#10060392,#10050380 27%,#1705015c 36%,transparent 51%),linear-gradient(0deg,#1b09056e,transparent 14%)
+}
+.event-scene i:nth-child(3){background:url(../../assets/offer/goldrush-nugget.png) center 24%/cover no-repeat;background-image:image-set("../../assets/offer/goldrush-nugget.avif" type("image/avif"),"../../assets/offer/goldrush-nugget.png")}
+[data-event="0"] .event-scene i:first-child,[data-event="1"] .event-scene i:nth-child(2),[data-event="2"] .event-scene i:nth-child(3){opacity:1}
+.event-scene::after{
+ content:"";z-index:3;
+ background:linear-gradient(90deg,#1603043d,#14060622 17%,transparent 45%),linear-gradient(0deg,#170a0466,transparent 21%)
+}
+.event-dust{width:100%;height:100%;z-index:2}
+.event-lead{position:absolute;left:65px;top:20px;width:453px;white-space:nowrap;text-align:center}
+.event-copy h1{position:relative;margin:0;width:100%;filter:drop-shadow(0 4px 6px #160500ba)}
+.event-copy h1 img{display:block;width:100%;height:auto}
+.stage .event-copy p{
+ margin:-5px 0 0;font-size:28px;font-weight:850;letter-spacing:-.035em;line-height:38px;
+ text-shadow:0 2px 5px #000,0 1px 1px #000
+}
+.event-copy strong{font-size:1.2em;line-height:1;color:var(--gold);font-weight:900;margin:0 3px;text-shadow:0 2px 1px #331506,0 0 14px #f475233d}
+.event-actions,.event-pager,.rush-events button{display:flex;align-items:center}
+.event-actions{margin-top:19px;gap:22px;justify-content:center}
+.rush-events button{justify-content:center;cursor:pointer;color:#fff3dc;transition:filter .2s,translate .2s,background-color .15s}
+.rush-events button:hover{filter:brightness(1.26)}
+.rush-events button:focus-visible{outline:2px solid #fff0bd;outline-offset:2px}
+.rush-events svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.rush-events .event-detail{
+ width:199px;height:47px;gap:16px;font-size:18px;font-weight:810;letter-spacing:-.04em;
+ color:#ffefc9;text-shadow:0 1px #57130f;border:1px solid #ffdd99;border-radius:7px;
+ background:linear-gradient(112deg,transparent 28%,#ffde9d66,transparent 68%) -180px 0/155px 100% no-repeat,var(--red);
+ box-shadow:inset 0 0 0 2px #791309,inset 0 0 0 3px #ffbc699d,0 2px 5px #0008,0 0 21px #ff26192b
+}
+.event-detail svg{width:20px;height:20px}
+.event-all{gap:3px;font-size:15px;letter-spacing:-.025em;font-weight:660;text-shadow:0 2px 4px black;padding:9px 0}
+.event-all:hover{text-decoration:underline;text-underline-offset:4px}
+.event-all svg{width:15px;height:15px}
+.event-prev,.event-next,.event-motion{
+ position:absolute;border-radius:3px;border:1px solid #ffce918c;
+ background:linear-gradient(160deg,#fed5871a,#150b0a44),#070e10a3;
+ box-shadow:inset 0 1px #ffe2aa33,0 2px 9px #05060aaa
+}
+.event-prev,.event-next{top:50%;transform:translateY(-50%);width:33px;height:50px}
+.event-prev{left:16px}
+.event-next{right:16px}
+.rush-events :is(.event-prev,.event-next,.event-motion):hover{background-color:#9c291bdd}
+.event-motion{right:17px;bottom:16px;width:31px;height:31px}
+.event-motion svg{width:16px;height:16px}
+.event-motion path+path{fill:currentColor}
+[data-paused=false] .event-motion path+path,[data-paused=true] .event-motion path:first-child{display:none}
+.event-pager{position:absolute;bottom:6px;left:50%;transform:translateX(-50%)}
+.event-pager button{width:32px;height:28px}
+.event-pager button::before{content:"";height:11px;width:11px;border:1px solid #f4c07c;border-radius:50%;background:#251407c9;box-shadow:0 2px 4px #000}
+.event-pager [aria-current]::before{background:var(--sun);box-shadow:0 0 8px #ff9600,0 0 1px #fff4cb}
+.rush-events:is([data-paused=true],.offstage) .event-detail{animation-play-state:paused}
+.rush-events[data-paused=true] .event-scene i{transition:none}
+
+/* Five menu stills and the two quick entrances. */
+.stage .shortcut-card{--shine:#ffbc61;border-color:#f1b457;isolation:isolate}
+.stage .shortcut-card>.prism-surface{
+ background-image:url(outlaws.png);background-position:var(--sx,0%) var(--sy,0%);
+ background-size:204% 311%;background-repeat:no-repeat
+}
+.stage [data-name="IMAGE · shortcut-inplay"]{--sx:100%}
+.stage [data-name="IMAGE · shortcut-esports"]{--sy:49%}
+.stage [data-name="IMAGE · shortcut-casino"]{--sx:100%;--sy:49%}
+.stage [data-name="IMAGE · shortcut-minigame"]{--sy:100%}
+.stage .shortcut-card>.prism-surface::before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#130703f0 1%,#28100796 23%,transparent 51%),linear-gradient(105deg,#080a1311,transparent 78%)
+}
+.stage .shortcut-card>.prism-surface::after{background:radial-gradient(95px at var(--light-x) var(--light-y),#fff3d5e8,transparent);mask:none;mix-blend-mode:screen}
+.stage .shortcut-card:nth-child(odd of .shortcut-card){--shine:#ffe79d}
+.sign-title{
+ position:absolute;bottom:10px;left:0;right:0;display:flex;flex-direction:column;align-items:center;
+ font-weight:890;color:#fff6df;font-size:25px;line-height:30px;letter-spacing:-.045em;text-shadow:0 2px 3px #000,0 1px 8px #000
+}
+.stage .shortcut-card:is(:hover,:focus-visible){border-color:var(--shine);box-shadow:0 0 10px color-mix(in srgb,var(--shine) 42%,transparent)}
+.stage .shortcut-card::before{
+ content:"";position:absolute;z-index:3;inset:3px;pointer-events:none;border-radius:inherit;
+ background:var(--studs);border:1px solid #ffc5728f;
+ box-shadow:0 0 0 2px #341504a1,inset 0 0 0 2px #3e190abb,inset 0 0 10px 2px #33120299
+}
+.stage [data-name="IMAGE · casino_poster.webp"]{background:url(treasures.png) 0 3%/307% auto}
+.stage [data-name="IMAGE · slot_poster.webp"]{background:url(treasures.png) right top/304% 304%}
+.quick-sign{
+ position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;
+ font:italic 700 19px/1.15 Georgia,serif;letter-spacing:.02em;color:#ffe3ac;text-shadow:0 1px 4px black;
+ background:linear-gradient(transparent 50%,#0e0b0afe)
+}
+.stage [data-name="06 · 카지노 및 슬롯"] [data-name^="IMAGE · "]:not([data-name$="-mark"]){
+ background-image:url(treasures.png);background-position:var(--gx,0%) var(--gy,0%);background-size:304% 304%
+}
+.stage [data-name="IMAGE · casino-microgaming"]{--gx:50%}
+.stage [data-name="IMAGE · slot-pragmatic"]{--gx:100%}
+.stage [data-name="IMAGE · slot-microgaming"]{--gy:50%}
+.stage [data-name="파트너 로고 보드"]>[aria-hidden=true]:first-child{background:var(--deep)!important}
+
+/* Keep provider logos, character clips and hit targets in their exported positions. */
+.stage [data-name="타이틀 대비 · 중앙 명암"]{background:linear-gradient(90deg,transparent 14%,#160c0982 46%,transparent 89%)!important}
+.stage [data-name^="원본 영상 포스터"]{opacity:1;background:url(high-stakes.png) center top/100% 305%}
+[data-page=slots] .stage [data-name^="원본 영상 포스터"]{background-position:center 50%}
+.stage [data-name^="원본 타이틀 아트"] img{filter:drop-shadow(0 3px 5px #090302)}
+.stage [data-name$="타이틀 배너"],.stage .provider-card,.stage .provider-card .motion-depth{border-color:#ffbe689c;box-shadow:var(--glint)}
+.stage .provider-card [data-name="하단 텍스트 대비"]{background:linear-gradient(transparent,#10050570 31%,#090909ee)}
+.stage .provider-card>div>p{color:#fff2d7;text-shadow:0 1px 3px #130301}
+.stage .provider-card [data-name^="원본 제공사 로고"] img{filter:drop-shadow(0 2px 3px #0d0401ea)}
+[data-page=casino] .provider-card [data-name^="원본 카드 배경"]{background:url(high-stakes.png) 16% 0/auto 310%}
+[data-page=casino] .provider-card:nth-child(3n) [data-name^="원본 카드 배경"]{background-position:78% 50%}
+[data-page=casino] .provider-card:nth-child(3n+1) [data-name^="원본 카드 배경"]{background-position:99% 100%}
+[data-page=casino] .provider-card:nth-child(4n) [data-name^="원본 카드 배경"]{background:url(railway-town.png) 12% 35%/auto 165%}
+[data-page=casino] .provider-card [data-name^="원본 카드 배경"] img{visibility:hidden}
+.stage .provider-card [data-name="로고 대비"]{background:linear-gradient(105deg,#130909ed,#090c0b55 54%,transparent 91%)}
+.stage .provider-card .motion-cta{border-color:#eea862;background:var(--red)}
+.stage .provider-card .motion-cta-label{color:white}
+/* Hand-tooled frames and the rotating, loading cylinder. */
+/* Slot video gradients own ::after. Keep the full frame independent of playback. */
+.stage .provider-card:not([data-motion=casino-standard])::before,
+.stage .provider-card .motion-print::before,.stage [data-name$="타이틀 배너"]::after{
+ content:"";inset:4px;position:absolute;pointer-events:none;z-index:9;border:1px solid #f6b95e8f;border-radius:inherit;
+ background:var(--pin) 3px 3px/10px 10px no-repeat,var(--pin) right 3px top 3px/10px 10px no-repeat;
+ box-shadow:0 0 0 2px #1c0804ad,inset 0 0 8px #4519039e
+}
+.gr-cylinder{position:absolute;width:38px;height:38px;left:9px;top:50%;margin-top:-19px;pointer-events:none;background:url(relics.png) 50% 0/300% 200%;filter:drop-shadow(1px 2px 2px #090200);opacity:0}
+.gr-cylinder i{position:absolute;left:38%;top:9%;width:24%;height:24%;transform-origin:50% 171%;transform:rotate(var(--angle));background:url(relics.png) 0 100%/300% 200%;opacity:0}
+.stage .shortcut-card .gr-cylinder{left:16px;top:22%;margin-top:-12px}
+.stage :is(.shortcut-card,.event-detail,[data-name*="베팅하기"],[data-name=bet-submit]):is(:hover,:focus-visible) .gr-cylinder{opacity:1}
+.stage .event-detail{position:relative}
+.stage .event-detail .gr-cylinder{width:28px;height:28px;left:8px;margin-top:-14px}
+.stage .event-detail:hover{padding-left:18px}
+.stage :is([data-name*="베팅하기"],[data-name=bet-submit]) .gr-cylinder{left:14%;width:30px;height:30px;margin-top:-15px}
+@media(prefers-reduced-motion:no-preference){
+ .stage [data-name="홈으로 이동"]::before{transition:transform .55s cubic-bezier(.12,.8,.27,1.33)}
+ .stage [data-name="홈으로 이동"]:hover::before{transform:rotate(72deg)}
+ .stage :is(.shortcut-card,.event-detail,[data-name*="베팅하기"],[data-name=bet-submit]):is(:hover,:focus-visible) .gr-cylinder{
+  animation:chamber 1.15s cubic-bezier(.12,.7,.12,1) both
+ }
+ .stage :is(.shortcut-card,.event-detail,[data-name*="베팅하기"],[data-name=bet-submit]):is(:hover,:focus-visible) .gr-cylinder i{
+  animation:load-round .13s ease-out var(--delay) both
+ }
+ @keyframes chamber{from{transform:rotate(-320deg) scale(.6)}to{transform:none}}
+ @keyframes load-round{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
+ .stage :is([data-name="아직 선택 내역 없음"],[data-name=bet-empty])>[aria-hidden=true]:first-child:not(.slip-list)::before{
+  animation:lantern 5s ease-in-out infinite alternate
+ }
+ @keyframes lantern{from{rotate:-6deg;filter:drop-shadow(0 0 7px #ffa42c99) brightness(.9)}to{rotate:6deg;filter:drop-shadow(0 0 13px #ff9419af) brightness(1.13)}}
+ .stage [data-name=gnbBgGradient]::after{animation:marquee 17s ease-in-out infinite}
+ .event-detail{animation:brass 8s ease-in-out infinite}
+ .event-detail:hover{translate:0 -2px}
+ .event-detail:active{translate:0 1px}
+ .stage .shortcut-card:hover:has(>.prism-surface.tracking-light){scale:1.024}
+ .stage .shortcut-card{transform:perspective(680px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:scale .2s,transform .22s ease-out}
+ .stage .shortcut-card .sign-title{transform:translate(var(--label-x,0),var(--label-y,0));transition:transform .2s,translate .28s}
+ .stage :is(.shortcut-card>.prism-surface,[data-name=quick-movie-video]>div,[data-name="06 · 카지노 및 슬롯"] [data-name^="IMAGE · "]:not([data-name$="-mark"])){
+  transition:scale .55s cubic-bezier(.15,.75,.29,1),filter .28s
+ }
+ .stage :is(.shortcut-card,[data-name$=" 바로가기 영상"]):is(:hover,:focus-within) :is(.prism-surface,[data-name=quick-movie-video]>div),
+ .stage [data-name="06 · 카지노 및 슬롯"] [data-name]:has(>.route-link):is(:hover,:focus-within)>[data-name^="IMAGE · "]:not([data-name$="-mark"]){scale:1.07;filter:saturate(1.15)}
+ .stage .shortcut-card:is(:hover,:focus-visible) .sign-title{translate:0 -4px}
+ .stage [data-name^="원본 영상 포스터"]::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 36%,#efbd713d 48%,transparent 54%) 115% 0 /250% 100%;
+  animation:marquee 11s ease-in-out infinite
+ }
+ .stage .rush-notice::before{transition:filter .2s,scale .28s}
+ .stage .rush-notice:hover::before{filter:brightness(1.25);scale:1.035}
+ .stage [data-name="종목 필터"] [role=button]:hover img{animation:sign-up .45s ease-in-out}
+ @keyframes sign-up{45%{translate:0 -3px;rotate:6deg}}
+ @keyframes marquee{0%,11%{background-position:115% 0}74%,100%{background-position:-12% 0}}
+ @keyframes brass{0%,35%{background-position:-180px 0,0 0}53%,100%{background-position:220px 0,0 0}}
+}
+@media(prefers-reduced-motion:reduce){
+ .stage .nav-zone .nav-motion::before,.stage .nav-zone .nav-title,.rush-events button,.event-scene i{transition:none}
+}

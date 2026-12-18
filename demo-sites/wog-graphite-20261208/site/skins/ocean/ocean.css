@@ -1,0 +1,423 @@
+/* Ocean Paradise. Original WOG frames, hit areas and route controls stay in the export. */
+:root{
+ --fg:#f3fcff;--accent:#93fff3;--rim:#9beaff73;
+ --ocean-reef:url("lagoon.png");
+ --paper:linear-gradient(124deg,#043c67b5,#032949b0 74%,#064775a8);
+ --key:linear-gradient(#8edff53d,#66d4ff12 46%,#05508516 51%,#53cefe23),linear-gradient(130deg,#086ba497,#013c72b8);
+ --well:linear-gradient(160deg,#011f45bd,#043d6891);
+ --glint:inset 0 1px #e6ffff69,inset 0 -1px #8eeeff35,0 2px 5px #001b4238;
+ --deep:linear-gradient(125deg,#002750c9,#003666af);
+ --wave:radial-gradient(ellipse at 65% -35%,#37e4ff61,transparent 57%),linear-gradient(177deg,#017baaab,#003865b0);
+ --reefbar:linear-gradient(90deg,#03345deb,#035688a0 36%,#01568742 74%,#012c56b5),url("current.png") center 48% / 100% auto;
+ --sun:linear-gradient(#ffecad,#ffc353 40%,#fa9225 87%,#ffbe60);
+ --lagoon:linear-gradient(#5fe2fb,#098abc 27%,#00609e 80%,#1289c8);
+}
+html{background:#010c26;color-scheme:dark}
+body{background:#031738;color:var(--fg)}
+.ocean-water,.ocean-film{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ocean-water{background:linear-gradient(#23bcdf,#0875b4 48%,#003071)}
+.ocean-static .ocean-water{background:var(--ocean-reef) center / cover #0279ad}
+/* Grade just the ocean, including the fallback, below the glass and labels. */
+.ocean-water::after{
+ content:"";position:absolute;inset:0;mix-blend-mode:multiply;
+ background:linear-gradient(#536db5,#334780 41%,#6a6c9d 72%,#2a3968)
+}
+.ocean-live{--reefbar:linear-gradient(100deg,#022a56c2,#046d9970 60%,#0247757a)}
+.ocean-water canvas,.ocean-film,.ocean-strip,.ocean-hero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ocean-film{position:fixed;z-index:6}
+.ocean-live .ocean-strip{mask-image:linear-gradient(90deg,transparent 37.6%,#000 48%)}
+.ocean-live .ocean-anemone{opacity:.78;mask-image:linear-gradient(#000 32%,#0008 56% 79%,#000 96%)}
+.ocean-live .ocean-hero{opacity:.85}
+
+.stage [data-name=app-header].ocean-scrolled{background:linear-gradient(#003466d6,#002453da)}
+.ocean-anemone{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+:is([data-name="아직 선택 내역 없음"],[data-name=bet-empty]):has(.slip-list) .ocean-anemone{display:none}
+.ocean-nook,.ocean-current{position:absolute;top:0;left:244px;width:110px;height:60px;pointer-events:none}
+.ocean-current{left:18%;width:72%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
+[data-name="종목 필터"] .ocean-current{top:39px;left:39%;width:48%;height:40px;opacity:.78}
+.stage>[data-node-id],.stage [data-name=app-body]{background:transparent!important}
+.stage :where(.border,.border-2):not(.provider-card,.provider-card *){
+ border-color:var(--rim);box-shadow:var(--glint)
+}
+.stage :where(div[class*="drop-shadow-"]):not(.provider-card *,.provider-card){filter:none}
+.stage :where(div[class*="shadow-[inset"]):not(.provider-card *){box-shadow:inset 0 1px #e5feff3b}
+.stage p:not(:where(.provider-card p)){
+ color:var(--fg);text-shadow:0 1px 2px #002557b0
+}
+.stage .bg-clip-text:not(.provider-card *){
+ background:none!important;filter:none
+}
+.stage .bg-clip-text:not(.provider-card *) p{background:none!important;color:var(--accent)}
+.stage [data-wash=paper]:not(.provider-card *){background:var(--paper)!important}
+.stage [data-wash=key]:not(.provider-card *){background:var(--key)!important}
+.stage [data-wash=well]{background:var(--well)!important;box-shadow:inset 0 2px 5px #00173544}
+.stage [data-wash=foil]{background:var(--lagoon)!important}
+.stage [data-name]:has(>[data-wash=paper]){
+ border-color:#acffff9c;box-shadow:inset 0 1px #e2ffff78,inset 0 -1px #5ee9ff5e,0 2px 6px #00193647
+}
+.stage :is([data-name=Divider],[data-name$="구분선"],[data-name="헤더 하단 금속 이음선"]){
+ background:linear-gradient(90deg,#53d9ff11,#a4f4ff99,#53d9ff19)!important
+}
+.stage :is([data-name="선택된 메뉴"],[data-name="현재 메뉴 표시"],[data-name="Selected tab indicator"]){background:#76fffb!important}
+.stage .wog-control:focus-visible,.route-link:focus-visible{outline:2px solid #affffe;outline-offset:-2px}
+.stage .wog-control:hover:not(.provider-card,.shortcut-card,.nav-motion){filter:brightness(1.16)}
+.stage [data-name]:has(>[data-wash=key]):is(.wog-control:hover,:has(>.route-link:hover)){
+ border-color:#aeffff;box-shadow:inset 0 0 11px #65eaff54,0 0 6px #40deff44
+}
+.stage .route-link:hover{background:#5ee9ff11}
+.wog-input,.wog-input.amount{color:white;outline-color:#59e6ff;caret-color:#68fff0}
+.wog-input::placeholder{color:#d2efff}
+.wog-dialog{background:linear-gradient(135deg,#063459f7,#023463e6),var(--ocean-reef) center /cover;color:#e6faff;border-color:#83ddf6;box-shadow:0 12px 72px #00124399,var(--glint)}
+.wog-dialog h2,.wog-dialog label{color:var(--accent)}
+.wog-dialog::backdrop{background:#00193eaa}
+.wog-dialog button,.wog-dialog button:hover{background:var(--key);border-color:var(--rim);color:#fff}
+.wog-dialog input,.wog-dialog textarea{background:#023258;color:white;border-color:var(--rim)}
+.wog-dialog img{background:var(--deep)}
+.local-empty{color:#bfefff}
+
+/* The surface is visible through the navigation. */
+.stage [data-name=app-header]{background:#001e4270;isolation:isolate;box-shadow:0 3px 12px #00255240}
+.stage [data-name="GNB v8"]{background:transparent}
+.stage [data-name="GNB v8"]>[data-name$="· ORIGINAL CSS"]{background:linear-gradient(90deg,#43d8ff40,#95f3ff99,#38c3ee40)!important;box-shadow:none}
+.stage [data-name=brandWrap]{overflow:visible}
+.stage [data-name=gnbBgGradient]{
+ background:linear-gradient(#04386482,#002b5999 64%,#00316089),linear-gradient(97deg,#002856ad 7%,#0463a522 17%,#03345b55 37%,#02467544)!important;
+ box-shadow:inset 0 -1px #93efffc2,inset 0 1px #d8ffff8c
+}
+.stage [data-name=gnbBgOverlay] img,.stage [data-name=brandWrap]>[data-name$="· ORIGINAL CSS"]{opacity:0}
+.stage [data-name=brandImage]{filter:brightness(0) invert(1) drop-shadow(0 2px 3px #043464)}
+.stage [data-name="홈으로 이동"]::after{
+ content:"OCEAN\A PARADISE";white-space:pre;position:absolute;top:16px;left:162px;
+ font:900 italic 14px/14px PretendardJP,sans-serif;letter-spacing:1px;
+ color:#a1fff7;text-shadow:0 2px 3px #003454;pointer-events:none
+}
+.stage [data-name=header-top-bar]{background:linear-gradient(90deg,#012e5bcb,#0352818c,#032f58cb)!important;box-shadow:inset 0 -1px #7cd9ff91}
+.stage [data-name=topbar-right] [data-name=item] [data-wash=key]{background:linear-gradient(#a3efff1f,#63d9ff12)!important}
+.stage [data-name=topbar-right] [data-name=lucide]{filter:grayscale(1) brightness(1.6)}
+.stage :is([data-name="GNB · 비로그인"],[data-name="GNB utility"]) .border{border-color:#9ff6ff90}
+.stage :is([data-name="GNB · 비로그인"],[data-name="GNB utility"]) [data-wash=key]{background:var(--wave)!important}
+.stage [data-name="GNB · 비로그인"] [data-name="회원가입"] [data-wash=key]{background:linear-gradient(#fa9b4f,#d64c26 65%,#bc390c)!important}
+.stage .nav-motion{--title-gold:linear-gradient(#fff,#c6ffff 42%,#72fffb)}
+.stage .nav-motion [data-name="현재 메뉴 표시"]{opacity:0}
+.stage .nav-motion [data-name=badge]{border-color:#d9ffff9c!important;background:#027baf!important;box-shadow:var(--glint)}
+.stage .nav-motion:has([data-label="인플레이"]) [data-name=badge]{background:#f4653b!important}
+.stage .nav-zone .nav-title{font-size:16px;text-shadow:0 1px 3px #002958}
+.stage .nav-zone .nav-motion::after{inset:0;width:100%;height:100%;transform:none;background:radial-gradient(ellipse at 50% 98%,#06dbeacc,transparent 76%);border-bottom:2px solid #6ffbf5}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-title{transform:translate(-50%,calc(-50% + 14px))}
+.stage .nav-sparks span,.stage .nav-sparks i{background:#c5faff;filter:drop-shadow(0 0 2px #57eaff)}
+.stage .nav-sweep{display:none}
+.stage .nav-sub-panel{background:linear-gradient(#013666ed,#02284bec);border-color:#7ee9ff96;box-shadow:0 8px 18px #00194652,var(--glint)}
+.stage .nav-sub-panel button:is(:hover,:focus-visible){background:#3fdfff33;color:white}
+.stage .nav-sub-panel button:is(:hover,:focus-visible) span{background:none;-webkit-text-fill-color:#a6fff9}
+
+/* Section bars and rail controls */
+.stage :is([data-name="패널 헤더 면"],[data-name="스포츠 섹션 헤더"],[data-name=border-b],[data-name=h4]){
+ background:var(--reefbar)!important;--fg:white;--accent:#a4fff7;box-shadow:inset 0 1px #adffff66,inset 0 -1px #8deeff78
+}
+.stage :is([data-name="EVENT"],[data-name="GAMES"],[data-name="PLAY"],[data-name="HOT"],[data-name="LIVE"],[data-name$="title-badge"],[data-name="BET"],[data-name="bet-amount-badge"]){
+ --fg:white;--accent:white;--color:linear-gradient(#0086a8,#005588);border-color:#bdffffad!important;border-radius:5px!important;box-shadow:var(--glint)!important;overflow:hidden
+}
+.stage :is([data-name="EVENT"],[data-name="LIVE"],[data-name="HOT"],[data-name="latest-game-title-badge"]){--color:linear-gradient(#e45935,#b4311b)}
+.stage :is([data-name="EVENT"],[data-name="GAMES"],[data-name="PLAY"],[data-name="HOT"],[data-name="LIVE"],[data-name$="title-badge"],[data-name="BET"],[data-name="bet-amount-badge"])>[aria-hidden=true]{background:var(--color)!important;box-shadow:inset 0 1px #ffffff60}
+.stage :is([data-name="퀵 메뉴 바로가기"],[data-name="계정 바로가기 · 비로그인"],[data-name="회원 정보"],[data-name=search-card])>[data-wash=paper]{background:var(--deep)!important}
+.stage [data-name="퀵 메뉴 바로가기"]>.border:nth-child(-n+4)>[data-wash=key]{background:var(--wave)!important}
+.stage :is([data-name="퀵 메뉴 바로가기"],[data-name="회원 정보"],[data-name="계정 바로가기 · 비로그인"]) .border{
+ border-color:#8cffff68;box-shadow:inset 0 1px #faffff47,inset 0 -2px 5px #45e2ff25,0 1px 3px #00133254
+}
+.stage :is([data-name=search-row],[data-name="아직 선택 내역 없음"],[data-name="베팅 요약"],[data-name="Amount input"],[data-name=bet-summary],[data-name=bet-input],[data-name=balance-row]){--accent:#97fff4;border-color:#9debff88}
+.stage [data-name=sport-row]{background:#012a5426!important;border-color:#b0f4ff2c;box-shadow:none}
+.stage [data-name=sport-row]:hover{background:#25ceef4d!important}
+.stage [data-name=sport-chevron] img{filter:brightness(1.6)}
+.stage :is([data-name=sidebar-section],[data-name=section-card],[data-name="베팅 슬립"])>[data-wash=paper]{background:var(--paper)!important}
+.stage :is([data-name="슬립 슬롯 · 아이콘 안쪽 면"]>:first-child,[data-name=icon-wrap]){background:var(--lagoon)!important}
+.stage [data-name="아직 선택 내역 없음"]>:first-child:not(.slip-list),.stage [data-name=bet-empty]>[aria-hidden=true]:first-child{
+ background:linear-gradient(#00356639,#00204eaf),url(current.png) center/cover!important
+}
+.stage .slip-list{background:#032e57e6}
+.stage .slip-list button{color:#e0fbff;border-color:#89e7ff55}
+.stage .slip-list button:hover{color:#ffdf85}
+.stage :is([data-name*="베팅하기"],[data-name=bet-submit]){--fg:#462600;--accent:#462600;border-color:#ffe6ad!important}
+.stage [data-name*="베팅하기"]>[aria-hidden=true]:first-child,.stage [data-name=bet-submit]{background:var(--sun)!important;box-shadow:inset 0 1px 2px #fff8da,inset 0 -4px 5px #bd5b2044}
+.stage :is([data-name*="베팅하기"],[data-name=bet-submit]) p{color:#482905;text-shadow:0 1px #fff7}
+/* The six rail notices share one 2 × 3 reef atlas. The copy stays live. */
+.stage [data-name="우측 배너 · 6장"]>[data-name^="우측 배너 "]{
+ background:transparent;isolation:isolate;box-shadow:0 1px 2px #00143288
+}
+.ocean-notice{
+ --x:0%;--y:0%;--spark:#80fff3;--sea:#013e74ec;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:1px;padding-right:91px;white-space:nowrap;border-radius:inherit;
+ background:linear-gradient(90deg,#004c77aa,#002950be 19%,var(--sea) 31%,#003463cc 59%,transparent 82%),
+  linear-gradient(177deg,#55f8ff63,#0083b43d 32%,#001d4285 79%,#02729c99),
+  url(current.png) right var(--reef-depth,52%) / 69% auto no-repeat;
+ color:white;text-align:center;text-shadow:0 1px 3px #00183a,0 1px 1px #001b37
+}
+.ocean-notice::before{
+ content:"";position:absolute;right:16px;top:-3px;width:136px;height:136px;transform:scale(.5);transform-origin:100% 0;pointer-events:none;
+ background:url(reef-atlas.png) var(--x) var(--y) / 200% 300% no-repeat;
+ mask-image:linear-gradient(90deg,transparent,#000 12% 89%,transparent)
+}
+.ocean-notice::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ border:1px solid #a4f7ff8c;border-bottom-color:#5dceebc9;
+ box-shadow:inset 0 1px 2px #c6ffff60,inset 0 -2px 4px #0078bc99;
+ background:radial-gradient(circle at 14px 37px,transparent 2px,#bbffff8c 2.5px,transparent 3.5px),
+  radial-gradient(circle at 20px 24px,#ddffffaf .6px,transparent 2px),
+  radial-gradient(circle at 11px 16px,#b8ffff81 .5px,transparent 1.5px),
+  radial-gradient(ellipse 53% 42% at 28% 0%,#6fffff47,transparent),
+  linear-gradient(139deg,#90edff22 6%,transparent 31% 78%,#4accff16);
+}
+.ocean-notice strong,.ocean-notice span,.ocean-notice small{position:relative;z-index:1}
+.ocean-notice strong{
+ font-size:21px;line-height:25px;font-weight:900;letter-spacing:-.055em;
+ text-shadow:0 2px 1px #002448,0 2px 6px #002043c4
+}
+.ocean-notice span{font-size:13px;font-weight:670;line-height:16px;letter-spacing:-.025em;color:#e0f5ff}
+.ocean-notice em{font-style:normal;color:var(--spark)}
+.ocean-notice[data-name$="-2"]{--x:100%;--sea:#003364e8;--reef-depth:77%;--spark:#ffdf8c}
+.ocean-notice[data-name$="-3"]{--y:50%;--sea:#004b71e8;--reef-depth:4%}
+.ocean-notice[data-name$="-4"]{--x:100%;--y:50%;--sea:#043974ea;--reef-depth:63%}
+.ocean-notice[data-name$="-5"]{--y:100%;--sea:#003864e3;--reef-depth:97%;--spark:#ffdf8c}
+.ocean-notice[data-name$="-6"]{--x:100%;--y:100%;--sea:#14294efc;--reef-depth:46%;--spark:#ff93a0}
+.ocean-notice[data-name$="-6"]::before{top:-1px;width:118px;height:118px;right:18px}
+.ocean-notice small{
+ position:absolute;bottom:2px;right:14px;width:67px;font-size:9.5px;font-weight:800;letter-spacing:-.045em;
+ color:#fff;background:#071937f5;line-height:12px;border-radius:3px
+}
+@media(prefers-reduced-motion:no-preference){
+ .ocean-notice::before{transition:scale .45s ease,filter .4s ease;animation:reef-float 6s ease-in-out var(--t,0s) infinite}
+ @keyframes reef-float{0%,100%{translate:0 -1px}50%{translate:0 1px}}
+ [data-name^="우측 배너 "]:nth-child(odd)>.ocean-notice{--t:-3.6s}
+ [data-name^="우측 배너 "]:nth-child(3n)>.ocean-notice{--t:-1.5s}
+ .ocean-notice:hover::before{scale:1.025;filter:brightness(1.1)}
+}
+.stage [data-name="레벨 0"]>[aria-hidden=true]:first-child,.stage :is([data-name=convertButton],[data-name=max],[data-name=clear],[data-name=authLogoutButton],[data-name="슬립 유지 · OFF"],[data-name=toggle])>[aria-hidden=true]:first-child{background:var(--wave)!important}
+.stage :is([data-name=balance-row],[data-name=bet-limit-status],[data-name=bet-input],[data-name=bet-summary],[data-name=search-row])>[aria-hidden=true]:first-child{background:var(--well)!important}
+.stage [data-name=bet-summary-row] [data-name=value]>div:first-child p{white-space:nowrap;width:100%;min-width:max-content;align-self:flex-end}
+.stage [data-name=sidebar-l] :is([data-name=sidebar-section],[data-name=section-card]),
+.stage :is([data-name=user-card],[data-name=bet-card],[data-name=bet-amount-section]){background:var(--paper)!important}
+.stage [data-name=sidebar-l] :is([data-name=search-card],[data-name="퀵 메뉴 바로가기"]){background:var(--deep)!important}
+.stage [data-name=sidebar-l] [data-name="퀵 메뉴 바로가기"] [class*="from-[#3d3524]"]{background:var(--wave)!important}
+.stage [data-name=sidebar-l] [data-name=section-card] [data-name=border-b]:not(:has([data-name="latest-game-title-badge"])){background:none!important}
+
+.stage [data-name="스포츠 섹션 헤더"]>[data-name="국내형 스포츠"]>[aria-hidden=true]:first-child{background:var(--lagoon)!important}
+.stage [data-name="슬롯 분류"]>[data-name$="· 선택"]>[aria-hidden=true]:first-child{background:var(--lagoon)!important}
+.stage [data-name="퀵 메뉴 바로가기"] [data-wash=foil]{background:linear-gradient(#c7ffff,#63eaff)!important}
+/* The clear part of the sport selector belongs to the swimming turtle. */
+.stage :is([data-name="종목 필터"],[data-name=sportBar]){
+ background:linear-gradient(90deg,#03325ce3,#03538e78 37%,#00589215 64%),url(current.png) center 49% / 100% auto!important;
+ border-color:var(--rim);isolation:isolate
+}
+.stage [data-name="종목 필터"]>[aria-hidden=true]:first-child{background:transparent!important}
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [role=button]{filter:none!important;--fg:white}
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [role=button]>[aria-hidden=true]:first-child{background:var(--key)!important}
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [role=button]:is(:hover,:focus-visible){box-shadow:inset 0 0 16px #63fbff77;border-color:#96f8ff}
+.stage :is([data-name$=" 경기 수"],[data-name=sportCount]){background:#002b51db!important;--fg:white;box-shadow:0 0 0 1px #9ff9ff99}
+.stage [data-name$=" 경기 수"]>div:first-child{background:none!important}
+.stage :is([data-name="종목 필터"],[data-name="슬롯 분류"]) [data-name$="· 선택"]:not(.changed-selection)>[aria-hidden=true]:first-child,
+.stage [data-name=sportList]>:first-child>[data-name=sportTab]:not(.changed-selection)>[aria-hidden=true]:first-child,
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [aria-pressed=true]>[aria-hidden=true]:first-child{background:var(--lagoon)!important}
+.stage :is([data-name="종목 필터"],[data-name=sportBar],[data-name="슬롯 분류"]) [aria-pressed=true]{border-color:#a4fff9;outline:1px solid #89fcff!important;outline-offset:-1px}
+.stage :is([data-name="종목 필터"],[data-name=sportBar]) [aria-pressed=false]>[aria-hidden=true]:first-child{background:var(--key)!important}
+
+.ocean-live .stage :is([data-name="종목 필터"],[data-name=sportBar]){background:linear-gradient(90deg,#03325c99,#03538e67 32%,#00589218 64%)!important}
+.ocean-live .stage :is([data-name="아직 선택 내역 없음"],[data-name=bet-empty])>[aria-hidden=true]:first-child:not(.slip-list){background:#01376480!important}
+/* Ten enamel glyphs share a transparent 5 × 2 sheet. */
+.stage .nav-zone .nav-motion::before{
+ width:40px;height:40px;top:17px;background:url(tideicons.png) var(--ix) var(--iy) / 500% 200% no-repeat;
+ transform:translate(-50%,-25%) scale(.4);transition:opacity .2s,transform .32s cubic-bezier(.15,.8,.3,1.24);
+ filter:drop-shadow(0 2px 2px #00285a83)
+}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-motion::before{transform:translate(-50%,-50%) scale(.94)}
+.stage .nav-zone .nav-spark{background:radial-gradient(circle at 35% 25%,white,#67ffff88 54%,#afedffbd);filter:drop-shadow(0 0 4px #39dfff)}
+
+/* One full-bleed scene in the exported 1244 × 320 home frame. */
+@font-face{font-family:OceanDisplay;src:url("../../fonts/Fraunces-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+.stage .ocean-events{
+ isolation:isolate;scroll-margin-top:105px;color:white;background:#021d42;
+ border-color:#9df7ffb8;box-shadow:0 2px 7px #0016368c
+}
+.ocean-events::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 1px 1px #e6ffff77,inset 0 -1px 2px #74f3ff70,inset 0 0 24px #01235850
+}
+.event-water,.event-water i,.event-water::before,.event-water::after{
+ position:absolute;inset:0;pointer-events:none
+}
+.event-water{isolation:isolate;overflow:hidden}
+.event-water i{
+ background:url(../../assets/offer/ocean-turtle-reef.png) center / cover no-repeat;background-image:image-set("../../assets/offer/ocean-turtle-reef.avif" type("image/avif"),"../../assets/offer/ocean-turtle-reef.png");
+ opacity:0;transition:opacity .6s ease
+}
+.event-water i:nth-child(2){background-image:url(../../assets/offer/ocean-dolphin-reef.png);background-image:image-set("../../assets/offer/ocean-dolphin-reef.avif" type("image/avif"),"../../assets/offer/ocean-dolphin-reef.png");background-position:center 39%}
+.event-water i:nth-child(3){background-image:url(../../assets/offer/ocean-manta-reef.png);background-image:image-set("../../assets/offer/ocean-manta-reef.avif" type("image/avif"),"../../assets/offer/ocean-manta-reef.png")}
+[data-event="0"] .event-water i:first-child,[data-event="1"] .event-water i:nth-child(2),[data-event="2"] .event-water i:nth-child(3){opacity:1}
+.event-water::before{
+ content:"";z-index:1;transform-origin:68% 0;
+ background:linear-gradient(117deg,transparent 40%,#9dfbff2e 46%,transparent 47%,#99efff33 50%,transparent 57%,#a2f9ff2b 59%,transparent 63%);
+ mix-blend-mode:screen;animation:event-sun 8s ease-in-out infinite alternate
+}
+.event-water::after{
+ content:"";z-index:2;
+ background:linear-gradient(90deg,#021d42 8%,#011b41a6 16%,#001d4760 36%,transparent 56%),
+ linear-gradient(0deg,#00173c7d,transparent 23%)
+}
+.ocean-passage{
+ position:absolute;left:30.5%;top:65%;width:35%;height:29%;pointer-events:none;z-index:1;
+ mask-image:linear-gradient(90deg,transparent,#000 13% 84%,transparent)
+}
+[data-event="1"] .ocean-passage{top:75%;height:22%}
+.event-lead{position:absolute;left:82px;top:49px;white-space:nowrap}
+.event-copy h1{
+ position:relative;width:fit-content;padding-inline:3px;margin-inline:-3px;font:600 76px/1.13 OceanDisplay,Georgia,serif;letter-spacing:-.038em;
+ color:transparent;background:linear-gradient(#fff 8%,#e6ffff 41%,#89efff 66%,#5dd6ff 74%,#dcffff 88%);
+ background-clip:text;-webkit-text-stroke:1px #efffff;
+ filter:drop-shadow(0 2px 0 #007baf) drop-shadow(0 2px 0 #054e88) drop-shadow(0 5px 5px #000e2dc9)
+}
+.event-copy h1::after{
+ content:"";position:absolute;right:9%;top:17%;width:30px;height:30px;pointer-events:none;
+ background:radial-gradient(circle,#fff 3%,#acffffb0 10%,transparent 54%),
+  radial-gradient(ellipse 5% 50%,white,transparent),radial-gradient(ellipse 50% 5%,white,transparent);
+ filter:drop-shadow(0 0 5px #66fcff);animation:event-glint 6s ease-in-out infinite
+}
+.stage .event-copy p{
+ margin:7px 0 0 3px;letter-spacing:-.04em;font-size:29px;line-height:43px;font-weight:830;
+ text-shadow:0 2px 1px #003768,0 3px 7px #001335
+}
+.event-copy strong{
+ padding-inline:.07em;margin:0;font-size:1.21em;line-height:1;font-weight:900;color:transparent;
+ background:linear-gradient(#fff5b9 10%,#ffe480 43%,#ffba3d 85%);background-clip:text;
+ text-shadow:none;filter:drop-shadow(0 2px 0 #783d05) drop-shadow(0 2px 3px #001935)
+}
+.event-actions,.event-pager,.ocean-events button{display:flex;align-items:center}
+.event-actions{margin:25px 0 0 3px;gap:20px}
+.ocean-events button{
+ justify-content:center;cursor:pointer;color:white;
+ transition:filter .16s ease,background-color .2s ease,translate .2s ease
+}
+.ocean-events button:hover{filter:brightness(1.2)}
+.ocean-events button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ocean-events svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ocean-events .event-detail{
+ width:194px;height:49px;gap:14px;font-size:19px;font-weight:850;letter-spacing:-.045em;
+ color:#402004;text-shadow:0 1px #fff6ce9c;border:1px solid #fff1b1;border-radius:8px;
+ background:linear-gradient(108deg,transparent 21%,#fffce76b 50%,transparent 73%) -200px 0/170px 100% no-repeat,
+  linear-gradient(#fff0aa 0%,#ffcf63 37%,#ffbc3c 55%,#ffa01e 90%,#ffc860);
+ box-shadow:inset 0 1px 0 white,inset 0 -2px 3px #fff6ba77,0 3px 0 #a24b09,0 6px 14px #000f3280;
+ animation:event-sheen 8s ease-in-out infinite
+}
+.event-detail svg{width:21px;height:21px}
+.event-detail:hover{translate:0 -2px}
+.event-detail:active{translate:0 1px}
+.event-all{gap:4px;text-shadow:0 1px 4px #021634;font-size:15px;font-weight:680;letter-spacing:-.02em;padding:9px 3px}
+.event-all:hover{text-decoration:underline;text-underline-offset:4px}
+.event-all svg{width:15px;height:15px}
+.event-prev,.event-next,.event-motion{
+ position:absolute;border-radius:8px;border:1px solid #c0faff94;
+ background:linear-gradient(145deg,#71dbff40,#00335a4d 53%),#052c52a3;
+ box-shadow:inset 0 1px #e7ffff5c,inset 0 -1px #74c9ff47,0 2px 7px #00173552
+}
+.event-prev,.event-next{top:50%;transform:translateY(-50%);width:38px;height:52px}
+.event-prev{left:15px}
+.event-next{right:15px}
+.ocean-events :is(.event-prev,.event-next,.event-motion):hover{background-color:#05628dd9}
+.event-motion{right:17px;bottom:16px;width:31px;height:31px;border-radius:7px}
+.event-motion svg{width:16px;height:16px}
+.event-motion path+path{fill:currentColor}
+[data-paused=false] .event-motion path+path,[data-paused=true] .event-motion path:first-child{display:none}
+.event-pager{position:absolute;bottom:6px;left:50%;transform:translateX(-50%)}
+.event-pager button{width:23px;height:28px;border-radius:50%}
+.event-pager button::before{
+ content:"";width:10px;height:10px;border:1px solid #d2faffbc;border-radius:50%;
+ background:radial-gradient(circle at 36% 26%,white,#c4f1ff99 24%,#052e538a 63%);
+ box-shadow:0 1px 4px #001132
+}
+.event-pager [aria-current]::before{
+ width:12px;height:12px;border-color:#e7fffd;background:radial-gradient(circle,#fff,#58ffff 48%,#00b3eb);
+ box-shadow:0 0 4px #00c6ff,0 0 11px #26edff
+}
+.ocean-events[data-paused=true] .event-water::before,.ocean-events[data-paused=true] .event-detail,
+.ocean-events[data-paused=true] .event-copy h1::after{animation-play-state:paused}
+.ocean-events[data-paused=true] .event-water i{transition:none}
+@keyframes event-sun{from{opacity:.32;transform:skewX(-16deg)}to{opacity:1;transform:skewX(10deg)}}
+@keyframes event-glint{0%,34%,51%,100%{opacity:0;transform:scale(.45)}42%{opacity:1;transform:scale(1.4)}}
+@keyframes event-sheen{0%,35%{background-position:-200px 0,0 0}53%,100%{background-position:240px 0,0 0}}
+@media(prefers-reduced-motion:reduce){
+ .ocean-events button,.event-water i{transition:none}
+ .event-detail:hover,.event-detail:active{translate:none}
+}
+
+/* Original title strips and shortcut highlights. */
+.stage [data-name^="원본 영상 포스터"]{opacity:1;background:url(current.png) center 55% / cover}
+.ocean-live .stage [data-name^="원본 영상 포스터"]{background:linear-gradient(164deg,#0589c36b,#00224699)}
+.stage [data-name^="원본 영상 포스터"]>img{opacity:0}
+.stage img[src$="/shoal.png"]{visibility:hidden}
+.stage .shortcut-card::before{
+ content:"";position:absolute;z-index:3;inset:1px;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 1px 2px #fcffffa8,inset 0 -2px 5px #6de9ff6e,inset 1px 0 #ccfaff4d,inset -1px 0 #ccfaff55;
+ background:linear-gradient(119deg,#e4ffff16 2%,transparent 18%)
+}
+
+/* The fish portraits and pearl are registered to the original 240 × 132 controls. */
+.stage :is(.shortcut-card>.prism-surface,[data-name^="IMAGE · "]:has(>img[src$="/shoal.png"])){
+ background-image:url(shoal.png);background-position:var(--tile-x,0%) var(--tile-y,0%);background-size:211% auto;background-repeat:no-repeat
+}
+.stage [data-name="IMAGE · shortcut-inplay"]{--tile-x:100%}
+.stage [data-name="IMAGE · shortcut-esports"]{--tile-y:48%}
+.stage [data-name="IMAGE · shortcut-casino"]{--tile-x:100%;--tile-y:48%}
+.stage [data-name="IMAGE · shortcut-minigame"]{--tile-y:97%}
+.stage .shortcut-card>.prism-surface::before{
+ content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#08214440 47%,#00204d90 68%,#001839e6)
+}
+.stage .shortcut-card>.prism-surface::after{background:radial-gradient(130px at var(--light-x) var(--light-y),#e2ffffd9,transparent);mask:none;mix-blend-mode:screen}
+.stage .shortcut-card .shortcut-lettering img{filter:grayscale(1) brightness(1.45) drop-shadow(0 1px 2px #00143d)}
+.stage [data-name="IMAGE · casino_poster.webp"]{--tile-x:100%;--tile-y:48%;background-size:214% auto!important}
+.stage [data-name="IMAGE · slot_poster.webp"]{--tile-x:84%;--tile-y:100%;background-size:auto 312%!important}
+.stage [data-name="06 · 카지노 및 슬롯"] [data-name]:has(>img[src$="/shoal.png"]){
+ background-image:linear-gradient(transparent 48%,#0021537d),url(wonders.png);
+ background-size:auto 202%;background-position:var(--gx,0%) var(--gy,0%)
+}
+.stage :is([data-name="IMAGE · casino-microgaming"],[data-name="IMAGE · slot-microgaming"]){--gx:100%}
+.stage :is([data-name="IMAGE · slot-pragmatic"],[data-name="IMAGE · slot-microgaming"]){--gy:100%}
+.stage [data-name="파트너 로고 보드"]>[aria-hidden=true]:first-child{background:var(--deep)!important}
+
+/* Provider cards retain their logos, portraits, playback and hit areas. */
+.stage [data-name="타이틀 대비 · 중앙 명암"]{background:linear-gradient(90deg,transparent 14%,#01295693 46%,transparent 89%)!important}
+.stage [data-name^="원본 타이틀 아트"] img{filter:saturate(.6) brightness(1.2) drop-shadow(0 2px 4px #002454)}
+.stage [data-name$="타이틀 배너"],.stage .provider-card,.stage .provider-card .motion-depth{
+ border-color:#b6fcffba;box-shadow:var(--glint)
+}
+.stage .provider-card [data-name="하단 텍스트 대비"]{background:linear-gradient(transparent,#003a6677 30%,#021e49f0 100%)}
+.stage .provider-card>div>p{color:white;text-shadow:0 1px 3px #011535}
+.stage .provider-card [data-name^="원본 제공사 로고"] img{filter:drop-shadow(0 2px 3px #001633be)}
+[data-page=casino] .provider-card [data-name^="원본 카드 배경"]{background:url(lagoon.png) 0 59%/auto 140%}
+[data-page=casino] .provider-card:nth-child(3n) [data-name^="원본 카드 배경"]{background-position:100% 61%}
+[data-page=casino] .provider-card:nth-child(2n) [data-name^="원본 카드 배경"]{background-image:url(current.png);background-position:99% 53%}
+[data-page=casino] .provider-card [data-name^="원본 카드 배경"] img{visibility:hidden}
+.stage .provider-card [data-name="로고 대비"]{background:linear-gradient(100deg,#021e42ec 1%,#04295870 46%,transparent 78%)}
+.stage .provider-card .motion-cta{border-color:#80f8fe;background:var(--deep)}
+.stage .provider-card .motion-cta-label{color:white}
+.stage .provider-card:not([data-motion=casino-standard])::before,.stage .provider-card .motion-print::before{
+ content:"";position:absolute;z-index:7;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 2px #d1ffff8c,inset 0 -2px 4px #53dbff52
+}
+@media(prefers-reduced-motion:no-preference){
+ .stage .shortcut-card:hover:has(>.prism-surface.tracking-light){scale:1.025}
+ .stage :is(.shortcut-card>.prism-surface,[data-name=quick-movie-video]>div){transition:scale .5s cubic-bezier(.17,.72,.27,1)}
+ .stage :is(.shortcut-card,[data-name$=" 바로가기 영상"]):is(:hover,:focus-within) :is(.prism-surface,[data-name=quick-movie-video]>div){scale:1.05}
+ .stage :is([data-name$="타이틀 배너"],.shortcut-card,.provider-card) :is([data-name^="원본 영상 포스터"],[data-name^="원본 카드 배경"])::after,
+ .stage [data-name=gnbBgGradient]::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 28%,#c7ffff18 37%,#9cffff40 44%,transparent 47% 51%,#c6ffff18 53%,transparent 58%) 115% 0/270% 100% no-repeat;
+  animation:ocean-reflect 11s ease-in-out var(--delay,0s) infinite
+ }
+ .stage [data-name=gnbBgGradient]::after{animation-duration:21s}
+ .stage .provider-card:nth-child(3n){--delay:-4.8s}
+ .stage .provider-card:nth-child(3n+1){--delay:-7.5s}
+ @keyframes ocean-reflect{0%,15%{background-position:115% 0}68%,100%{background-position:-12% 0}}
+ .stage [data-name="종목 필터"] [role=button]:hover img{animation:bob-up .58s ease-in-out}
+ @keyframes bob-up{45%{translate:0 -3px;rotate:7deg}}
+}
+@media(prefers-reduced-motion:reduce){
+ .stage .nav-zone .nav-motion::before,.stage .nav-zone .nav-title{transition:none}
+ .stage .nav-zone .nav-spark{animation:none!important}
+}

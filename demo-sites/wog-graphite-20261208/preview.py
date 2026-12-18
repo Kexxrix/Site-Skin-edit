@@ -1,0 +1,40 @@
+"""Run the local WOG Graphite site at http://127.0.0.1:5490/."""
+import argparse
+import webbrowser
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+
+class PreviewServer(ThreadingHTTPServer):
+    request_queue_size = 128
+
+
+class PreviewHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Revalidate home pages on skin changes while keeping artwork and video cached.
+        if self.path.partition("?")[0].endswith(("/", "/index.html")):
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Preview the WOG skins on this computer.")
+    parser.add_argument("--port", type=int, default=5490, help="Local port (default 5490)")
+    parser.add_argument("--open", action="store_true", help="Open the URL in your default browser")
+    args = parser.parse_args()
+    site = Path(__file__).resolve().parent / "site"
+    handler = partial(PreviewHandler, directory=str(site))
+    try:
+        server = PreviewServer(("127.0.0.1", args.port), handler)
+    except OSError as error:
+        parser.exit(1, f"Cannot start preview on port {args.port}: {error}\nTry another port with --port 5501.\n")
+    with server:
+        url = f"http://127.0.0.1:{server.server_port}/"
+        print(f"WOG preview  {url}  (Ctrl+C to stop)", flush=True)
+        if args.open:
+            webbrowser.open(url)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass

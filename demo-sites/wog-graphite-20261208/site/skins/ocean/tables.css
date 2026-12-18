@@ -1,0 +1,135 @@
+/* The central sheets use the same water as the rails. Keep the gaps between
+   fixtures clear and put the contrast directly under the text and prices. */
+:root{
+  --sea-ink:#f5fdff;
+  --sea-label:#e1f5ff;
+  --sea-price:#79ffea;
+  --sea-gold:#ffdf8c;
+  --sea-stroke:#80ebff75;
+  --sea-rim:inset 0 1px #e8ffff87,inset 0 -1px #62dfff55,0 2px 5px #001f4630;
+  --sea-divider:linear-gradient(90deg,#6eecff19,#95eeff91 21%,#91e6ff50 76%,#6eecff18);
+  --sea-band:radial-gradient(ellipse 40% 130% at 18% -57%,#7affe666,transparent),
+    linear-gradient(170deg,#06638dbd,#044d7ac2 49%,#003966a8);
+  --sea-glass:radial-gradient(ellipse 36% 29% at 20% -10%,#71e8ff39,transparent),
+    linear-gradient(118deg,transparent 10%,#b8ffff09 12%,transparent 12.7% 14%,#caffff0a 14.5%,transparent 22%),
+    linear-gradient(152deg,#003767ba,#00295dbf 76%,#004975a8);
+  --sea-key:linear-gradient(180deg,#b2faff23,transparent 50%,#0025472b 53%,#05416b21),
+    linear-gradient(120deg,#075688b8,#073567cc);
+  --sea-selected:linear-gradient(#fff7be,#ffd46b 30%,#ffad3d 85%,#ffca52);
+}
+.stage :is([data-name="국내형 스포츠 · 메인 패널"],[data-name=section-card]:has(>[data-name=layoutGrid])){
+  background:linear-gradient(145deg,#004c7d4d,#00356235)!important;
+  box-shadow:inset 0 0 0 1px #98f4ff80,inset 0 2px 3px #ecffff42,0 4px 13px #00295542!important
+}
+.stage :is([data-name="스포츠 목록 패널"],[data-name=layoutGrid]>[data-name=panel],[data-name=detailPanel]){
+  border-color:#8deeff62;background:#00295821!important;box-shadow:none!important
+}
+.stage [data-name="IMAGE · sports-field"]{opacity:0}
+.stage [data-name="스포츠 카드 배경 틴트"]{background:transparent!important}
+.stage [data-name]:has(>[data-name="스포츠 섹션 헤더"])>[data-wash=paper]{background:#002e572e!important}
+
+/* One material for the home tiles and both the domestic and overseas markets. */
+.stage :is(.border[data-name*=" vs "],[data-name=eventCard],[data-name=marketGroup],.match-markets section){
+  background:var(--sea-glass)!important;border-color:var(--sea-stroke);box-shadow:var(--sea-rim);
+  --fg:var(--sea-ink);--accent:var(--sea-price);color:var(--sea-ink)
+}
+.stage .border[data-name*=" vs "]>[data-wash=paper]{background:none!important}
+.stage [data-name="Header texture · subtle overlay"]{opacity:0}
+.stage :is([data-name="리그 구분"],[data-name=leagueHeader],[data-name=marketGroupHeader],
+    [data-name=layoutGrid] [data-name=header],[data-name="표 헤더"],[data-name="페이지 제목"]){
+  background:var(--sea-band)!important;box-shadow:var(--sea-rim);border-color:var(--sea-stroke)
+}
+.stage :is([data-name="리그 구분"],[data-name="페이지 제목"])>[data-wash=key]{background:none!important}
+.stage [data-name="리그 구분 표시"]{background:#69ffed;box-shadow:0 0 6px #2dfffb96}
+.stage :is([data-name="경기 헤더 구분선"],[data-name="Metadata separator"],[data-name="Market section separator"],
+    .border[data-name*=" vs "]>[data-name=Divider],[data-name="07 · TOP 5 랭킹"] [data-name=Divider],
+    [data-name="타이틀 상단 포인트"]){background:var(--sea-divider)!important}
+.stage :is(.border[data-name*=" vs "],[data-name=eventCard],[data-name=layoutGrid],
+    [data-name="리그 구분"],[data-name="07 · TOP 5 랭킹"],[data-name="자유게시판 · 메인 패널"],
+    [data-name="경기결과 · 메인 패널"]) p{
+  text-shadow:0 1px 2px #00284b9c
+}
+.stage :is(.border[data-name*=" vs "],[data-name=eventCard],[data-name="리그 구분"],
+    [data-name=layoutGrid] :is([data-name=header],[data-name=marketGroup],[data-name=leagueHeader])) p{color:var(--sea-ink)}
+.stage .border[data-name*=" vs "]>:is([class*="text-[#b8b8be]"],[class*="text-[#cfc8be]"]) p,
+.stage [data-name=layoutGrid] :is([data-name=startTime],[data-name=marketTitle]) p{color:var(--sea-label)}
+.stage .border[data-name*=" vs "]>.bg-clip-text p,
+.stage [data-name=layoutGrid] :is([data-name=leagueName],[data-name=marketGroupHeader]) p{color:var(--sea-price)}
+.stage .border[data-name*=" vs "]>:is([class*="text-[22px]"],[class*="text-[23px]"]) p,
+.stage [data-name=layoutGrid] [data-name=scoreValue] p{color:var(--sea-gold);text-shadow:0 1px 2px #003258,0 0 9px #ffbf5047}
+.stage :is([data-name=marketCenter],[data-name=lineBox],.border[data-name*=" vs "]>[class*="bg-[rgba(26,25,24"],
+    [data-name$="배당 미표시"]){background:#001f4699!important;box-shadow:inset 0 1px 2px #001e3c78,inset 0 -1px #b8ffff25}
+.stage .border[data-name*=" vs "]>[class*="bg-[rgba(26,25,24"] p{color:var(--sea-label)}
+.stage .border[data-name*=" vs "]>[class*="bg-[rgba(26,25,24"]>:last-child p,
+.stage [data-name=layoutGrid] :is([data-name=marketLine],[data-name=lineBox]) p{color:#fff}
+.stage :is(.border[data-name*=" vs "]>[data-name$="›"],[data-name=marketOpenButton],[data-name="글쓰기 버튼"])>[data-wash=foil]{
+  background:linear-gradient(#b3fff2,#39eadc)!important
+}
+.stage :is(.border[data-name*=" vs "]>[data-name$="›"],[data-name=marketOpenButton],[data-name="글쓰기 버튼"]) p{color:#003959;text-shadow:none}
+.stage [data-name=layoutGrid] :is([data-name=marketOpenButton],[data-name=oddsValue],[data-name=lineBox],[data-name=startTime]) p{white-space:nowrap}
+.stage [data-name=headerTop] [data-name=title]>div:nth-child(2) p{text-align:center;color:var(--sea-gold)}
+
+/* Controls with a separate fill use the same backing as those painted directly. */
+.stage :is([data-picked],.match-markets button,[data-name=detailTab],[data-name="경기결과 유형"]>.wog-control,
+    [data-name="페이지 1–10"]>.wog-control,[data-name="SCROLL · 경기결과 목록"]>[data-name]>.border){
+  background:var(--sea-key)!important;border-color:#6acdeb68;color:var(--sea-ink);
+  box-shadow:inset 0 1px #bffcff4f,inset 0 -1px #0bbedc36,0 1px 2px #00173861
+}
+.stage :is([data-picked],[data-name="경기결과 유형"]>.wog-control,[data-name="페이지 1–10"]>.wog-control,
+    [data-name="SCROLL · 경기결과 목록"]>[data-name]>.border)>[aria-hidden=true]:first-child{background:none!important}
+.stage [data-picked] :is(.bg-clip-text,[data-name=oddsValue]) p{color:var(--sea-price)}
+.stage [data-name=detailTabs]{border-color:var(--sea-stroke);background:#002b53a8!important}
+.stage [data-name=detailTabs] [data-name=detailTab] p,
+.stage :is([data-name="경기결과 유형"]>.wog-control,[data-name="페이지 1–10"]>.wog-control) p{color:var(--sea-ink)}
+.stage [data-name="Selected tab underline"]{background:#fbd679!important}
+.stage :is([data-picked=false],.match-markets button,[data-name=detailTab],
+    [data-name="경기결과 유형"]>.wog-control,[data-name="페이지 1–10"]>.wog-control):is(:hover,:focus-visible){
+  background:linear-gradient(165deg,#107fa3e6,#035184de)!important;border-color:#9cfff7;
+  box-shadow:inset 0 1px #eaffff94,inset 0 -2px #36e1ed9c,0 0 8px #4be7ee45;filter:none
+}
+.stage :is(.wog-control[data-picked=true],.match-markets button[aria-pressed=true],
+    [data-name=detailTab]:is([aria-pressed=true],:first-child:not(.changed-selection)),
+    [data-name="경기결과 유형"]>:is([aria-pressed=true],[data-name$="· 선택"]:not(.changed-selection)),
+    [data-name="페이지 1–10"]>.page-on,[data-name="SCROLL · 경기결과 목록"]>[data-name]>[data-name*="적중"]){
+  background:var(--sea-selected)!important;outline:1px solid #fff1a9!important;outline-offset:-1px;
+  box-shadow:inset 0 1px white,inset 0 -1px #ee8915,0 0 7px #f5be5059;filter:none!important;color:#482508
+}
+.stage :is(.wog-control[data-picked=true],[data-name=detailTab]:is([aria-pressed=true],:first-child:not(.changed-selection)),
+    [data-name="경기결과 유형"]>:is([aria-pressed=true],[data-name$="· 선택"]:not(.changed-selection)),
+    [data-name="페이지 1–10"]>.page-on,[data-name="SCROLL · 경기결과 목록"]>[data-name]>[data-name*="적중"]) p{
+  color:#422302!important;text-shadow:0 1px #ffeca68a
+}
+
+/* Ranking sheets, results and community list. */
+.stage :is([data-name="자유게시판 · 메인 패널"],[data-name="경기결과 · 메인 패널"],
+    [data-name="07 · TOP 5 랭킹"]>.border)>[data-wash=paper]{background:var(--sea-glass)!important}
+.stage [data-name="07 · TOP 5 랭킹"] [class*="text-[#b8b8be]"] p{color:var(--sea-label)}
+.stage [data-name="07 · TOP 5 랭킹"] :is(.bg-clip-text,[data-name="2"]+div+div,[data-name="3"]+div+div) p{color:var(--sea-price)}
+.stage [data-name="07 · TOP 5 랭킹"] :is([data-name="1"],[data-name="순위 아이콘"])>[data-wash=foil]{background:var(--sea-selected)!important}
+.stage [data-name="07 · TOP 5 랭킹"] :is([data-name="1"],[data-name="순위 아이콘"]) p{color:#452903;text-shadow:none}
+.stage :is([data-name="검색 및 게시글 수"],[data-name="경기결과 유형 탭"],[data-name^="페이지 이동"],
+    [data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"]){background:#0024534a!important}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>[data-name]{
+  background:#00204735!important;transition:background-color .18s ease
+}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>[data-name]:nth-child(even){background:#10759738!important}
+.stage [data-name="SCROLL · 게시글 목록"]>[data-name^="고정 공지"]{background:#008da541!important}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>[data-name]:hover{background:#178fb787!important;filter:none}
+.stage :is([data-name="행 구분선"],[data-name="하단 바 구분선"]){background:#9bd6f63b!important}
+.stage :is([data-name="SCROLL · 게시글 목록"] [data-name$=" 배지"],[data-name="댓글 수"],[data-name$=" · 경기 유형"]){
+  background:#075177b3!important;border-color:#a6f5ff66
+}
+.stage [data-name="고정 공지 표시"]{background:#6affedba!important}
+.stage :is([data-name="공지 배지"],[data-name="관리자 배지"]) p{color:#ffdd87}
+.stage :is([data-name="제목 검색"],[data-name="경기결과 유형"])>[aria-hidden=true]:first-child{background:#002749af!important}
+.stage [data-name="SCROLL · 경기결과 목록"] .bg-clip-text p{color:var(--sea-price)}
+.stage [data-name="SCROLL · 경기결과 목록"] [class*="text-[#ffb095]"] p{color:var(--sea-gold)}
+@media(prefers-reduced-motion:no-preference){
+  .stage [data-picked]{transition:box-shadow .18s,border-color .18s}
+  .stage [data-picked]:is(:hover,:focus-visible)::after{
+    position:absolute;inset:0;content:"";border-radius:inherit;pointer-events:none;
+    background:linear-gradient(110deg,transparent 28%,#dbfffc22 40%,#ecffff55 46%,transparent 56%);
+    animation:sea-gleam .55s ease-out both
+  }
+  @keyframes sea-gleam{from{transform:translateX(-90%)}to{transform:translateX(90%)}}
+}

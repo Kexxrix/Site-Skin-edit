@@ -1,5 +1,7 @@
 # TITAN 신규 데모 제작 공간
 
+[WOG · Graphite와 추가 스킨 10종](wog-graphite-20261208/)에서 소스, 개별 다운로드 방법과 실행 안내를 확인할 수 있습니다.
+
 ## MERCURY White 공개 — 2026-10-12
 
 [MERCURY White PUBLIC v2](https://mercury-white.kexxadrix.chatgpt.site/)에 최신 입체감·헤더·배너 수정본을 배포했다. 배포 상태 `succeeded`, 기존 public 접근 정책 유지. [배포 기록](mercury-white-20261007/RELEASE.ko.md), [최신 STATE](mercury-white-20261007/STATE.md), 배포 사본 `mercury-white-20261007/publish/site/`, 배포 소스 `70e61703c766e50bcab920f4a2886a399badbf2f`를 기준으로 한다.

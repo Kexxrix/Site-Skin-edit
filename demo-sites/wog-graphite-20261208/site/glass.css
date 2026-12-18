@@ -1,0 +1,46 @@
+/* Interactive controls rendered by app.js use the same inks and surfaces as the Figma panels. */
+html[data-skin="light"] {
+  --ink: #23374c;
+  --muted-ink: #52677a;
+  --panel: #e6eff5;
+  --panel-top: #f5f9fc;
+  --panel-edge: #b6c9d8;
+}
+html[data-skin="clear"] {
+  --ink: #292929;
+  --muted-ink: #555;
+  --panel: #e5e5e5;
+  --panel-top: #fafafa;
+  --panel-edge: #c4c4c4;
+}
+html[data-skin] { color-scheme: light; }
+[data-skin] [data-name="Header texture · subtle overlay"] img { filter: grayscale(1); }
+[data-skin] body { background: var(--panel); color: var(--ink); }
+[data-skin] .nav-title { color: var(--ink); text-shadow: none; }
+[data-skin] .nav-sub-panel, [data-skin] .wog-dialog {
+  background: linear-gradient(var(--panel-top),var(--panel));
+  color: var(--ink);
+  border-color: var(--panel-edge);
+}
+[data-skin] .nav-sub-panel button { color: var(--ink); }
+[data-skin] .nav-sub-panel button:is(:hover,:focus-visible) { background: white; }
+[data-skin] .nav-sub-panel button:is(:hover,:focus-visible) span { background: none; -webkit-text-fill-color: #87580c; }
+[data-skin] .wog-control:hover { filter: brightness(1.045); }
+[data-skin="clear"] .wog-control:hover { filter: brightness(1.10); }
+[data-skin] .nav-motion.wog-control:hover, [data-skin] .nav-account.wog-control:hover,
+[data-skin] .provider-card[data-motion]:hover { filter: none; }
+[data-skin] .wog-input, [data-skin] .wog-dialog p, [data-skin] .wog-dialog label,
+[data-skin] [data-name="headerTop"] .updated-title { color: var(--ink); }
+[data-skin] .wog-input::placeholder, [data-skin] .local-empty,
+[data-skin] [data-name="detailTabs"] [aria-pressed=false] p { color: var(--muted-ink); }
+[data-skin] .wog-dialog h2, [data-skin] .slip-list button { color: #785114; }
+[data-skin] .wog-dialog button, [data-skin] .match-markets button {
+  background: linear-gradient(var(--panel-top),var(--panel));
+  border-color: var(--panel-edge);
+  color: var(--ink);
+}
+[data-skin] .wog-dialog input, [data-skin] .wog-dialog textarea, [data-skin] .slip-list,
+[data-skin] .match-markets section { background: var(--panel-top); border-color: var(--panel-edge); color: var(--ink); }
+[data-skin] .slip-list button { border-color: var(--panel-edge); }
+
+html[data-skin=clear] .stage [data-name=brandImage] img{filter:brightness(.67) saturate(1.1) drop-shadow(0 1px #fff)}

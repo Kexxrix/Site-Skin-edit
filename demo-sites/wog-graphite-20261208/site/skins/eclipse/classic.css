@@ -1,0 +1,69 @@
+/* Gold repoussé and deep-blue enamel inside the common frame. */
+:root{
+ --panel:linear-gradient(135deg,#112f48ee,#0a192eea 42%,#05091bef);--trim:#dfa755b8;
+ --recess:linear-gradient(#060918,#101c31);--face:var(--lx-enamel);--highlight:var(--lx-polish);--icon-face:var(--lx-polish);
+ --edging:var(--lx-border);--lit:#ffdc89;--hot-light:#efb64468;--ink-gradient:var(--lx-title);
+ --strip:linear-gradient(121deg,#102740,#194360 41%,#0b182e 83%,#17102a);--mast:linear-gradient(165deg,#142a41,#091322 63%,#12102c);
+ --relief:inset 0 1px #ffe6af50,inset 0 -2px #76421c,0 1px 0 #db933e,0 3px 7px #01030a9c
+}
+html{background:#04071b}
+.stage [data-name="홈으로 이동"]::before{background:url(mark.svg) 58px center/55px 53px no-repeat,url(phoenix.png) left top/50px auto no-repeat;filter:drop-shadow(0 1px 3px #855625)}
+.stage [data-name="홈으로 이동"]::after{content:"WOG";position:absolute;left:117px;top:6px;font:700 40px/1.15 var(--serif);color:#ffdf96;text-shadow:0 2px #583611,0 1px 12px #ee992f50;pointer-events:none}
+.stage [data-name=gnbBgGradient]::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 40% 100%,#2dc8b528,transparent 45%);border-top:2px solid transparent;border-image:var(--lx-border) 1}
+.stage [data-name="IMAGE · casino_poster.webp"]{background:url(portals.png) left bottom/300% 200%}
+.stage [data-name="IMAGE · slot_poster.webp"]{background:url(portals.png) center bottom/420% 200%}
+.stage .quick-sign{font:700 18px var(--serif);color:#ffe6a8}
+.stage :is([data-name="GAMES"],[data-name$="title-badge"],[data-name="BET"],[data-name="bet-amount-badge"],[data-name*="베팅하기"],[data-name=bet-submit],[data-name="회원가입"]) p,
+.stage [data-name="슬롯 분류"] :is([data-name$="· 선택"]:not(.changed-selection),[aria-pressed=true]) p{color:#381c00;text-shadow:0 1px #fff6}
+.stage .lx-crown{top:1%;width:235px;left:50%;pointer-events:none;z-index:3}
+.stage [data-name=app-header]>.lx-crown{display:none}
+.stage .e-hero .e-welcome{left:7%;top:50%;right:auto;bottom:auto;translate:0 -50%;text-align:left}
+.stage #events .e-system{height:115%;top:43%;left:68%}
+.stage #events .e-world{inset:0;height:100%;mask-image:linear-gradient(0deg,#0004,black 19%,#000d 78%,#0005)}
+.stage #events .e-detail{padding:.79em 2em}
+.stage #events .e-copy h1{font-size:88px}
+.stage #events .e-copy p{font:600 23px/1.25 PretendardJP,sans-serif;margin:11px 0 19px;color:#fff1cf}
+.stage #events .e-pager{margin-top:20px;font-size:14px;gap:16px;justify-content:flex-start}
+.stage #events .e-pager button{height:29px;width:29px;min-width:29px;font-size:14px}
+.stage #events .e-pager i{width:52px}
+.stage .e-hero.e-inner .e-welcome h1{font-size:68px;padding-inline:.08em .17em;margin-inline:-.105em -.17em}
+.stage .e-hero .e-switch{margin-top:17px}
+.stage .e-inner .e-system{left:63%;height:124%;top:47%}
+.stage .e-portals .e-art,.stage .e-art{border-radius:10px;box-shadow:0 0 0 1px #ba7a32,0 2px 0 #6b3d13,0 3px 4px #000b}
+.stage .e-art .lx-rim,.stage .e-providers .e-art .lx-rim{inset:-4% 0 -6%}
+.stage .e-art .lx-window{inset:3px;background:#030915}
+.stage .e-home .e-art>span{padding:0 8% 14px;font-size:18px}
+.stage .e-home .gallery-card>span{padding:0 9% 39px;font-size:20px}
+.stage .e-scores .e-heading:after{display:none}
+.stage .e-heading .e-live{display:block;background:#982d19;border:1px solid #ddae5a;border-radius:4px;color:white}
+.stage .e-scores .e-match{border-radius:10px;box-shadow:inset 0 0 0 1px #ffc568,0 2px 2px #4d2407,0 4px 6px #0006}
+.stage .e-scores .a-gild>svg{width:51px}
+.stage .e-scores .a-gild>svg:nth-child(5){width:63px}
+.stage .e-scores .e-match .a-duel{font-size:14px;padding:0;align-items:center;column-gap:30%}
+.stage .e-scores .a-duel .e-team{gap:4px}
+.stage .e-scores .a-duel .e-team i[aria-hidden]{width:37px;height:37px}
+.stage .e-scores .a-duel .e-team span{font-size:13px}
+.stage .e-scores .a-duel .e-team strong{font-size:33px;padding-inline:3px;margin-inline:-3px}
+.stage .e-scores .e-heading h2{padding-inline:2px;margin-inline:-2px}
+.stage .e-scores .e-match .a-duel .a-versus{font-size:16px}
+.stage .e-scores .e-market button{background-color:#081831}
+.stage .e-providers .e-art>span{font-size:16px;z-index:4}
+.stage .e-providers .compact>span{font-size:14px;top:auto;bottom:17%;height:18px;padding:0;transform:none;text-shadow:0 2px 3px black}
+.stage .e-providers .compact>span .e-arrow{display:none}
+[data-page=slots] .stage .e-providers .compact .lx-rim{inset:-3% 0 -2%!important;background-image:url(regalia-frame.png)!important}
+[data-page=slots] .stage .e-providers .tall .lx-rim{inset:-2.5% -1.6% -2%!important}
+[data-page=slots] .stage .e-providers .compact>span{bottom:18%;font-size:15px;line-height:18px}
+[data-page=slots] .stage .e-providers .tall>span{font-size:18px}
+.stage .e-panel{--skin-line:#c2935570;--skin-gold:#ffdc88;--skin-mint:#86dfef;--skin-pool:#07152b;--skin-button:var(--lx-enamel);--skin-bar:var(--strip)}
+
+.stage .e-providers .e-lobby img.lx-figure{height:108%;width:auto;object-fit:contain;max-width:none;bottom:-5%;right:9%}
+[data-page=slots] .stage .e-providers .e-lobby img.lx-figure{height:114%;bottom:-17%;right:10%}
+.stage .e-providers .e-lobby img.e-sky{width:100%;height:100%;object-fit:cover}
+.stage :is([data-name="아직 선택 내역 없음"],[data-name=bet-empty])>[aria-hidden=true]:first-child:not(.slip-list){background:linear-gradient(#04103cb5,#061130ad),url(sanctuary.png) center/cover!important}
+.stage .e-portals .e-art>span{padding-bottom:18px;justify-content:center;text-shadow:0 1px 4px #000,0 1px 6px black}
+.stage .e-home .gallery-card .e-paint{width:147%;height:101%}
+.stage .nav-zone.nav-current .nav-title{color:white;text-shadow:0 1px 4px black}
+[data-page=slots] .stage .e-providers .compact .lx-signet{height:29%;top:57%}
+[data-page=casino] .e-providers [data-name="TG 스피드"]{--art-x:-34%}
+[data-page=casino] .e-providers :is([data-name="마이크로게이밍 카지노"],[data-name="엑스피지"],[data-name="로얄 카지노"],[data-name="이주기"],[data-name="프리티 게이밍"]){--art-x:-24%}
+[data-page=casino] .stage .e-providers .compact:has([src$="c-tg-tiger.png"]) .lx-signet{height:42%;top:51%}
