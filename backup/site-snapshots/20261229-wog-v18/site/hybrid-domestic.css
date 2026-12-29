@@ -1,0 +1,223 @@
+/* Skin 3 keeps the two-column domestic cards and uses the overseas view controls. */
+.stage [data-name="국내형 스포츠 · 메인 패널"]:has(> .d-panel[data-view]) {
+  background: none !important;
+  border: 0;
+  border-radius: 11px !important;
+}
+.stage .d-panel[data-view][data-name="스포츠 목록 패널"] {
+  --tab-height: clamp(48px, 5.5vh + 2px, 54px);
+  inset: 0 !important;
+  display: grid;
+  grid-template-rows: var(--tab-height) minmax(0, 1fr);
+  gap: 10px;
+  border-radius: 11px !important;
+}
+.stage .d-panel[data-view] :is(.g-filter, .d-board) {
+  position: relative !important;
+  inset: auto !important;
+  background: linear-gradient(125deg, #18181a, #141415 63%, #131314);
+  border: 1px solid #ffffff15;
+  border-radius: 11px;
+  box-shadow: none;
+}
+.stage .d-panel[data-view] .g-filter .g-sport.wog-control { font-size: 15px; }
+.d-panel[data-view] .d-tab { gap: 8px; }
+.d-panel[data-view] .d-tab .d-count { width: auto; min-width: 22px; height: 18px; padding: 0 6px; font-size: 11.5px; }
+.d-panel[data-view] .d-board {
+  --columns: 88px 172px minmax(190px, .89fr) repeat(3, minmax(0, 1fr));
+  --spacing: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.stage .d-panel #domestic-games {
+  position: relative !important;
+  inset: auto !important;
+  min-height: 0;
+  flex: 1;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-width: auto;
+  scrollbar-gutter: stable;
+}
+.d-panel[data-view=list] #domestic-games { container: domestic-list / size; }
+#domestic-games::-webkit-scrollbar { display: block; width: 4px; }
+#domestic-games::-webkit-scrollbar-track { margin-block: 9px; background: transparent; }
+#domestic-games::-webkit-scrollbar-thumb { border-radius: 4px; background: #c7c7cc40; }
+#domestic-games::-webkit-scrollbar-thumb:hover { background: #d2d2d692; }
+.d-board .d-toolbar {
+  display: flex;
+  align-items: center;
+  height: 49px;
+  flex: none;
+  padding: 0 16px;
+  border-bottom: 1px solid #303032;
+}
+.d-toolbar h1 { margin: 0; font: 680 18px/1.4 PretendardJP, sans-serif; letter-spacing: -.02em; }
+.d-toolbar .d-total { margin-left: 4px; font-size: 16px; font-weight: 650; color: #c8c7c3; }
+.d-toolbar #fixture-view {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  padding: 2px;
+  height: 34px;
+  border-radius: 7px;
+  background: #0d0d0f;
+  box-shadow: inset 0 0 0 1px #ffffff19;
+}
+.d-toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 84px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: #b9b9bf;
+  font: 600 13px/1.4 PretendardJP, sans-serif;
+  cursor: pointer;
+}
+.d-toolbar button:hover { color: #fff3da; background: #ffffff0d; }
+.d-toolbar button[aria-pressed=true] {
+  color: #ffdb93;
+  background: linear-gradient(#433827, #302619);
+  box-shadow: inset 0 0 0 1px #edc37a82;
+  font-weight: 680;
+}
+.d-toolbar button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.d-panel[data-view=card] .d-columns { display: none; }
+.d-panel[data-view=card] #domestic-games .d-fixtures { padding-inline: 11px 7px; }
+
+/* A single column grid for the fixed headings and each fixture, including two-way results. */
+.d-panel[data-view=list] :is(.d-columns, .match) {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: var(--spacing);
+  align-items: center;
+  padding-inline: 6px;
+}
+.d-columns {
+  flex: none;
+  height: 53px;
+  margin: 0 11px;
+  border-bottom: 1px solid #ffffff14;
+  color: #d9d8d6;
+  font-size: 13px;
+  font-weight: 600;
+}
+.d-columns > :first-child { text-align: center; }
+.d-columns > div, .d-panel[data-view=list] .market:not(.d-unavailable) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.d-columns b { grid-column: 1 / -1; color: #f0e7d5; line-height: 16px; font-weight: 650; }
+.d-columns div span { font-size: 11.5px; font-weight: 500; line-height: 14px; color: #bcbcc2; }
+.stage .d-panel[data-view=list] .d-fixtures.g-home {
+  display: block;
+  padding: 0 7px 0 11px;
+}
+.stage .d-panel[data-view=list] .d-fixtures .fixture-card { display: block; margin: 0; }
+.d-panel[data-view=list] :is(.d-category, .score, .g-outcome, .market-line span),
+.d-panel[data-view=list] .scoreboard::before { display: none; }
+/* Fit whole rows under the fixed labels at the supported desktop heights. */
+@container domestic-list (min-height: 700px) { .d-fixtures { --rows: 10; } }
+@container domestic-list (min-height: 770px) { .d-fixtures { --rows: 11; } }
+@container domestic-list (min-height: 840px) { .d-fixtures { --rows: 12; } }
+@container domestic-list (min-height: 910px) { .d-fixtures { --rows: 13; } }
+.d-panel[data-view=list] .match {
+  min-height: clamp(70px, 100cqh / var(--rows, 9), 78px);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: inset 0 -1px #ffffff18;
+}
+.d-panel[data-view=list] .match:is(:hover, :focus-within) { background: #ffffff06; }
+.d-panel[data-view=list] .match:has([data-picked=true]) {
+  background: linear-gradient(90deg, #edc37a0e, transparent);
+  box-shadow: inset 2px 0 #f4cd82, inset 0 -1px #ffffff18;
+}
+.d-panel[data-view=list] :is(.scoreboard, .game-info) { display: contents; text-shadow: none; }
+.stage .d-panel[data-view=list] .fixture-card .g-kickoff {
+  grid-area: 1 / 1;
+  text-align: center;
+  color: #bcbcc2;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+.d-panel[data-view=list] .g-kickoff strong { display: block; font-size: 14px; margin: 0; }
+.d-panel[data-view=list] .game-info h3 {
+  grid-area: 1 / 2;
+  display: grid;
+  grid-template-columns: 29px 1fr;
+  gap: 3px 8px;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.d-panel[data-view=list] .game-info h3::before {
+  content: attr(data-context);
+  font-size: 12px;
+  font-weight: 500;
+  color: #bcbcc2;
+}
+.d-panel[data-view=list] .game-info h3 img { grid-area: 1 / 1 / 3; justify-self: center; max-width: 29px; }
+.stage .d-panel[data-view=list] .fixture-league { justify-content: flex-start; color: #f1d49b; background: none; }
+.d-panel[data-view=list] .versus { grid-column: 3; grid-template-columns: 1fr; padding: 0; gap: 3px; }
+.d-panel[data-view=list] .team { flex-direction: row; gap: 8px; font-size: 14px; font-weight: 600; text-shadow: none; }
+.d-panel[data-view=list] .team img { width: 24px; height: 22px; }
+.d-panel[data-view=list] .markets {
+  grid-column: 4 / -1;
+  grid-template-columns: subgrid;
+  gap: 0 var(--spacing);
+  padding: 0;
+  align-items: center;
+}
+.d-panel[data-view=list] .market[aria-label="승패"]::before {
+  content: "—";
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 13px;
+  color: #78787d;
+}
+.stage .d-panel[data-view=list] .market > .g-odd {
+  padding: 0 3px;
+  justify-content: center;
+  height: 36px;
+  border-radius: 6px;
+}
+.stage .d-panel[data-view=list] .g-odd[aria-pressed=false]:not(:hover, :focus-visible) {
+  background: var(--button);
+  box-shadow: inset 0 1px #ffffff0c, 0 1px 1px #0002;
+}
+.d-panel[data-view=list] .market b { font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.d-panel[data-view=list] .g-odd[aria-pressed=false] .g-price {
+  color: #f5eddb;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.d-panel[data-view=list] [aria-pressed=true] .g-price::before {
+  content: "";
+  display: inline-block;
+  vertical-align: 3px;
+  width: 9px;
+  height: 5px;
+  margin-right: 6px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.d-panel[data-view=list] .market-line::after {
+  content: attr(data-rule);
+  color: #bcbcc2;
+  font: 500 11px/15px PretendardJP, sans-serif;
+}
+.d-panel[data-view=list] .market.d-unavailable { justify-content: center; }
+.d-panel[data-view=list] .market.d-unavailable span:first-child { display: none; }
+.d-panel[data-view=list] .market.d-unavailable span:last-child { margin: 0; }
+.d-panel[data-view=list] .markets.d-no-odds { grid-template-columns: 1fr; min-height: 46px; margin: 0; }
+.d-panel[data-view=list] .d-no-odds span { display: none; }
