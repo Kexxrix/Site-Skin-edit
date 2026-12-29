@@ -1,0 +1,446 @@
+/* Clear shares the Graphite grid, controls and motion. Only this skin loads this palette. */
+html[data-skin=clear] {
+  --ink: #282829;
+  --muted-ink: #565659;
+  --paper: #fcfcfd;
+  --hairline: #26252720;
+  --gilt: #774a04;
+  --highlight: #693e00;
+  --gold-icon: brightness(0) saturate(100%) invert(38%) sepia(84%) saturate(628%) hue-rotate(7deg) brightness(.88);
+  --silver: linear-gradient(#fff,#efeff1) border-box;
+  --glass: linear-gradient(131deg, #fff 0%, #f9f9fa 40%, #f2f2f3 74%, #f9f9fa 100%) border-box;
+  --lift: 0 2px 5px #23222510, inset 0 1px #fff;
+  --lux: linear-gradient(170deg, #fff9e7, #f6e9c6) border-box;
+  color-scheme: light;
+  background: #e6e6e7;
+}
+.stage {
+  --edge: #c9c9cb;
+  --panel: var(--glass);
+  --button: var(--silver);
+  --gold: var(--gilt);
+  --muted: var(--muted-ink);
+  --g-selected: linear-gradient(115deg,#ffedb7,#f5cb66) border-box;
+  --metal: linear-gradient(176deg,#fff7d9,#ffda79 42%,#e6aa32);
+  --inset: inset 0 1px #fff, 0 1px 2px #1f1d1817;
+  --rail-metal: linear-gradient(175deg,#fff8dd 0%,#ffe196 35%,#efbd52 78%,#e2aa35) border-box;
+  --rail-gilt: inset 0 1px #fff9e4,inset 0 -1px 2px #98671824,0 1px 3px #643b001f;
+  --rail-key: var(--silver);
+  --clear-stadium: image-set("assets/offer/clear-stadium.avif" type("image/avif"),"assets/offer/clear-stadium.png");
+  color:var(--ink);
+}
+.stage > [data-node-id], .stage [data-name=app-body] {
+  background:linear-gradient(116deg,#dededf,#f1f1f2 52%,#dfdfe1) !important;
+}
+.stage :is([data-name$=" · 메인 패널"],[data-name="08 · 공식 파트너"],.g-slip,.g-account,
+  [data-name="퀵 메뉴 바로가기"],[data-name=sidebar-section],[data-name=section-card]:has(>[data-name=latest-game-list]),
+  [data-name="우측 배너 · 6장"],.sports-block) {
+  background:var(--glass);
+  border-color:var(--edge);
+  box-shadow:var(--lift);
+}
+.stage :is(.wog-control,button,summary,input,a):focus-visible,.stage .g-actions button:focus-visible,
+.wog-dialog :is(button,input,textarea):focus-visible {outline-color:#98600a}
+.stage .route-link:hover {background:#fff4}
+.stage .route-link:focus-visible {outline-color:#98600a}
+.stage .wog-input {color:var(--ink)}
+.stage .wog-input::placeholder,.stage .local-empty {color:var(--muted-ink)}
+
+/* Pearl header. The logo and menu centers share their positions with the dark skin. */
+.stage [data-name=gnbBgGradient] {
+  background:linear-gradient(180deg,#fff,#fafafa 42%,#eeeeef 78%,#e4e4e5) !important;
+}
+.stage [data-name="GNB v8"]>[data-name^="::after"] {
+  background:linear-gradient(90deg,#aa7620,#fff0bb 9%,#c4994c 24%,#967332 56%,#ead59d 82%,#ad7d26) !important;
+  box-shadow:0 1px 4px #67430d20;
+}
+.stage [data-name=brandImage] {filter:none}
+.stage [data-name=brandWrap] {overflow:visible}
+.stage [data-name=brandWrap]::after {
+  content:""; position:absolute; top:0; bottom:0; left:100%; width:59px;
+  background:url("assets/glass/after-original-css-2bfd97d9e2a491.svg") center / 78px 99px no-repeat;
+  pointer-events:none;
+}
+.stage [data-name="main menu"] [data-name=frame1]::before {
+  background:linear-gradient(transparent,#b29f7cb0,transparent) left center/1px 44px no-repeat,
+    linear-gradient(transparent,#b29f7cb0,transparent) right center/1px 44px no-repeat;
+}
+.stage .nav-zone .nav-title {color:var(--ink);text-shadow:0 1px 0 white}
+.stage .g-nav-icon {opacity:1;filter:grayscale(1) sepia(.2) contrast(.9) brightness(.86) drop-shadow(0 1px #fff)}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .g-nav-icon {filter:drop-shadow(0 1px 2px #80560d56)}
+.stage .nav-zone:is(:hover,:focus-within,.nav-current) .nav-title {color:var(--gilt)}
+.stage .nav-zone.nav-current .nav-title {color:var(--highlight)}
+.stage .nav-current .nav-title::before {
+  background:linear-gradient(90deg,transparent,#bd8319 16%,#f0b024 50%,#bd8319 84%,transparent);
+  box-shadow:0 -1px 5px #f3b22445;
+}
+.stage .nav-motion:is(:focus-visible,:has(>.route-link:focus-visible)) .nav-title {outline-color:var(--gilt)}
+.stage .nav-sub-panel {background:var(--glass);border-color:#d2b67b;box-shadow:0 7px 17px #29241828}
+.stage .nav-sub-panel button:is(:hover,:focus-visible) {background:#fff3d2}
+.stage [data-name=header-top-bar] {
+  background:linear-gradient(#e6e6e7,#f6f6f7 43%,#ececed);
+  border-bottom-color:#bebec0; box-shadow:0 1px 4px #29292912;
+}
+.stage [data-name=promoMarqueeTrack] {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23805208' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 8.5 17 3v15.5l-10-5H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h3v5M4 13.5l2 7h3l-2-7M20 7l1.5-1.5M20 11h2.5M20 15l1.5 1.5'/%3E%3C/svg%3E");
+}
+.stage [data-name="상단 공지"] p,.stage .g-utility,.stage .g-utility p {color:#515154;text-shadow:none}
+.stage .g-utility img,.stage .nav-account img {filter:var(--gold-icon)}
+.stage .nav-account,.stage .nav-account[data-name="무기명 회원가입"] {
+  background:var(--silver);border-color:#c9c9cb;box-shadow:var(--inset)
+}
+.stage .nav-account:not([data-name=회원가입]) p,.stage .nav-account[data-name=로그인] p {color:var(--ink);text-shadow:none}
+.stage .nav-account[data-name=회원가입] {border-color:#d3af63}
+.stage .nav-account[data-name=authLogoutButton] {background:var(--lux);border-color:#d3bb89}
+.stage .nav-account[data-name=authLogoutButton] p {color:var(--gilt)}
+.stage .nav-account.wog-control:is(:hover,:focus-visible) {border-color:#c79c42;filter:none}
+
+/* Left shortcuts, search and league tree */
+.stage :is(.g-quick,.g-actions button,.g-presets button) {
+  background:var(--silver); border-color:#d1d1d3;
+  box-shadow:var(--inset); color:var(--ink); text-shadow:0 1px #fff;
+}
+.stage .g-quick:is([data-name^=충전],[data-name^=환전],[data-name^=고객센터]) {
+  color:#674200; border-color:#d4b36f; background:linear-gradient(#fffdf5,#faedc9 68%,#f6e3ae) border-box;
+  box-shadow:var(--inset);
+}
+.stage .g-quick:is([data-name^=충전],[data-name^=환전],[data-name^=고객센터]) img,.stage .g-actions img {filter:var(--gold-icon)}
+.stage :is(.g-quick,.g-actions button,.g-presets button):is(:hover,:focus-visible,:focus-within) {
+  background:linear-gradient(#fffefa,#ffedbe) border-box; border-color:#c5973f; filter:none;
+}
+.stage .g-quick:has([aria-current=page]),.stage .g-quick:has(>.route-link:focus-visible) {
+  background:linear-gradient(#fff8e7,#fae6b1) border-box; border-color:#bb861d;
+  color:#684000; box-shadow:inset 0 0 9px #eaa62c40,0 1px 2px #78450616;
+}
+.stage .g-quick .route-link:hover {background:none}
+.stage [data-name=search-row],.stage [data-name="제목 검색"] {
+  background:linear-gradient(#fafafa,#fff); border-color:#bfc0c2; box-shadow:inset 0 1px 2px #1616190a;
+}
+.stage [data-name=search-row] .wog-input::placeholder {color:#616166}
+.stage [data-name=search-row] .wog-control img {filter:var(--gold-icon)}
+.stage [data-name=search-row]:has(input:focus),.stage [data-name="제목 검색"]:focus-within,.stage .g-field:focus-within {
+  outline-color:#b28227;
+}
+.g-left .g-left-heading {color:var(--ink);border-color:var(--hairline)}
+.g-left summary::after {filter:brightness(.47) sepia(1) saturate(2)}
+.g-left :is(.g-branch,.g-country)>summary,.g-popular-match,.g-match-time strong {color:var(--ink)}
+.g-left .g-branch+.g-branch {box-shadow:inset 0 1px var(--hairline)}
+.g-left .g-branch[open]>summary {background:var(--lux);color:var(--highlight)}
+.g-left .g-country[open]>summary {color:var(--gilt)}
+.g-left .g-league {color:#3f4044}
+.g-left .g-flags img,.g-left .g-flags img+img:not(:only-child) {box-shadow:0 0 0 1px #0001}
+.g-left .g-league-mark {background:transparent}
+.g-left :is(summary,.g-league,.g-popular-match):hover {background-color:#f9ebcd;color:var(--highlight)}
+.g-left :is(.g-league,.g-popular-match)[aria-current] {background:#fff2d3;color:var(--highlight);box-shadow:inset 3px 0 #c88c1a}
+.g-left .g-popular-match+.g-popular-match::before {background:var(--hairline)}
+.g-left .g-match-time,.g-left .g-match-league {color:var(--muted-ink)}
+.g-left .g-match-time small {color:var(--gilt);background:#f8efd9;border-color:#ebd8aa}
+.g-left .g-match-league>span {border-color:#ccc}
+.g-left .g-match-team img {filter:drop-shadow(0 1px .5px #0002)}
+
+/* Account and betting slip */
+.stage .g-account,.stage .g-slip {color:var(--ink);--muted:var(--muted-ink)}
+.g-profile::before {mix-blend-mode:multiply;filter:grayscale(1) invert(1) sepia(.84) saturate(1.5);opacity:.43}
+.stage .g-line button:not([aria-pressed]) {color:#4e4c48}
+.stage .g-line button:not([aria-pressed]):is(:hover,:focus-visible) {color:var(--highlight);background-color:#efe6d3}
+.g-account .g-balances>div {color:#47474a}
+.g-account .g-balances>div:first-child {color:#302f2c;background:linear-gradient(106deg,#f4eedf,#f5f2eb)}
+.g-account .g-balances button[data-name=convertButton] {background:#fff9eb;color:var(--gilt);border-color:#e2c892}
+.stage .g-slip-title,.stage .g-amount,.stage .g-totals,.stage .g-slip details .g-line {border-color:var(--hairline)}
+.stage .g-slip-title>div,.stage .g-amount h3 {color:var(--ink)}
+.g-slip-title>button img,.stage .g-empty img {filter:var(--gold-icon)}
+.stage .g-slip-title>button:hover {color:#b12821!important;background-color:#b52d2310}
+.g-slip .g-slip-title button[aria-pressed] {background:#e3e3e5;border-color:#c1c1c3;box-shadow:inset 0 1px 2px #0002}
+.g-slip-title button[aria-pressed]::before {background:linear-gradient(white,#f6f6f6);box-shadow:0 1px 2px #0003}
+.g-slip-title button[aria-pressed] p {color:#404042}
+.g-slip .g-slip-title button[aria-pressed=true] {background:var(--rail-metal);border-color:#bd892c}
+.g-slip .g-slip-title button[aria-pressed=true]::before {background:white}
+.g-slip .g-slip-title button[aria-pressed=true] p {color:#583400}
+.g-slip .g-fold,.g-slip .g-totals .g-line,.g-slip summary {color:#444447}
+.g-slip .o-sim,.g-slip summary:hover {color:var(--gilt)}
+.g-picks .g-empty {
+  background:linear-gradient(#eeeff2,#fff 53%,#f6f4ef); text-shadow:0 1px #fff;
+  box-shadow:inset 0 0 0 1px #25232a0e;
+}
+.g-picks .g-empty::before {
+  background:var(--clear-stadium) left bottom / auto max(138%,260px) no-repeat;
+  mask-image:linear-gradient(#000,transparent 40% 65%,#000);
+  filter:grayscale(.9) sepia(.25) contrast(1.15);mix-blend-mode:multiply;opacity:.44;
+}
+.g-picks .g-empty img {background:none}
+.g-picks .g-empty span {font-size:13px}
+.g-picks .g-empty strong,.stage .g-totals p+p {color:var(--ink)}
+.g-picks .g-empty span,.stage .g-field .wog-input::placeholder,.stage .g-field:has(input:not(:placeholder-shown))::after {color:var(--muted-ink)}
+.g-slip .g-field {background:#fff;border-color:#c8c8cb;box-shadow:inset 0 1px 3px #20202312}
+.g-slip .g-field .wog-input {color:#29282a}
+.stage .g-presets button:last-child {background:var(--lux);color:var(--highlight);border-color:#dbc184}
+.g-slip .g-totals .g-line+.g-line p+p {color:var(--gilt)}
+.stage .g-slip .g-submit {border-color:#d3a44a;box-shadow:var(--rail-gilt)}
+.stage .g-picks .slip-list {background:none}
+.g-slip .g-pick {background:linear-gradient(135deg,#fff,#f3f3f4) border-box;color:var(--ink);border-color:#d5d4d3}
+.g-slip .g-pick-league,.g-slip .g-pick-result strong,.g-slip .g-pick-result b {color:var(--gilt)}
+.g-slip .g-pick-teams small,.g-slip .g-pick-result {color:var(--muted-ink)}
+.g-slip .g-pick-league img[src*="/icons/"] {filter:var(--gold-icon)}
+.g-slip .g-picks .slip-list .g-pick-remove {color:#6b5433;background:radial-gradient(circle,#ede9e1 48%,transparent 51%)}
+.g-slip .g-picks .slip-list .g-pick-remove:is(:hover,:focus-visible) {color:#a21b14;background:#fce5e3}
+.stage :is(.g-slip-body,.g-picks .slip-list)::-webkit-scrollbar-thumb {background:#60472542}
+.stage :is(.g-slip-body,.g-picks .slip-list)::-webkit-scrollbar-thumb:hover {background:#60472575}
+.g-banners .g-banner {background:linear-gradient(103deg,#fff,#f5f0e8 60%,#e5d5bd);color:#555251}
+.g-banners .g-banner img {mask-image:linear-gradient(101deg,transparent 17%,#000 61%)}
+.g-banners .g-banner span {color:#464448;text-shadow:0 1px #fff}
+.g-banners .g-banner::after {background:none;box-shadow:inset 0 0 0 1px #88601d32}
+.g-banners .g-banner strong {color:var(--ink)}
+.g-banners .g-banner[data-art=adults] em,.g-slip .g-pick[data-rescheduled] .g-pick-league::after {color:#ad221e}
+
+/* The photo stays full-colour. The right side of the match banner carries the light scoreboard. */
+.stage .g-home {
+  --gold:var(--gilt);
+  --bronze:#8b6626;
+  --champagne:#684004;
+  --line:#baa88766;
+  --ivory:var(--ink);
+  --bezel:linear-gradient(132deg,#af802d,#fff6d3 14%,#b99455 42%,#f8df9c 70%,#987341);
+}
+.g-home .offer {
+  --pearl:linear-gradient(#383435 10%,#181918 66%,#32291e);
+  --foil:linear-gradient(174deg,#7b4a08 10%,#c5892e 43%,#925c06 56%,#674009 89%);
+  background:var(--bezel);text-shadow:none;box-shadow:0 3px 8px #45311723;
+}
+.g-home .offer-window {background:#f3efe6}
+.g-home .offer-window::after {box-shadow:inset 0 0 0 1px #fff6,inset 0 -4px 13px #24120012}
+.g-home .offer-slide[data-slide="0"] {
+  --shade:linear-gradient(102deg,transparent 42%,#fff8ec2b 48%,#fffaf1eb 58%,#fffdf6f5 72%,#fffbf1eb 95%,#fff9ecda);
+}
+.g-home .offer-slide[data-slide="1"] {
+  --banner:image-set("assets/offer/clear-watch.avif" type("image/avif"),"assets/offer/clear-watch.png");
+  --framing:center / cover;
+  --shade:linear-gradient(90deg,#fffdf4cc 4%,#fff9ed87 37%,transparent 63%);
+}
+.g-home .offer-slide[data-slide="2"] {
+  --banner:image-set("assets/offer/clear-gt.avif" type("image/avif"),"assets/offer/clear-gt.png");
+  --framing:center 42% / cover;
+  --shade:linear-gradient(90deg,#fffdf6ed 4%,#fffcf4cf 24%,#fff9ed80 36%,transparent 50%);
+  align-items:flex-start;padding:45px 0 0 62px;
+}
+.g-home .offer-slide[data-slide="2"] .offer-caption::before {width:11px;background:var(--metal)}
+.g-home .offer-slide .offer-caption,.g-home .offer-slide p {text-shadow:0 1px 1px #fffc}
+.g-home .offer .offer-slide h1 :is(span,em) {
+  filter:drop-shadow(0 1px #fff) drop-shadow(0 2px 1px #54380019);
+}
+.g-home .offer .offer-scores {color:#222125}
+.g-home .offer .offer-scores small {color:#49464a}
+.g-home .offer .offer-scores img {filter:drop-shadow(0 1px 1px #40300d42)}
+.g-home .offer .offer-scores>div+div {border-color:#a38a5880}
+.g-home .offer-link {box-shadow:0 2px 4px #462b002a,inset 0 1px #fff3c7}
+.g-home .offer .carousel {
+  color:var(--ink);background:#fffffff0;box-shadow:0 1px 4px #3c2c1438,inset 0 0 0 1px #60461f30;
+}
+.g-home .offer .carousel button {color:var(--ink)}
+.g-home .offer .carousel button:hover {color:var(--gilt)}
+.g-home .offer .carousel-dot::before {background:#909094}
+.g-home .offer .carousel-dot:is([aria-current],:hover)::before {background:var(--gilt)}
+/* Keep the artwork unobstructed on the right and put the labels on the light side. */
+.g-home :is(.feature,.provider) {box-shadow:0 2px 5px #412a0721}
+.g-home .shortcuts .feature::after {
+  background:linear-gradient(99deg,#fff 3%,#fffdf5f2 31%,#fffaf0b8 40%,transparent 58%);
+  box-shadow:inset 0 0 0 1px #fff4;
+}
+.g-home .shortcuts .feature.sports::after {
+  background:linear-gradient(97deg,#fff,#fffdf5ed 28%,#fffaf096 37%,transparent 51%);
+}
+.g-home .feature small {color:#663e04;text-shadow:0 1px #fff;font-size:11px;letter-spacing:.055em}
+.g-home .feature:is(.sports,.esports) small::before {background:linear-gradient(90deg,#d3a140,#80530a)}
+.g-home :is(.feature i,.feature small)::after {background:linear-gradient(90deg,#91600d99,transparent)}
+.g-home :is(.feature,.provider) span {
+  color:#26201a;background:none;filter:none;text-shadow:0 1px 1px #ffffffe6;
+}
+.g-home :is(.feature,.provider):is(:hover,:focus-visible) span {background:none;color:var(--highlight)}
+.g-home :is(.feature,.provider) .icon {
+  background:var(--lux);color:var(--gilt);box-shadow:inset 0 0 0 1px #af7b28,0 1px 3px #6c401029;
+}
+.g-home .provider::after {
+  background:linear-gradient(transparent 42%,#fffdf81f 50%,#fffaf1ec 68%,#fff 84%,#f9f8f6);
+  box-shadow:inset 0 0 0 1px #fff4;
+}
+.g-home .provider img {filter:brightness(.52) saturate(1.13)}
+.g-home .provider span::after {background:linear-gradient(90deg,transparent,#ac7a2b96)}
+.g-home .galleries .sports-bar {color:var(--ink)}
+.stage .g-home .match-heading {border-color:var(--hairline)}
+.g-home .sports-block .match-badge {color:#714600;background:var(--lux);border-color:#dbbe82}
+.g-home #inplay .match-badge {color:#ad211e;background:#ffefed;border-color:#e7b1a9}
+.g-home .sports-block>[data-name=Divider] {background:var(--hairline)}
+.stage .g-home .sports-options button {color:#55565a}
+.stage .g-home .sports-options button[aria-pressed=true],
+.stage .g-home .sports-options button:hover,.g-home .galleries .see-all:hover,.g-home .match-more:hover {color:var(--highlight)}
+.g-home .sports-options button[aria-pressed=true]::after {background:#be821f}
+
+/* The same stadium artwork shows through the light scoreboards on all three routes. */
+.stage .g-home .match {
+  border-color:#ceced1; background:var(--paper); box-shadow:0 2px 4px #2524230c;
+}
+.g-home .scoreboard {background:#f8f8f9;text-shadow:0 1px 2px #fff}
+.stage .g-home .scoreboard:hover {filter:none}
+.stage .g-home .match .scoreboard::before {
+  background:
+    linear-gradient(#fff 0%,#fcfcfdf0 24%,#f7f8fb12 45%,#f6f7fa1f 63%,#fafafbee 82%,var(--paper) 98%),
+    linear-gradient(90deg,transparent,#fbfbfcc4 15%,#fffefce0 44% 56%,#fbfbfcc4 85%,transparent),
+    var(--field) no-repeat;
+  opacity:1;
+}
+.g-home .game-info,.g-home .score,.g-home .team {color:var(--ink);text-shadow:0 1px 2px #fff}
+.g-home .game-info h3 span {color:var(--gilt);background:none}
+.g-home .score img {filter:var(--gold-icon) drop-shadow(0 1px #fff)}
+.g-home .game-info .live {background:linear-gradient(#da2334,#b3091c)}
+html[data-skin=clear] .stage .g-home :is(.team,.game-info,[data-name=title]) img {
+  filter:drop-shadow(0 0 1px #fff) drop-shadow(0 1px .6px #241a1026);
+}
+.g-home .market>* {color:var(--ink)}
+.g-home .market b {color:var(--gilt);-webkit-text-fill-color:currentColor;background:none}
+.stage .g-home .market>:is(button,.g-odd) {
+  background:var(--silver);color:var(--ink);border-color:#cdcdcf;
+  box-shadow:0 1px 2px #28271d0c,inset 0 1px white;
+}
+.stage .g-home .market>[aria-pressed=false]:is(:hover,:focus-visible) {
+  background:var(--lux);border-color:#c4973f;color:var(--highlight);
+}
+.stage .g-home .market>[aria-pressed=true] {
+  background:var(--g-selected);border-color:#c09131;color:#382407;box-shadow:var(--rail-gilt)
+}
+.g-home .market [aria-pressed=true] b {color:inherit}
+.stage .g-home .market>:is(button,.g-odd):focus-visible {outline-color:var(--gilt)!important}
+.g-home .rankings section {border-color:var(--edge);background:var(--paper);box-shadow:var(--lift)}
+.g-home .rankings h2 {color:var(--ink);background:linear-gradient(125deg,#fff6df,#f9f6ee 43%,#f2e9d5)}
+.g-home .rankings section:first-child h2::before {
+  background:var(--clear-stadium) center 17% / cover;
+  filter:grayscale(.9) sepia(.25) contrast(1.15);mix-blend-mode:multiply;opacity:.35;
+}
+.g-home .rankings section+section h2::before {filter:grayscale(1) invert(1) sepia(.65);mix-blend-mode:multiply;opacity:.33}
+.g-home .rankings h2>.icon,.g-home .rankings em {color:var(--gilt);background:none}
+.g-home .rankings small,.g-home .rankings td span,.g-home .rankings td:last-child {color:var(--muted-ink)}
+.g-home .rankings :is(th, td) {border-color:var(--hairline)}
+.g-home .rankings th {color:#48474b;background:#ececed}
+.g-home .rankings td,.g-home .rankings td:nth-child(3) {color:var(--ink)}
+.g-home .rankings tbody tr:first-child {background:linear-gradient(95deg,#fff0cd,#fffaec);box-shadow:inset 2px 0 #bc924c}
+.g-home .rankings tr:first-child td:nth-child(3),.g-home .rankings tr:first-child td span {color:var(--gilt)}
+.g-home .rankings tbody tr:hover {background-color:#f6f1e6}
+.g-home .rankings b {color:#666568}
+.g-home .rankings tr:first-child b {color:#925a00;--shade:#cc9536}
+.g-home .rankings tr:nth-child(2) b {color:#565e70;--shade:#9ea4ad}
+.g-home .rankings tr:nth-child(3) b {color:#8f4624;--shade:#c17b4c}
+.stage [data-name="08 · 공식 파트너"]>[data-name=Divider] {background:var(--hairline)}
+.stage [data-name="08 · 공식 파트너"] p {color:var(--gilt);text-shadow:none}
+
+/* Sport tabs, country headings and markets */
+.stage [data-name="section-card"]:has(>.o-board) {border-color:var(--edge)}
+.stage [data-name="section-card"]:has(>.o-board)::before {
+  background:linear-gradient(transparent,var(--hairline) 24px,var(--hairline) 96%,transparent)
+}
+.stage .d-panel .g-filter,.o-detail [data-name=detailTabs] {box-shadow:inset 0 -1px var(--hairline)}
+.stage .d-panel .g-filter .g-sport.wog-control,.stage .o-board .o-type.wog-control[aria-pressed] {color:#45454a}
+.stage .d-panel .g-filter .g-sport:is(:hover,:focus-visible),.stage .o-board .o-type.wog-control:is(:hover,:focus-visible) {color:var(--highlight)}
+.stage .d-panel .g-filter .g-sport[aria-pressed=true],.stage .o-board .o-type.wog-control[aria-pressed=true] {color:var(--gilt)}
+.d-tab .d-count {background:#e3e3e5;color:#4f5156}
+.g-sport[aria-pressed=true] .d-count {color:var(--highlight);background:#f7e6b8}
+.g-sport[aria-pressed=true] .d-tab::after,.o-type[aria-pressed=true] span::after {background:#bb831a}
+.d-panel .g-sport:focus-visible .d-label {outline-color:var(--gilt)}
+.o-board :is(.g-sport,.o-type):focus-visible::before {border-color:var(--gilt)}
+.stage .d-panel .d-fixtures.g-home,.stage .o-board,.d-category,.o-board .o-detail [data-name=title] {color:var(--ink)}
+.d-category span,.o-board .d-category b,.d-fixtures .market-line small,.o-board .o-heading small,
+.stage .d-fixtures .fixture-card .g-kickoff,.o-board .g-kickoff,.o-board .o-detail [data-name=headerTop] time {color:var(--muted-ink)}
+.o-board .d-category:hover,.o-board .d-category:hover b {color:var(--gilt)}
+.d-fixtures .g-kickoff strong,.o-detail [data-name=startTime] strong {color:var(--ink)}
+.d-fixtures .markets.d-no-odds,.d-fixtures .market.d-unavailable,.o-board .o-group.o-unavailable {
+  color:#575759;background:#eeeef0;
+}
+.d-no-odds span,.d-fixtures .market.d-unavailable span,.o-board .o-missing,.stage .d-panel .local-empty {color:var(--muted-ink)}
+.stage .d-fixtures .match:has(.g-odd):hover {border-color:#b79b60}
+.stage .d-fixtures.g-home .match:has(.g-odd[data-picked=true]) {border-color:#cf9e37}
+.stage .o-board .d-fixtures .match[data-current] {border-color:#be8418;box-shadow:0 2px 5px #a15b001a}
+.o-board .o-more {background:#fff8e6;color:var(--highlight);border-color:#ddc69b}
+.o-board .match[data-current] .o-more {border-color:#cca04c}
+.o-board .o-group {background:linear-gradient(150deg,#f1f1f3,#ececee) border-box;color:var(--ink)}
+.o-board .o-group .o-heading:is(:hover,:focus-visible),.o-board .d-category:is(:hover,:focus-visible) {filter:none}
+.o-board .o-group .o-heading:is(:hover,:focus-visible) {color:var(--highlight)}
+.o-board .o-heading img,.o-board .d-category img.o-chevron,.o-board .o-symbol,.o-board .o-locate img {filter:var(--gold-icon)}
+.o-board .o-search-state,.o-board .o-filter-row {background:var(--paper)}
+.o-board .o-group .market .o-basis,.o-board .market-line .g-price {color:var(--gilt)}
+.o-board [data-name=leagueSection]:has(>[data-name=eventList][hidden]) > :first-child {
+  box-shadow:inset 0 -1px var(--hairline)
+}
+html[data-skin=clear] .stage .o-board :is(.o-option,.d-category) img:not(.o-symbol,.o-chevron) {filter:none}
+.stage .o-board .g-filter .o-directory-toggle,.o-board .o-grid-icon {color:var(--gilt)}
+.o-directory-toggle::after {background:var(--hairline)}
+.o-board .o-picker {background:var(--glass);border-color:var(--edge);box-shadow:0 10px 22px #34303126}
+.o-picker-head button,.o-by-league small,.o-zero {color:var(--muted-ink)}
+.o-board .o-picker-head button[aria-pressed=true] {color:var(--gilt);border-color:#bc851f}
+.o-lookup {background:white;color:var(--ink);border-color:var(--edge)}
+.o-lookup::placeholder {color:#626265}
+.o-board .o-option {background:#eeeef0;color:var(--ink)}
+.o-board .o-option:hover,.o-board .o-option[aria-pressed=true] {color:var(--highlight);background:var(--lux)}
+.o-board .o-option[aria-pressed=true] {box-shadow:inset 0 -2px #bd8827}
+.o-search-state button,.o-filter-row button+button {color:var(--muted-ink)}
+.o-search-state button:hover,.o-filter-row button+button:hover {color:var(--highlight)}
+.o-board :is(.o-picker-body,[data-name="SCROLL · leagueList"],[data-name="SCROLL · marketList"])::-webkit-scrollbar-thumb {background:#69502a3b}
+.o-board :is(.o-picker-body,[data-name="SCROLL · leagueList"],[data-name="SCROLL · marketList"])::-webkit-scrollbar-thumb:hover {background:#69502a77}
+
+/* Static and animated artwork share a solid nameplate until the casino title moves. */
+.stage :is(.g-lounge,.provider-card:not([data-motion=casino-standard]),.motion-depth) {
+  border-color:#c4ac82;box-shadow:0 2px 5px #372b1729;
+}
+.stage .provider-card.motion-on .motion-depth {box-shadow:0 7px 13px -4px #281f1545,0 1px 4px #a8711b30}
+.stage .provider-card [data-name="하단 텍스트 대비"] {
+  background:linear-gradient(to top,#f5f4f2,#fffefa 35px,#d7bb85 35px 36px,transparent 36px);
+}
+.stage .provider-card[data-motion="casino-featured"]>[data-name="하단 텍스트 대비"] {z-index:4}
+.stage .provider-card:not([data-motion^="casino-"].motion-on)>div>p {
+  color:#252327;text-shadow:none;filter:none;
+}
+.stage .provider-card[data-motion^="slots-"]::after {background:none}
+.stage .provider-card[data-motion^="slots-"] [data-name="하단 텍스트 대비"] {opacity:1}
+.stage .provider-card[data-motion^="casino-"].motion-on [data-name="하단 텍스트 대비"] {opacity:0}
+.stage .provider-card[data-motion^="casino-"].motion-on .motion-title p {
+  background:none;color:#fffefb;filter:none;text-shadow:0 1px 3px #140e05,0 1px 5px #140e05;
+}
+.stage .provider-card[data-motion^="casino-"] .motion-cta {background:var(--rail-metal);box-shadow:var(--rail-gilt)}
+.stage .provider-card .motion-cta-label {background:none;color:#271a08;filter:none}
+
+/* Lists and slip dialogs */
+.stage [data-name="파트너 로고 보드"] {background:linear-gradient(#fff,#f4f4f6)}
+.stage [data-name="파트너 로고 보드"] img {filter:invert(1) hue-rotate(180deg) brightness(.7) contrast(.85) saturate(1.45)}
+.stage [data-name="슬롯 분류"] {background:var(--glass)}
+.stage :is([data-name="경기결과 유형"],[data-name="슬롯 분류"])>.wog-control {background:none;filter:none}
+.stage :is([data-name="경기결과 유형"],[data-name="슬롯 분류"])>.wog-control:is(:hover,:focus-visible) {background:#f6e9ca}
+.stage :is([data-name="경기결과 유형"],[data-name="슬롯 분류"])>.wog-control:is([data-name$=" · 선택"]:not([aria-pressed=false]),[aria-pressed=true]) {
+  background:var(--lux);box-shadow:inset 0 -2px #aa761c;color:var(--gilt);
+}
+/* Exported inline gold lettering can otherwise paint the entire inactive results tab. */
+.stage [data-name="경기결과 유형"]>.wog-control>.bg-clip-text {background-image:none!important}
+.stage :is([data-name="경기결과 유형"],[data-name="슬롯 분류"])>.wog-control:not([aria-pressed=true]) p,
+.stage [data-name="페이지 1–10"]>[aria-current=false] p {color:#46464a}
+.stage :is([data-name="경기결과 유형"],[data-name="슬롯 분류"])>.wog-control[data-name$=" · 선택"]:not([aria-pressed=false]) p {color:var(--gilt)}
+.stage [data-name="슬롯 분류"]>.wog-control p {text-shadow:none}
+.stage [data-name="페이지 1–10"]>[aria-current=false]:is(:hover,:focus-visible) {background:#f5e8ca}
+.stage :is([data-name="경기결과 유형 탭"],[data-name="검색 및 게시글 수"],[data-name="페이지 이동 및 글쓰기"],[data-name="페이지 이동"]) {background:var(--glass)}
+.stage [data-name="표 헤더"] {background:#ebecef}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"]) {background:var(--paper)}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>.wog-control {background:#fff;filter:none}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>.wog-control:nth-child(even) {background:#f8f8fa}
+.stage [data-name="SCROLL · 게시글 목록"]>.wog-control[data-name^="고정 공지"] {background:#fffbf1}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>.wog-control:is(:hover,:focus-visible) {background:#fff2ce}
+.stage [data-name="SCROLL · 경기결과 목록"]>.wog-control>.border {background:#f0f0f2}
+.stage [data-name="SCROLL · 경기결과 목록"]>.wog-control>[data-name*=" · 적중 · "] {background:var(--lux);box-shadow:inset 0 0 0 1px #d4b675}
+.stage [data-name="페이지 1–10"]>[data-name^=이전]:has(+[aria-current=page]),
+.stage [data-name="페이지 1–10"]>[aria-current=page]+[data-name=다음] {opacity:.7}
+.stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"])>.local-empty {color:var(--muted-ink)}
+[data-skin] .wog-dialog {background:var(--glass);border-color:var(--panel-edge);box-shadow:0 15px 44px #26212640}
+.wog-dialog::backdrop {background:#1a1b2375}
+.wog-dialog>form :is(input,textarea):focus {outline-color:var(--gilt)}
+[data-skin] .wog-dialog>form>button {background:linear-gradient(#ffedb9,#eab34c);color:#342312;border-color:#d1ab62}
+.wog-dialog>.o-review .o-review-total {background:var(--paper)}
+.wog-dialog:has(.o-review)::-webkit-scrollbar-thumb,.wog-dialog :is(.o-review,.o-review-total span)::-webkit-scrollbar-thumb {background:#8a661e47}
+.wog-dialog :is(.o-review,.o-review-total span):focus-visible {outline-color:var(--gilt)}
+.wog-dialog .o-review-line {background:#edecee}
+.o-review-line small,.o-review-total span {color:var(--muted-ink)}
+.o-review-line span,.o-review-line b,.o-review-total {color:var(--gilt)}
+[data-skin] .wog-dialog .o-confirm {background:linear-gradient(#ffecb5,#e4ac50);color:#201705}
+.wog-dialog .o-receipt {border-color:var(--hairline)}

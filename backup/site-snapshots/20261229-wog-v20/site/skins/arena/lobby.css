@@ -1,0 +1,232 @@
+.provider-directory,.lobby { display:flex; flex-direction:column; min-width:0; }
+.provider-directory { padding:11px; }
+#collections { padding-bottom:9px; border-bottom:1px solid var(--line); }
+#collections .nav-line { height:42px; padding-inline:10px; gap:12px; }
+#collections .nav-line>.icon { width:20px; height:20px; }
+#directory-list {
+  display:grid; flex:1; align-content:start; grid-auto-rows:clamp(38px,10%,54px);
+  margin:7px -7px 0 0; padding-right:5px;
+}
+.shortcut-row { display:flex; align-items:center; min-width:0; }
+.shortcut-row+.shortcut-row { border-top:1px solid var(--line); }
+.shortcut-row :is([data-open],.provider-link) { flex:1; min-width:0; }
+.shortcut-row [data-open] { display:flex; align-items:center; gap:10px; height:100%; text-align:left; padding-left:7px; font-size:13px; line-height:1.25; word-break:keep-all; }
+.mini-mark { width:42px; height:28px; flex:none; filter:brightness(1.2); }
+[data-open=evolution] .mini-mark,[data-open=pragmatic-play] .mini-mark { transform:scale(1.2); }
+.shortcut-row:hover { background:#ffffff05; }
+.shortcut-row :is([data-open],.provider-link):hover,.save-provider[aria-pressed=true],#bookmark[aria-pressed=true] { color:var(--orange); }
+.save-provider .icon { width:17px; height:17px; }
+.save-provider[aria-pressed=true] .icon,#bookmark[aria-pressed=true] .icon { fill:currentColor; }
+
+.lobby .toolbar { min-height:57px; margin:0 12px var(--space); padding-inline:2px; border-bottom:1px solid var(--line); }
+.lobby .toolbar h1 { font-size:19px; }
+.lobby .toolbar .field { width:clamp(200px,14vw,284px); }
+.lobby .select select { min-width:118px; }
+#gallery {
+  display:grid; align-content:start; min-height:0; flex:1;
+  gap:var(--space); padding:0 8px 12px 12px; margin-right:4px;
+  scrollbar-gutter:stable; overflow-anchor:none;
+}
+#gallery::-webkit-scrollbar-track { margin-top:0; }
+[data-view=casino] #gallery { grid-template-columns:repeat(10,minmax(0,1fr)); }
+[data-view=casino] #gallery.showcase {
+  --usable:calc(100% - 3 * var(--space));
+  grid-template-rows:clamp(173px,calc(var(--usable) * .292),14vw);
+  grid-auto-rows:clamp(148px,calc(var(--usable) * .236),11.5vw);
+}
+[data-view=casino] .provider { grid-column:span 2; }
+[data-view=casino] #gallery.showcase .featured { grid-column:span 5; }
+[data-view=casino] #gallery:not(.showcase) .provider { aspect-ratio:1.22; }
+[data-view=slots] #gallery { grid-template-columns:repeat(4,minmax(0,1fr)); }
+[data-view=slots] #gallery.showcase { grid-template-rows:repeat(3,minmax(148px,1fr)); }
+[data-view=slots] #gallery.showcase .featured { grid-row:span 2; }
+[data-view=slots] #gallery:not(.showcase) .provider { aspect-ratio:1.26; }
+#gallery.no-results { display:grid; grid-template-columns:1fr; grid-template-rows:1fr; align-content:stretch; }
+.provider { --caption-height:clamp(40px,4.9vh,52px); position:relative; min-width:0; min-height:0; border-radius:10px; }
+.open-provider,.cover { position:relative; display:block; width:100%; height:100%; border-radius:inherit; overflow:hidden; }
+.open-provider {
+  background:#1c1c1d; isolation:isolate;
+  text-align:left; border-radius:inherit; transition:box-shadow .16s;
+}
+.open-provider::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px #ebcfa54a; transition:box-shadow .18s;
+}
+.open-provider:hover::after,.open-provider:focus-visible::after { box-shadow:inset 0 0 0 1px var(--orange),inset 0 0 21px #ff7f1b26; }
+.provider .save-provider {
+  position:absolute; bottom:calc((var(--caption-height) - 32px)/2); right:8px;
+  color:white; width:32px; height:32px; filter:drop-shadow(0 1px 3px #000b);
+}
+.provider .save-provider[aria-pressed=true],.provider .save-provider:hover { color:var(--orange); }
+.provider .save-provider:hover { background:#ffffff12; }
+.provider .save-provider .icon { width:19px; height:19px; }
+.caption {
+  position:absolute; display:flex; align-items:center; inset:auto 42px 0 6%; height:var(--caption-height); text-align:left;
+  font-size:clamp(14px,.82vw,16px); font-weight:600; line-height:1.22; color:white;
+  word-break:keep-all; letter-spacing:-.025em; text-shadow:0 1px 5px #000;
+}
+.showcase .featured .caption { font-size:clamp(15px,.96vw,18px); }
+[data-view=casino] .showcase .featured .caption { left:4%; }
+.cover { background:#1a1420; isolation:isolate; }
+.cover img,.cover video { position:absolute; pointer-events:none; }
+.cover .backdrop,.cover .figure,.cover video { inset:0; width:100%; height:100%; }
+.cover .backdrop { object-fit:cover; }
+.cover .figure { object-position:bottom; }
+.cover::before,.cover::after { content:""; position:absolute; inset:0; pointer-events:none; }
+.cover::before { z-index:1; }
+.cover::after { background:linear-gradient(0deg,#060606f5,#080808a8 12%,#08080816 34%,transparent 52%); z-index:4; }
+.cover .logo {
+  z-index:3; filter:drop-shadow(0 2px 3px #000e);
+  width:56%; height:35%; left:3%; top:29%;
+}
+.cover .figure { z-index:2; }
+.cover video { z-index:2; opacity:0; object-fit:cover; pointer-events:none; }
+.slots video { filter:brightness(.86); }
+.cover.playing .figure { opacity:0; }
+.cover.playing video { opacity:1; }
+.cover.casino::before { background:linear-gradient(90deg,#110e0ca6,transparent 85%),linear-gradient(0deg,#1307042e,transparent); }
+.casino.regular .backdrop { filter:brightness(.75) saturate(.85); object-position:10% 45%; }
+.provider:nth-child(3n) .casino.regular .backdrop { object-position:62% 35%; }
+.provider:nth-child(3n+2) .casino.regular .backdrop { object-position:100% 50%; }
+/* The source WOG room photos have a clean margin on one side of a central portrait. */
+.casino.regular .backdrop[src*="casino-bg"] { width:343%; height:auto; inset:-10% auto auto -3%; filter:saturate(.94) brightness(.83); }
+.casino.regular .backdrop[src*="casino-bg01"] { left:auto; right:-3%; }
+/* Reserve the left side for the provider mark as the cards get taller. */
+#gallery .cover.casino { container-type:size; }
+#gallery.showcase .casino.lead :is(.figure,video) { right:min(0px,calc(34cqw - 98cqh)); }
+#gallery :is([data-art=dowinn],[data-art=biggaming],[data-art=oriental-gaming],[data-art=allbet-live]) :is(.figure,video) {
+  right:clamp(-5%,calc(38cqw - 52cqh),0px);
+}
+.casino.regular .logo { width:clamp(44%,calc(91cqw - 55cqh),51%); top:27%; }
+.casino.lead::before { z-index:3; background:linear-gradient(90deg,#0c0a09de,#0c0a0998 36%,transparent 64%); }
+.casino.lead .logo { filter:brightness(1.26) saturate(.91) drop-shadow(0 2px 3px #000d); }
+.casino.regular .figure { width:auto; height:94%; inset:auto 0 0 auto; }
+.regular:where(.casino) video { width:auto; height:108%; inset:auto 0 0 auto; transform:translateX(11%); }
+/* Compensate for transparent headroom and side margins in the existing WebM cutouts. */
+:is([data-art=tg-speed],[data-art=dowinn],[data-art=biggaming]) video { height:111%; transform:translateX(14%); }
+[data-art=betgamestv] video { height:111%; transform:translateX(21%); }
+:is([data-art=dreamgame],[data-art=royal-casino],[data-art=sa-gaming],[data-art=winfinity],[data-art=pretty-gaming],[data-art=playtech-live]) video { height:106%; transform:translateX(6%); }
+:is([data-art=microgaming-live],[data-art=allbet-live]) video { height:106%; transform:translateX(3%); }
+[data-art=oriental-gaming] video { height:105%; transform:none; }
+.casino.lead .figure,.casino.lead video { width:auto; height:100%; inset:auto 0 0 auto; }
+.casino.lead video { mask-image:linear-gradient(90deg,transparent,#000 32%); }
+.casino.lead .logo { width:46%; height:45%; left:4%; top:16%; }
+.slots.regular .backdrop,.slots.regular video { object-position:59% center; }
+[data-view=slots] .provider { --caption-height:clamp(42px,5.5vh,60px); }
+[data-view=slots] .open-provider::after { box-shadow:inset 0 0 0 1px #424245; }
+[data-view=slots] .open-provider:is(:hover,:focus-visible)::after { box-shadow:inset 0 0 0 1px var(--orange); }
+#gallery .cover.slots { background:#1d1d1f; }
+#gallery .cover.slots::after { background:linear-gradient(0deg,#1d1d1f var(--caption-height),#1d1d1f82 calc(var(--caption-height) + 14px),transparent calc(var(--caption-height) + 42px)); }
+#gallery .slots.regular .backdrop,#gallery .slots.regular video { height:calc(100% - var(--caption-height) + 1px); }
+#gallery .slots.lead .figure,#gallery .slots.lead video { height:calc(100% - var(--caption-height) - 22px); top:auto; bottom:var(--caption-height); object-position:center 35%; }
+#gallery .slots.lead video { mask-image:linear-gradient(0deg,#000 0% 85%,transparent); }
+#gallery .slots.lead .logo { top:1%; }
+.slots.lead::before { z-index:3; background:linear-gradient(#0b090859,transparent 33%); }
+.slots.regular .logo { left:2%; top:5%; width:55%; height:36%; }
+.slots.lead .figure { object-fit:cover; object-position:50% 40%; }
+.slots.lead .logo { top:4%; left:7%; width:86%; height:25%; object-position:50% top; }
+.slots.lead video { object-position:50% 40%; }
+#gallery:not(.showcase) .casino.lead :is(.figure,video) { width:100%; object-fit:cover; object-position:24% top; }
+#gallery:not(.showcase) .casino.lead .logo { width:54%; top:30%; }
+#gallery:not(.showcase) .slots.lead :is(.figure,video) { height:calc(100% - var(--caption-height)); width:74%; left:auto; object-position:50% 25%; }
+#gallery:not(.showcase) .slots.lead video { mask-image:linear-gradient(90deg,transparent,#000 20%); }
+#gallery:not(.showcase) .slots.lead .logo { left:2%; width:48%; top:9%; height:32%; }
+
+.lobby-rail { display:flex; min-height:0; flex-direction:column; gap:var(--space); overflow:auto; overscroll-behavior:contain; }
+.lobby-rail .panel { padding:0 12px 6px; flex:none; }
+.lobby-rail .rail-heading { height:48px; }
+.lobby-rail .rail-heading a {
+  display:flex; align-items:center; gap:2px; margin-left:auto; font-size:12px; font-weight:550; color:var(--sub);
+}
+.lobby-rail .rail-heading a:hover { color:var(--orange); }
+.lobby-rail .rail-heading a .icon { width:14px; height:14px; color:currentColor; }
+.lobby-rail .provider-link { height:100%; padding:6px 0 6px 2px; gap:9px; }
+.lobby-rail .provider-link>.icon { display:none; }
+.lobby-rail .provider-link .thumbnail { width:37%; height:95%; max-height:69px; }
+.recommendations .thumbnail.casino { background:linear-gradient(125deg,#22071769,#361501aa),url("../../assets/image-shortcut-casino-cd14a87ef99333.jpg") left 45%/340% auto; }
+.recommendations .shortcut-row:nth-child(3n+1) .thumbnail.casino {
+  background:linear-gradient(#1b101146,#17151576),url("../../assets/image-casino-evolution-bbbf8f96bb65f9.jpg") right 11%/343% auto;
+}
+.recommendations .shortcut-row:nth-child(3n+2) .thumbnail.casino { background-position:right 45%; }
+.recommendations .thumbnail.casino .photo { margin-left:-34%; }
+.recommendations .thumbnail.casino.lead .photo { margin-left:-32%; }
+.lobby-rail .provider-title { font-size:13px; }
+.lobby-rail .history-list .shortcut-row { height:clamp(63px,7.65vh,85px); }
+.lobby-rail .recommendations { display:flex; flex:1 1 0; min-height:215px; flex-direction:column; }
+.recommendations .scroll { display:grid; min-height:0; flex:1; container:recs / size; grid-auto-rows:minmax(0,1fr); }
+@container recs (max-height:546px) { .shortcut-row:nth-child(n+8) { display:none; } }
+@container recs (max-height:473px) { .shortcut-row:nth-child(n+7) { display:none; } }
+@container recs (max-height:408px) { .shortcut-row:nth-child(n+6) { display:none; } }
+@container recs (max-height:342px) { .shortcut-row:nth-child(n+5) { display:none; } }
+@container recs (max-height:274px) { .shortcut-row:nth-child(n+4) { display:none; } }
+@container recs (max-height:204px) { .shortcut-row:nth-child(n+3) { display:none; } }
+.lobby-rail .back-sports { padding-block:13px; }
+.return-heading,.resume-match { display:flex; align-items:center; gap:10px; }
+.return-heading { font-size:15px; font-weight:630; }
+.resume-match { border-top:1px solid var(--line); margin-top:10px; padding-top:10px; }
+.resume-match time { display:grid; text-align:center; font-size:12px; color:var(--sub); flex:none; }
+.resume-match time strong { color:white; font-size:14px; }
+.resume-match .teams > span { font-size:13px; }
+.resume-match .teams img { width:21px; height:21px; }
+.back-sports .icon:first-child { color:var(--orange); width:21px; height:21px; }
+.return-heading span { margin-left:auto; color:var(--sub); font-size:12px; font-weight:500; }
+.return-heading b { color:var(--orange); font-size:14px; margin-left:3px; }
+.back-sports .icon:last-child { width:17px; }
+.back-sports .icon+.icon { margin-left:auto; }
+.back-sports:hover { color:var(--orange); border-color:#e6772b; }
+
+#preview { width:fit-content; max-width:95vw; padding:0 16px; }
+#preview header { min-height:54px; border:0; }
+#preview-title { font-size:17px; }
+#viewer .cover { border-radius:9px; }
+#viewer .cover::after { background:linear-gradient(0deg,#08080842,transparent 18%); }
+/* A provider change never moves the next, previous or playback controls. */
+[data-view=casino] #viewer { width:min(70vw,660px); aspect-ratio:2; }
+[data-view=slots] #viewer { width:min(63vh,430px); aspect-ratio:1; }
+#viewer .casino.regular :is(.figure,video) { right:8%; }
+#viewer .casino.regular .logo { width:29%; left:13%; top:30%; }
+#viewer .casino.lead :is(.figure,video) { right:-9%; }
+#viewer .casino.lead .logo { width:37%; left:5%; top:26%; }
+#viewer .slots.lead .logo { top:1%; left:17%; width:66%; height:20%; }
+#viewer .slots.lead :is(.figure,video) { object-position:center 20%; }
+/* Keep the original 294 × 180 clips in full view inside the shared square preview. */
+#viewer .slots.regular .ambient {
+  inset:-8%; width:116%; height:116%; object-fit:cover; object-position:62% center;
+  filter:blur(16px) brightness(.46) saturate(.94);
+}
+#viewer .slots.regular :is(.backdrop,video) {
+  inset:auto 4% 6%; width:92%; height:auto; aspect-ratio:294 / 180; border-radius:9px;
+}
+#viewer .slots.regular .logo { left:29%; width:42%; top:6%; height:25%; }
+#preview footer { height:60px; border:0; padding:12px 0; gap:5px; }
+#preview :is(#prev,#next) { background:var(--inset); }
+#preview :is(#prev,#next):hover { color:var(--orange); background:#363638; }
+#preview .square { height:34px; width:34px; flex:none; }
+#preview #prev .icon { transform:rotate(180deg); }
+#position { color:var(--sub); text-align:center; font-size:13px; min-width:50px; }
+#motion { margin-left:auto; }
+#bookmark { min-width:118px; height:36px; justify-content:center; display:flex; align-items:center; gap:7px; flex:0 0 auto; font-size:13px; font-weight:600; padding:7px 10px; border-radius:6px; background:var(--inset); }
+#motion[hidden]+#bookmark { margin-left:auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .cover video,.cover .figure { transition:opacity .18s; }
+}
+@media (max-width:1650px) {
+  .provider-directory { padding:9px; }
+  .shortcut-row [data-open] { gap:6px; padding-left:5px; }
+  .shortcut-row .save-provider { width:28px; }
+  .provider .save-provider { right:4px; }
+  .provider .save-provider .icon { width:17px; height:17px; }
+  .lobby .toolbar { min-height:54px; }
+  .lobby .toolbar h1 { font-size:18px; }
+  .lobby-rail .provider-link { gap:7px; }
+  .lobby-rail .provider-link .thumbnail { width:36%; }
+  .caption { right:36px; }
+}
+@media (max-width:1510px) {
+  [data-view=casino] #gallery { grid-template-columns:repeat(8,minmax(0,1fr)); }
+  [data-view=casino] #gallery.showcase .featured { grid-column:span 4; }
+  [data-view=casino] #gallery.showcase { grid-auto-rows:clamp(151px,calc((100% - 2 * var(--space)) * .325),15vw); }
+  [data-view=slots] #gallery.showcase { grid-template-rows:repeat(3,minmax(130px,1fr)); }
+  .shortcut-row .save-provider { width:25px; }
+  .mini-mark { width:30px; }
+}
