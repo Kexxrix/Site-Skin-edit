@@ -1,0 +1,96 @@
+/* Graphite casino and slot halls. The title and controls stay outside the scene. */
+.g-lounge {
+  isolation:isolate;
+  background:#160f09;
+}
+.g-lounge-scene,
+.g-lounge-copy {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.g-lounge-scene > :is(img,video) {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+[data-page=casino] .g-lounge-scene > :is(img,video) {object-position:50% 43%}
+.g-lounge-copy {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:32px;
+  gap:8px;
+  background:
+    linear-gradient(90deg,#04040a18,transparent 16%,#07050373 29%,#04030191 50%,#07050373 71%,transparent 84%,#04040a18),
+    linear-gradient(0deg,#12090147,transparent 20% 78%,#14090930);
+}
+.g-lounge-copy h1 {
+  margin:0;
+  filter:drop-shadow(0 2px 2px #000) drop-shadow(0 2px 9px #000c);
+}
+.g-lounge-copy h1 img {display:block;width:744px;height:114px}
+.g-lounge-copy p {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin:0;
+  padding:0 46px;
+  border-block:1px solid;
+  border-image:linear-gradient(90deg,transparent,#ba8b40 25%,#ead491,#ba8b40 75%,transparent) 1;
+  background:linear-gradient(90deg,transparent,#100803d9 18% 82%,transparent);
+  color:#ffebc6;
+  font-size:16px;
+  line-height:30px;
+  font-weight:550;
+  letter-spacing:.01em;
+  white-space:nowrap;
+  text-shadow:0 1px 4px #000;
+}
+.g-lounge-copy p::before,
+.g-lounge-copy p::after {
+  content:"";
+  width:5px;
+  height:5px;
+  transform:rotate(45deg);
+  background:#ffda7b;
+}
+[data-page=slots] .g-lounge-copy {padding-top:10px;gap:1px}
+
+/* Still-image preview only. A video in the same scene supplies its own movement. */
+@media (prefers-reduced-motion:no-preference) {
+  .g-lounge-scene:has(>img) {
+    transform-origin:40% 39%;
+    animation:g-lounge-camera 10s ease-in-out infinite;
+  }
+  /* Keep the right-hand reel lever inside the frame at the closest point. */
+  [data-page=slots] .g-lounge-scene {transform-origin:86% 46%;--push-in:1.029}
+  .g-lounge-scene:has(>img)::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse 9% 8% at 17% 84%,#ffcc6a88,transparent),
+      radial-gradient(ellipse 5% 28% at 10.8% 0%,#ffcf8980,transparent),
+      radial-gradient(ellipse 5% 28% at 89% 0%,#ffcf8970,transparent),
+      radial-gradient(ellipse 8% 7% at 80% 53%,#fff6c867,transparent);
+    animation:g-lounge-reflection 10s ease-in-out infinite;
+  }
+  [data-page=slots] .g-lounge-scene:has(>img)::after {
+    background:
+      radial-gradient(ellipse 8.2% 23% at 14% 34%,#ffedac41,transparent),
+      radial-gradient(ellipse 8% 23% at 88% 34%,#ffe9a03b,transparent),
+      radial-gradient(ellipse 4% 17% at 24.9% 22%,#ff48334d,transparent);
+    animation-delay:-3s;
+  }
+  @keyframes g-lounge-camera {
+    0%,100% {transform:scale(1.002)}
+    50% {transform:scale(var(--push-in,1.046))}
+  }
+  @keyframes g-lounge-reflection {
+    0%,44%,100% {opacity:.04}
+    24% {opacity:.58}
+    74% {opacity:.82}
+  }
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Shape-preserving finishes for the existing high-detail icon set. -->
+  <filter id="silver" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".025 .12 .27 .44 .56 .76 .93 1 1"/>
+      <feFuncG type="table" tableValues=".034 .14 .30 .48 .61 .80 .95 1 1"/>
+      <feFuncB type="table" tableValues=".05 .18 .35 .54 .68 .86 .99 1 1"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="chrome" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".01 .105 .25 .5 .77 .57 .93 .99 1"/>
+      <feFuncG type="table" tableValues=".02 .125 .30 .54 .80 .63 .95 1 1"/>
+      <feFuncB type="table" tableValues=".035 .15 .35 .59 .86 .71 1 1 1"/>
+    </feComponentTransfer>
+  </filter>
+  <!-- A little of each ball's natural hue keeps similar silhouettes distinct. -->
+  <filter id="alloy" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values=".17"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".035 .165 .34 .48 .57 .66 .8 .94 1"/>
+      <feFuncG type="table" tableValues=".04 .19 .37 .51 .6 .69 .83 .95 1"/>
+      <feFuncB type="table" tableValues=".055 .23 .42 .57 .65 .74 .88 .98 1"/>
+    </feComponentTransfer>
+  </filter>
+  <!-- Weight the warm highlights of the original engraved lettering more evenly. -->
+  <filter id="engraved" color-interpolation-filters="sRGB">
+    <feColorMatrix values=".16 .51 .33 0 0  .16 .51 .33 0 0  .16 .51 .33 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".01 .06 .17 .24 .40 .56 .76 .92 1"/>
+      <feFuncG type="table" tableValues=".02 .07 .19 .27 .45 .61 .79 .94 1"/>
+      <feFuncB type="table" tableValues=".04 .11 .24 .33 .53 .68 .85 .98 1"/>
+    </feComponentTransfer>
+  </filter>
+</svg>

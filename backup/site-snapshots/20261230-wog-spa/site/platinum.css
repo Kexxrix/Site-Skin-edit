@@ -1,0 +1,647 @@
+/* WOG Platinum. The shared template owns the grid, typography, controls and interaction states. */
+html[data-hybrid="3"] {
+  color-scheme:dark;
+  --pt-white:#f6f8fb;
+  --pt-text:#e1e6ee;
+  --pt-sub:#b1b9c5;
+  --pt-cold:#ccddf3;
+  --pt-line:#b1c6e328;
+  --pt-edge:#bdcee038;
+  --pt-ink:#10141a;
+  --pt-silver:url("assets/platinum/finish.svg#silver");
+  --pt-chrome:url("assets/platinum/finish.svg#chrome");
+  --pt-alloy:url("assets/platinum/finish.svg#alloy");
+  --pt-engraved:url("assets/platinum/finish.svg#engraved");
+  --pt-rim:linear-gradient(124deg,#3a414b,#e5edf6 6%,#59626f 13%,#2d3139 28%,#919aa8 47%,#e1e9f4 53%,#4c5762 67%,#292f37 80%,#adb5c4 96%,#4b515c);
+  --pt-brush:repeating-linear-gradient(0deg,#ffffff08 0 1px,#08132607 1px 2px,transparent 2px 4px);
+  --pt-metal:linear-gradient(111deg,transparent 42%,#ffffff82 50%,transparent 58%) 100% 50% / 310% 100% no-repeat,
+    var(--pt-brush),
+    linear-gradient(113deg,transparent 12%,#ffffff80 29%,transparent 42%,#70849b16 62%,#f8fdff54 84%,transparent),
+    linear-gradient(#f7fbff,#dce2ea 34%,#b2bccb 77%,#dbe2ea) border-box;
+  --pt-glow:inset 0 1px #ffffffed,inset 0 -1px #77839399,0 2px 5px #0008;
+  --pt-plate:linear-gradient(116deg,#ffffff06,transparent 44%),linear-gradient(178deg,#181b20,#101216 125px,#0c0e11) border-box;
+  --pt-key:linear-gradient(178deg,#30343b 0%,#23272d 47%,#1c2026 100%) border-box;
+  --pt-over:linear-gradient(170deg,#454d59,#313944 56%,#252c35) border-box;
+  --pt-shadow:inset 0 1px #ffffff15,inset 0 -1px #0005,0 1px 2px #0005;
+  --pt-well:linear-gradient(#040608,#0c0e12);
+  --pt-glass:linear-gradient(113deg,#cde2ff0c,transparent 30%,#ffffff09 66%,transparent 75%),
+    linear-gradient(#24282e 0%,#171a1f 39%,#101215 53%,#090a0d 100%) border-box;
+  --pt-highlight:linear-gradient(90deg,transparent,#8598af 22%,#fff 50%,#8598af 78%,transparent);
+  --pt-lit:linear-gradient(114deg,#f6faff 4%,#ccd6e0 14%,#fff 30%,#afbdd1 64%,#edf4ff 80%,#b3c0d0);
+  background:#040507;
+
+  body,.stage,.stage [data-name=app-body] {
+    background:radial-gradient(ellipse 74% 430px at 38% 0%,#161a20,transparent),#050608!important;
+  }
+  .stage {
+    --panel:var(--pt-plate);
+    --button:var(--pt-key);
+    --edge:var(--pt-edge);
+    --gold:var(--pt-cold);
+    --g-selected:var(--pt-metal);
+    --muted:var(--pt-sub);
+    --inset:var(--pt-shadow);
+    --metal:var(--pt-metal);
+    --rail-metal:var(--pt-metal);
+    --rail-gilt:var(--pt-glow);
+    --rail-key:var(--pt-key);
+  }
+  .stage :is(.g-slip,.g-account,[data-name=sidebar-section],[data-name=section-card],
+    [data-name="우측 배너 · 6장"],[data-name="08 · 공식 파트너"],[data-name$=" · 메인 패널"]) {
+    background:var(--pt-plate);border-color:var(--pt-line);box-shadow:0 3px 9px #0004;
+  }
+  .stage :is(.g-left,.g-rail,.g-home,.wog-center) :focus-visible,
+  .stage .wog-control:focus-visible,.wog-dialog :focus-visible { outline-color:#deecff!important }
+
+  /* A narrow clearcoat reflection across the black header. */
+  .stage [data-name=gnbBgGradient] {
+    background:linear-gradient(117deg,#c9d5e61c,transparent 17% 47%,#98a9c110 55%,transparent 68%),
+      linear-gradient(179deg,#2a2e34 0%,#14171b 29%,#0b0c0f 47%,#030406 54%,#0a0d10 93%,#14181d)!important;
+    box-shadow:inset 0 1px #e4eeff54,inset 0 -2px #000;
+    overflow:hidden;
+  }
+  .stage [data-name=gnbBgGradient]::before {
+    content:"";position:absolute;inset:0 auto;width:490px;pointer-events:none;
+    background:linear-gradient(108deg,transparent 8%,#d0e1ff05 29%,#d7e9ff1a 49%,#f2f9ff09 52%,transparent 90%);
+    left:0;transform:translateX(calc(var(--pt-light,135px) - 50%));
+  }
+  .stage [data-name=gnbBgGradient]::after {
+    content:"PLATINUM";position:absolute;left:211px;top:50%;transform:translateY(-50%);
+    border-left:1px solid #c5cede57;padding-left:13px;
+    font:600 10px/20px PretendardJP,sans-serif;letter-spacing:.25em;
+    background:var(--pt-lit);background-clip:text;color:transparent;pointer-events:none;
+  }
+  .stage [data-name=brandImage] { filter:var(--pt-chrome) drop-shadow(0 1px 2px #000b) }
+  .stage [data-name=brandImage]::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    mask:url("assets/offer/wog-lion.avif") center / contain no-repeat;
+    background:linear-gradient(111deg,transparent 42%,#fff3 46%,white 50%,#fff2 54%,transparent 58%) 110% 50% / 280% 100%;
+  }
+  .stage [data-name="GNB v8"]>[data-name^="::after"] {
+    background:var(--pt-rim)!important;box-shadow:0 1px 2px #000,inset 0 -1px #0008;
+  }
+  .stage [data-name="main menu"] [data-name=frame1]::before {
+    background:linear-gradient(transparent,#d4e3ff57,transparent) left center / 1px 44px no-repeat,
+      linear-gradient(transparent,#d4e3ff57,transparent) right center / 1px 44px no-repeat;
+  }
+  .g-nav-icon { filter:var(--pt-silver) drop-shadow(0 1px 2px #000);opacity:1 }
+  .stage .nav-zone .nav-title { color:#dfe3ea;text-shadow:0 1px 3px #000 }
+  .stage .nav-zone:is(.nav-current,:hover,:focus-within) .nav-title { color:#fff;text-shadow:0 0 10px #c5deff61 }
+  .stage .nav-zone:is(.nav-current,:hover,:focus-within) .g-nav-icon {
+    filter:var(--pt-chrome) brightness(1.04) drop-shadow(0 0 5px #c1dbff80);
+  }
+  .stage .nav-current .nav-title::before { background:var(--pt-highlight);box-shadow:0 -2px 9px #cfdeff64;filter:drop-shadow(0 0 3px #bbd2ff7d) }
+  .stage .nav-sub-panel { background:var(--pt-glass);border-color:#808b9a;box-shadow:0 6px 18px #000b }
+  .stage .nav-sub-panel button { color:var(--pt-text) }
+  .stage .nav-sub-panel button:is(:hover,:focus-visible) { color:white;background:#d2e6ff1a }
+  .stage [data-name=app-header] .nav-account { background:var(--pt-glass);border-color:#c6d1df50;box-shadow:inset 0 1px #fff1 }
+  .stage [data-name=app-header] .nav-account:is([data-name],:hover,:focus-visible) p { color:var(--pt-text) }
+  .stage [data-name=app-header] .nav-account[data-name=회원가입] { background:var(--pt-metal);border-color:#dce8f5;box-shadow:var(--pt-glow) }
+  .stage [data-name=app-header] .nav-account:is(:hover,:focus-visible) { background:var(--pt-over)!important;border-color:#cad9f3 }
+  .stage [data-name=app-header] .nav-account[data-name=회원가입]:is(:hover,:focus-visible) { background:var(--pt-metal)!important;filter:brightness(1.12) }
+  .stage [data-name=app-header] .nav-account[data-name=회원가입] p { color:var(--pt-ink) }
+  .stage [data-name=header-top-bar] { background:linear-gradient(104deg,#101318,#090b0e 70%,#13161b);border-color:#53607169 }
+  .stage [data-name="상단 공지"] p,.stage .g-utility,.stage .g-utility p { color:#c4cbd6 }
+  .stage .g-utility:is(:hover,:focus-within) p { color:white }
+  .stage :is(.nav-account img,.g-utility img,[data-name=promoMarqueeTrack]) { filter:var(--pt-silver) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-hybrid="3"] .stage [data-name=brandImage]::after { animation:pt-polish 8s 1s ease-in-out infinite }
+  html[data-hybrid="3"] .stage [data-name=gnbBgGradient]::before { transition:transform .46s ease-out }
+}
+@keyframes pt-polish { 0%,72% {background-position:110% 50%} 100% {background-position:-10% 50%} }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html[data-hybrid="3"] .stage :is(.offer-link,.nav-account[data-name=회원가입],
+    .g-quick[data-name^=충전],.g-quick[data-name^=환전],.g-quick[data-name^=고객센터],
+    .g-submit:not(:disabled,[data-correction])):hover { animation:pt-sheen .63s ease-out }
+}
+@keyframes pt-sheen {
+  from {background-position:100% 50%,0 0,0 0,0 0}
+  to {background-position:0 50%,0 0,0 0,0 0}
+}
+
+/* Fixed side rails, including closed and expanded slip states. */
+html[data-hybrid="3"] {
+  .stage [data-name="퀵 메뉴 바로가기"] {
+    background:var(--pt-plate);border-color:var(--pt-line);box-shadow:inset 0 1px #ffffff08;
+  }
+  .stage :is(.g-quick,.g-actions button,.g-presets button) {
+    background:var(--pt-key);border-color:transparent;box-shadow:var(--pt-shadow);
+    color:var(--pt-text);text-shadow:0 1px 2px #0009;
+  }
+  .stage .g-quick:is([data-name^=충전],[data-name^=환전],[data-name^=고객센터]) {
+    background:var(--pt-metal);color:var(--pt-ink);text-shadow:0 1px #ffffff61;
+    box-shadow:var(--pt-glow);border-color:transparent;
+  }
+  .stage .g-quick:is([data-name^=충전],[data-name^=환전],[data-name^=고객센터]) img { filter:brightness(0) }
+  .stage .g-quick:has([aria-current=page]) {
+    background:linear-gradient(114deg,#39424f,#1a2029 71%,#232934) border-box;
+    color:#fff;border-color:#bfcede;box-shadow:inset 0 0 12px #ccdfff22,0 0 4px #c2daff12;
+  }
+  .stage :is(.g-quick,.g-actions button,.g-presets button):is(:hover,:focus-visible,:focus-within) {
+    border-color:#cbdcf079;filter:brightness(1.14);box-shadow:inset 0 1px #fff3,inset 0 0 10px #d8ecff12;
+  }
+  .stage [data-name$=" 바로가기 영상"] { border-color:var(--pt-edge);background:#101318 }
+  .stage [data-name$=" 바로가기 영상"]:hover:not(:has(:focus-visible)) { border-color:#d6e4f6 }
+  .stage [data-name$=" 바로가기 영상"] :is(img,video) { filter:saturate(.64) contrast(1.07) }
+  .stage [data-name=quick-movie-title] { filter:var(--pt-chrome) drop-shadow(0 1px 1px #0009) }
+  .stage :is([data-name=search-row],[data-name="제목 검색"]),.g-field {
+    background:var(--pt-well);border-color:#9cacc14c;box-shadow:inset 0 2px 3px #0006;
+  }
+  .stage :is([data-name=search-row],[data-name="제목 검색"]) .wog-input { color:var(--pt-white) }
+  .stage :is([data-name=search-row],[data-name="제목 검색"]) .wog-input::placeholder { color:var(--pt-sub) }
+  .stage :is([data-name=search-row],[data-name="제목 검색"],.g-field):focus-within { outline-color:#c9defa }
+  .stage :is([data-name=search-row],[data-name="제목 검색"]) .wog-control img,
+  .stage [data-name=search-row] .wog-control:is(:hover,:focus-visible) img,
+  .g-left summary::after,.g-slip-title>button img,.g-amount button img { filter:var(--pt-silver) }
+  .g-left .g-left-heading { color:var(--pt-white);border-color:var(--pt-line) }
+  .g-left .g-left-heading span,.g-amount h3 span,.g-profile strong span {
+    background:var(--pt-metal);box-shadow:var(--pt-glow);color:#171b21;
+  }
+  .g-branch>summary,.g-country>summary,.g-league,.g-popular-match,.g-match-time strong { color:var(--pt-text) }
+  .g-branch b,.g-match-league>span { color:var(--pt-cold) }
+  .g-branch[open]>summary,.g-left :is(.g-league,.g-popular-match)[aria-current] {
+    color:#fff;background:linear-gradient(90deg,#38404d99,#1e2229a6);box-shadow:inset 2px 0 #c9d8ea;
+  }
+  .g-country[open]>summary { color:#fff }
+  .g-left :is(summary,.g-league,.g-popular-match):hover { background:#bddeff11;color:white }
+  .g-match-time,.g-match-league { color:var(--pt-sub) }
+  .g-match-time small { background:#c8d8ee0e;color:#c6d3e4;border-color:var(--pt-edge) }
+
+  .stage .g-account {
+    background:linear-gradient(124deg,transparent 23%,#c6e1ff0e 41%,transparent 51%),var(--pt-plate);
+    color:var(--pt-white);
+  }
+  .g-profile::before { filter:var(--pt-chrome);opacity:.42 }
+  .g-account .g-line button:not([aria-pressed]),.g-account .g-balances>div { color:var(--pt-text) }
+  .g-balances>div:first-child { background:linear-gradient(108deg,#dae5ff19,#dce7ff08);color:#eff3fb }
+  .g-balances strong { color:#eef5ff;text-shadow:0 1px 2px #0007 }
+  .g-account .g-balances button[data-name=convertButton] { background:#b6cbf018;color:#dceafb;border-color:var(--pt-line) }
+  .g-account .g-line button:not([aria-pressed]):is(:hover,:focus-visible) { background:#c5d8f529;color:#fff }
+  .g-slip { color:var(--pt-text);--muted:var(--pt-sub) }
+  .g-slip-title>div,.g-slip .g-line button:not([aria-pressed]),.g-slip summary,
+  .g-fold,.g-totals .g-line,.g-empty strong,.g-amount h3 { color:var(--pt-text) }
+  .g-slip .g-line button:not([aria-pressed]):is(:hover,:focus-visible),.g-slip summary:hover { color:white }
+  .g-amount,.g-totals,.g-slip-title,.g-slip details .g-line { border-color:var(--pt-line) }
+  .g-fold b,.g-totals .g-line+.g-line p+p { color:#e4eeff }
+  .g-slip-title button[aria-pressed] { background:#030507;border-color:var(--pt-edge) }
+  .g-slip-title button p { color:#edf3fd }
+  .g-slip-title button[aria-pressed]::before { background:var(--pt-metal) }
+  .g-slip-title button[aria-pressed=true] { background:#506885;border-color:#c5e0ff }
+  .o-sim,.o-sim::before { color:var(--pt-sub) }
+  .g-empty { background:#040508 }
+  .g-empty::before { filter:var(--pt-silver) contrast(1.07);opacity:.85 }
+  .g-empty img { background:#a5b7d518;border-color:var(--pt-line);filter:var(--pt-silver) }
+  .g-empty span { color:var(--pt-sub) }
+  .g-pick { color:var(--pt-white);background:linear-gradient(125deg,#282e37,#171b21);border-color:var(--pt-edge) }
+  .g-pick-league,.g-pick-result strong { color:var(--pt-cold) }
+  .g-pick-teams small,.g-pick-result { color:var(--pt-sub) }
+  .g-pick-result b { color:white }
+  .g-pick-league img {
+    filter:var(--pt-silver) drop-shadow(0 1px 1px #0008);
+    background:radial-gradient(ellipse at 32% 22%,#b8c6db,#354253 69%);box-shadow:0 0 0 1px #c9d5e35e;
+  }
+  .g-pick-league img[src*="/icons/"] { background:none;box-shadow:none;filter:brightness(0) invert(.93) }
+  .g-pick-result span::after { background:var(--pt-edge) }
+  .g-picks .slip-list .g-pick-remove { color:var(--pt-text) }
+  .g-picks .slip-list .g-pick-remove:is(:hover,:focus-visible) { background-color:#dbebff22;color:white }
+  .g-field .wog-input,.g-field:has(input:not(:placeholder-shown))::after { color:var(--pt-white) }
+  .g-field .wog-input::placeholder { color:#c6d1e1 }
+  .stage .g-presets button:last-child { color:white;background:linear-gradient(#444e5c,#313c4a);border-color:#abbad733 }
+  .stage .g-slip .g-submit {
+    background:var(--pt-metal);color:var(--pt-ink);box-shadow:var(--pt-glow);
+    text-shadow:0 1px #fff5;border-color:#d4dbe7;
+  }
+  [data-page=european] .g-slip .g-submit:is(:disabled,[data-correction]) {
+    background:#22262d;border-color:#a1b3cc22;color:#a7b0bd;box-shadow:none;text-shadow:none;
+  }
+  .g-banner { background:var(--pt-glass);color:var(--pt-sub);border-color:var(--pt-line) }
+  .g-banner strong { color:var(--pt-white) }
+  .g-banner img { filter:var(--pt-silver) }
+  .g-banner::after { background:linear-gradient(90deg,transparent 68%,#dceaff0d) }
+  .g-banner em { color:#d5e7ff }
+  .g-banner[data-art=adults] img { filter:none }
+  .g-banner[data-art=adults] em { color:#ff9697 }
+  :is(.g-slip-body,.g-picks .slip-list,.g-left,.g-rail)::-webkit-scrollbar-thumb { background:#c7d9ed40 }
+  :is(.g-slip-body,.g-picks .slip-list,.g-left,.g-rail)::-webkit-scrollbar-thumb:hover { background:#d8e6fb88 }
+}
+
+/* The scoreboard, promotions and carousel keep their live HTML. */
+html[data-hybrid="3"] .g-home {
+  --ivory:var(--pt-white);
+  --champagne:var(--pt-cold);
+  --gold:var(--pt-cold);
+  --bronze:#99a8bf;
+  --line:var(--pt-line);
+  --metal:var(--pt-metal);
+  --bezel:var(--pt-rim);
+  .offer {
+    --pearl:linear-gradient(#fff 12%,#fafcff 42%,#c3cedb 79%,#f2f8ff 94%);
+    --foil:linear-gradient(174deg,#fff 16%,#d8e1ee 37%,#9cabbd 55%,#f7fbff 70%,#adc1da 87%,#fff);
+    box-shadow:0 5px 14px #0008;
+  }
+  .offer-slide {
+    isolation:isolate;
+    background:#030507;
+    --framing:center 44% / cover;
+    --shade:linear-gradient(90deg,#02050880,transparent 66%);
+    --banner:url("assets/platinum/welcome.webp");
+  }
+  .offer-slide::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--shade),var(--banner) var(--framing) no-repeat;
+  }
+  .offer-slide[data-slide="0"] {
+    --banner:url("assets/platinum/matchday.webp");
+    --framing:center 59% / cover;
+    --shade:linear-gradient(90deg,transparent 41%,#02060c80 63%,#03060b87 85%,transparent);
+  }
+  .offer-slide[data-slide="2"] {
+    --banner:url("assets/platinum/private-club.webp");
+    --framing:center 55% / cover;
+    --shade:radial-gradient(ellipse 35% 70% at 50% 51%,#030609f2,#03060996 57%,transparent);
+  }
+  .offer-window::after { box-shadow:inset 0 0 0 1px #040609cc,inset 0 0 22px #0008 }
+  .offer .offer-caption { color:#e1edff }
+  .offer .offer-slide .offer-caption::before,.offer .offer-slide .offer-caption::after { background:var(--pt-lit) }
+  .offer .offer-slide[data-slide="0"] .offer-caption::before,
+  .offer .offer-slide[data-slide="0"] .offer-caption::after {
+    background:linear-gradient(90deg,#8da1bf77 25%,transparent 25% 38%,#bdccdfcb 38% 62%,transparent 62% 75%,#f7faff 75%);
+  }
+  .offer .offer-slide h1 :is(span,em) {
+    filter:drop-shadow(0 1px #728299) drop-shadow(0 2px #374150) drop-shadow(0 4px 7px #010308);
+  }
+  .offer .offer-slide h1 :is(span,em)::after { background:white }
+  .offer-scores>div+div { border-color:#d3e4ff40 }
+  .offer .offer-link {
+    color:#0b111a;border-color:#d2e0ec;background:var(--pt-metal);box-shadow:var(--pt-glow),0 3px 12px #0004;
+  }
+  .offer .offer-link:is(:hover,:focus-visible) { filter:brightness(1.12);box-shadow:var(--pt-glow),0 0 14px #d8eeff42 }
+  .offer .carousel { background:#030508b8;border-color:#c2d7f543;color:#fff;box-shadow:inset 0 1px #e6f0ff27 }
+  .offer .carousel button { color:var(--pt-text) }
+  .offer .carousel-dot::before { background:#a2b2c9ae }
+  .offer .carousel-dot[aria-current]::before { background:var(--pt-white) }
+
+  .feature.sports { --photos:url("assets/platinum/shortcut-sports.webp") }
+  .feature.inplay { --photos:url("assets/platinum/shortcut-inplay.webp") }
+  .feature.esports { --photos:url("assets/platinum/shortcut-esports.webp");--y:50% }
+  .feature.casino { --photos:url("assets/platinum/shortcut-casino.webp");--y:50% }
+  .feature.mini { --photos:url("assets/platinum/shortcut-mini.webp");--y:50% }
+  :is(.feature,.provider) { box-shadow:0 3px 8px #0009 }
+  :is(.feature,.provider)::before,:is(.feature,.provider)::after { inset:1.5px;border-radius:9px }
+  .feature:is(.sports,.inplay)::before { top:1.5px;clip-path:none }
+  .feature::after,.feature:is(.sports,.inplay)::after {
+    clip-path:none;background:linear-gradient(87deg,#010205cc 0%,#02030676 33%,transparent 68%);
+    box-shadow:inset 0 0 0 1px #020409a6,inset 0 -3px 8px #0006;
+  }
+  :is(.feature,.provider) span {
+    background-image:linear-gradient(#fff 24%,#f1f5fb 53%,#bdccdd 80%,#e6eefa 90%);
+    filter:drop-shadow(0 1px #445266) drop-shadow(0 2px 3px #000) drop-shadow(0 0 6px #000d);
+  }
+  .feature:is(.sports,.esports) small::before { background:var(--pt-lit) }
+  .feature:is(.casino,.mini) small::after,.feature i::after,.rankings em::after { background:linear-gradient(90deg,#bccde3ae,transparent) }
+  :is(.feature,.provider) .icon {
+    background:linear-gradient(#2b3240bd,#07090c);color:#fff;
+    box-shadow:inset 0 0 0 1px #bdcbe399,0 1px 5px #000;
+  }
+  :is(.feature,.provider):is(:hover,:focus-visible) { box-shadow:0 0 0 1px #ecf5ffc2,0 3px 12px #819dc039 }
+  :is(.feature,.provider):is(:hover,:focus-visible) .icon { background:var(--pt-metal);color:var(--pt-ink);box-shadow:0 0 8px #d7edff55 }
+  :is(.feature,.provider):is(:hover,:focus-visible) span { background-image:var(--pt-lit) }
+  .sports-block,.rankings section { background:var(--pt-plate);border-color:var(--pt-line);box-shadow:0 2px 5px #0005 }
+  .sports-block .match-heading,.rankings h2 { background:var(--pt-glass);color:var(--pt-white) }
+  .sports-block>[data-name=Divider] { background:var(--pt-line) }
+  .match-heading .match-badge { color:var(--pt-white);background:#444d5b;box-shadow:inset 0 0 0 1px #d1e5ff33 }
+  #inplay .match-badge { background:#67182982;color:#ff8a95;box-shadow:inset 0 0 0 1px #ff738540 }
+  .sports-options button { color:var(--pt-sub) }
+  .sports-options button:is(:hover,[aria-pressed=true]) { color:white }
+  .sports-options button[aria-pressed=true]::after { background:var(--pt-lit) }
+  .galleries .sports-bar,.galleries .sports-bar a,.galleries .sports-bar h2 { color:var(--pt-text) }
+  .galleries .sports-bar .icon,.rankings h2>.icon { color:var(--pt-cold) }
+  .provider::before { filter:saturate(.58) }
+  .provider video { filter:contrast(1.05) saturate(.77) }
+  .provider::after { background:linear-gradient(transparent 32%,#080b1170 60%,#030509f8 91%) }
+  .provider span::after { background:linear-gradient(90deg,transparent,#bfd0e4b3) }
+  .provider img { filter:var(--pt-silver) brightness(1.15) drop-shadow(0 1px 2px black) }
+  .rankings h2::before,.rankings #payout-ranking::before { filter:var(--pt-silver) }
+  .rankings small,.rankings td,.rankings th { color:var(--pt-text);border-color:var(--pt-line) }
+  .rankings th { background:#090b0f }
+  .rankings td:last-child,.rankings td span,.rankings b { color:var(--pt-sub) }
+  .rankings tbody tr:first-child { background:#a1c6ef12;box-shadow:inset 2px 0 #cbdffd }
+  .rankings tr:first-child td:nth-child(3),.rankings tr:first-child td span { color:var(--pt-cold) }
+  .rankings tbody tr:hover { background-color:#d4e6ff10 }
+  .rankings tr:first-child b { color:#fff;--shade:#dceaff }
+  .rankings tr:nth-child(2) b { color:#d6e4f6;--shade:#9aaec8 }
+  .rankings tr:nth-child(3) b { color:#b2c3d9;--shade:#748298 }
+}
+
+/* Stadium artwork sits behind the original full-colour crests and live indicators. */
+html[data-hybrid="3"] {
+  .g-home .match { background:#0d1014;border-color:var(--pt-edge);box-shadow:0 1px 4px #0004 }
+  .g-home .match .scoreboard {
+    background:linear-gradient(177deg,#222832,#0d1014 35%,#080a0e);
+    text-shadow:0 1px 2px #000,0 2px 6px #0009;
+  }
+  .g-home .match .scoreboard::before {
+    background:linear-gradient(#181e27,#10151dbe 22%,transparent 44% 64%,#0d10149e 84%,#0d1014),
+      linear-gradient(90deg,transparent 9%,#080b1080 19%,transparent 33% 67%,#080b1080 81%,transparent 91%),
+      var(--field) no-repeat;
+    filter:saturate(.67);
+  }
+  /* Only the multipurpose field uses a gold trophy and medal. Keep team colors intact. */
+  .g-home .match:not([data-sport="축구"],[data-sport="농구"],[data-sport="야구"],[data-sport="배구"],[data-sport="아이스하키"]) .scoreboard::before { filter:grayscale(1) }
+  .g-home .game-info .o-symbol { filter:brightness(0) invert(.91) }
+  .g-home .game-info h3 span,.g-home .game-info [data-name=leagueName] {
+    color:var(--pt-cold);background:none;-webkit-text-fill-color:currentColor;
+  }
+  .g-home .match .g-kickoff { color:#c7d2e1 }
+  .g-home .match .g-kickoff strong,.g-home .match .team,.g-home .match .score { color:var(--pt-white) }
+  .g-home .match .score img { filter:var(--pt-chrome) drop-shadow(0 1px 3px black) }
+  .g-home .match .o-more { background:#bed6fa14;color:#d1dff2;border-color:#abcbff17 }
+  .g-home .match[data-current] .o-more { background:#34404f;color:#f4f8ff;border-color:#bbd4f247 }
+  .g-home .match .o-more:is(:hover,:focus-visible) { background:var(--pt-metal);color:var(--pt-ink) }
+  .g-home .match[data-current]::after { background:var(--pt-lit) }
+  .g-home .match[data-current] { border-color:#92a5bd85 }
+  .g-home .match:has(.versus:hover,.o-more:hover) { border-color:#adbed4b3 }
+  .g-home .match .versus:hover .team { color:#c8deff }
+  .g-home .match:has(.g-odd[data-picked=true]) { border-color:#d4e3f9bd }
+  .g-home .market>* { color:var(--pt-text) }
+  .g-home .market-line small,.g-home .market-line .o-basis { color:var(--pt-sub) }
+  .g-home .market b,.g-home .market .g-price,.g-home .market .g-odd[data-picked=false] .g-price {
+    background:none;-webkit-text-fill-color:currentColor;color:#e1ebfb;
+  }
+  .g-home .market-line b { color:#bdcde2 }
+  .g-home .d-no-odds,.g-home .market.d-unavailable { background:#829bc312;color:var(--pt-text) }
+  .g-home :is(.d-no-odds,.market.d-unavailable) span { color:var(--pt-sub) }
+
+  /* One finish for the same control across cards, list rows and detail markets. */
+  .stage .g-home .market>:is(button,.g-odd),.wog-center .center .odd:not([aria-pressed=true]) {
+    color:#f0f3f8;background:var(--pt-key);box-shadow:var(--pt-shadow);border-color:transparent;
+  }
+  .wog-center .center .odd:not([aria-pressed=true]) span { color:var(--pt-text) }
+  .wog-center .center .odd:not([aria-pressed=true]) b { color:#e1ebfb }
+  .stage .g-home .market>[aria-pressed=false]:is(:hover,:focus-visible),
+  .wog-center .center .odd:not([aria-pressed=true]):is(:hover,:focus-visible) {
+    background:var(--pt-over);box-shadow:inset 0 0 0 1px #b7d8ff64,inset 0 2px 6px #c8dcff10;
+  }
+  .stage .g-home .market>[aria-pressed=true],.wog-center .center .odd[aria-pressed=true] {
+    background:var(--pt-metal);color:var(--pt-ink);box-shadow:var(--pt-glow);
+  }
+  .stage .g-home .market>[aria-pressed=true] :is(b,.g-price,.g-outcome),
+  .wog-center .center .odd[aria-pressed=true] :is(span,b) { color:var(--pt-ink) }
+  .stage .g-home .market>:is(button,.g-odd):focus-visible { outline-color:#d0e8ff!important }
+  .wog-center .center .odd[aria-pressed=true]:focus-visible { outline-color:#253b57!important }
+
+  /* Instrument strip, counts and a two-position brushed switch. */
+  .stage .d-panel[data-view] .d-board,.wog-center .panel {
+    color:var(--pt-text);background:var(--pt-plate);border-color:var(--pt-line);box-shadow:0 2px 6px #0004;
+  }
+  .stage .d-panel[data-view] .g-filter,.wog-center .panel.sport-bar {
+    background:var(--pt-glass);border-color:var(--pt-edge);box-shadow:inset 0 1px #f4faff14,0 2px 7px #0004;
+  }
+  .stage .g-left .g-branch>summary>img,.stage .d-panel .sport-ball,.wog-center .sport-ball {
+    filter:var(--pt-alloy) drop-shadow(0 1px 2px #0009);
+  }
+  .stage .d-panel .g-filter .g-sport.wog-control,.wog-center #categories button { color:#d1d9e3 }
+  .d-tab .d-count,.wog-center #categories button span { color:#c3cedc;background:#bccff318;box-shadow:none }
+  .stage .d-panel .g-filter .g-sport:is(:hover,:focus-visible,[aria-pressed=true]),
+  .wog-center #categories button:is(:hover,:focus-visible,[aria-pressed=true],.selected) { color:white }
+  .stage .g-left .g-branch:is([open],:hover)>summary>img,
+  .stage .d-panel :is(.g-sport,.o-option):is(:hover,:focus-visible,[aria-pressed=true]) .sport-ball,
+  .wog-center button:is(:hover,:focus-visible,[aria-pressed=true],.selected) .sport-ball {
+    filter:var(--pt-chrome) drop-shadow(0 0 4px #afceff70);
+  }
+  .stage .g-sport[aria-pressed=true] .d-count,.wog-center #categories button:is([aria-pressed=true],.selected) span {
+    color:#0a111a;background:var(--pt-lit);box-shadow:0 1px 2px #0008;
+  }
+  .g-sport[aria-pressed=true] .d-tab::after,.wog-center #categories button::after {
+    background:var(--pt-lit);box-shadow:0 -1px 7px #c4dafa59;
+  }
+  .d-board .d-toolbar,.wog-center .toolbar {
+    background:linear-gradient(177deg,#242933,#15191f 68%,#101318);
+    color:var(--pt-white);border-color:var(--pt-line);box-shadow:inset 0 1px #ffffff0a;
+  }
+  .d-toolbar .d-total,.wog-center .toolbar :is(h1,h2) span { color:var(--pt-cold) }
+  :is(.d-toolbar,.wog-center) #fixture-view { background:#05070a;box-shadow:inset 0 0 0 1px var(--pt-edge),0 1px #ffffff0a }
+  :is(.d-toolbar,.wog-center) #fixture-view button { color:#bbc5d1 }
+  :is(.d-toolbar,.wog-center) #fixture-view button img { filter:var(--pt-silver) }
+  :is(.d-toolbar,.wog-center) #fixture-view button:hover { color:white;background:#bacff91a }
+  :is(.d-toolbar,.wog-center) #fixture-view button[aria-pressed=true] {
+    background:var(--pt-metal);color:var(--pt-ink);box-shadow:var(--pt-glow);
+  }
+  :is(.d-toolbar,.wog-center) #fixture-view button[aria-pressed=true] img { filter:grayscale(1) brightness(.81) contrast(1.15) }
+  .stage #domestic-games::-webkit-scrollbar-thumb,.wog-center .scroll::-webkit-scrollbar-thumb { background:#bdcfe93d }
+  .stage #domestic-games::-webkit-scrollbar-thumb:hover,.wog-center .scroll::-webkit-scrollbar-thumb:hover { background:#d5e4fc70 }
+  .d-board .d-category,.d-columns b { color:var(--pt-text) }
+  .d-board .d-category span,.d-panel .local-empty,.d-columns div span { color:var(--pt-sub) }
+  .d-columns { color:var(--pt-text);background:#171b20;border-color:var(--pt-line) }
+  .stage .d-panel[data-view=list] .match { background:none;box-shadow:inset 0 -1px var(--pt-line) }
+  .stage .d-panel[data-view=list] .match .scoreboard { background:none;text-shadow:none }
+  .stage .d-panel[data-view=list] .match:is(:hover,:focus-within) { background:#bed7ff0b }
+  .stage .d-panel[data-view=list] .match:has([data-picked=true]) {
+    background:linear-gradient(90deg,#92b1d625,#92b1d607);box-shadow:inset 3px 0 #c8ddf8,inset 0 -1px var(--pt-line);
+  }
+  .stage .d-panel[data-view=list] .fixture-league { color:var(--pt-cold) }
+  .d-panel[data-view=list] .game-info h3::before,.d-panel[data-view=list] .fixture-card .g-kickoff,
+  .d-panel[data-view=list] .market-line::after { color:var(--pt-sub) }
+}
+
+/* Overseas list, collapsible score panel and detailed markets. */
+html[data-hybrid="3"] .wog-center {
+  --text:var(--pt-text);
+  --sub:var(--pt-sub);
+  --line:var(--pt-line);
+  --gold:var(--pt-cold);
+  --accent:var(--pt-metal);
+  --active:#bbcfff17;
+  --inset:#202631;
+  color:var(--pt-text);
+  .toolbar b,.toolbar #locate { color:var(--pt-cold) }
+  .toolbar .field { color:var(--pt-text);background:var(--pt-well);border-color:#8595a969;box-shadow:inset 0 2px 4px #0007 }
+  .toolbar .field input::placeholder { color:var(--pt-sub) }
+  .toolbar .field:focus-within { border-color:#bed5f3;box-shadow:0 0 7px #b1d0ff26 }
+  .tabs { border-color:var(--pt-line) }
+  .tabs button { color:var(--pt-sub) }
+  :is(#quick,#filters) button:is([aria-pressed=true],:hover) { color:#fff }
+  :is(#quick,#filters) button::after { background:var(--pt-lit) }
+  #categories #expand-sports:is([aria-expanded=true],.selected) { color:white }
+  #categories #expand-sports::before { background:var(--pt-line) }
+  #sports { background:var(--pt-plate);border-color:#515f73;box-shadow:0 10px 24px #000a;color:var(--pt-text) }
+  #sports .nav-line:is(:hover,:focus-visible) { color:white;background:#a5c4fc17 }
+  #sports .nav-line[aria-pressed=true] { color:white;background:#a5c4fc23 }
+  #board-notice { background:var(--pt-metal);color:var(--pt-ink);box-shadow:var(--pt-glow) }
+  #games .group-top { background:#12161c;color:var(--pt-text) }
+  #games .league-info { color:#eef3fa }
+  #games .league-info:hover { color:#cde2ff }
+  #games .league-info small,.markets-link,.fixture time { color:var(--pt-sub) }
+  .fixture time strong { color:var(--pt-white) }
+  .fixture:is(:hover,:focus-within) { background:#bed7ff0b }
+  .fixture.current { background:linear-gradient(90deg,#92b1d625,#92b1d607);box-shadow:inset 3px 0 #c8ddf8 }
+  .fixture:is(.current,.has-pick) .markets-link,.markets-link:hover { color:#eef7ff }
+  .broadcast { background:#05070a;box-shadow:inset 0 0 0 1px var(--pt-line) }
+  #art { filter:saturate(.68) }
+  #art[data-sport=other] { filter:grayscale(1) }
+  #fold { background:#05080cad;border-color:var(--pt-edge);color:white }
+  #fold:hover { background:#434e60 }
+  .kick .state { color:var(--pt-cold) }
+  &[data-view=card] {
+    .broadcast { background:none;box-shadow:none }
+    #matchup { background:none;text-shadow:none;color:var(--pt-text) }
+    #matchup :is(.when,.competition) { color:var(--pt-sub) }
+    #matchup .side:first-child::after { color:var(--pt-cold) }
+  }
+  #markets .market {
+    background:linear-gradient(175deg,#20242b,#15191f 59px,#13171d);
+    box-shadow:inset 0 1px #ffffff0b,0 1px 2px #0003;
+  }
+  .market-head .square,.disclosure small { color:var(--pt-sub) }
+  .market-head .pin:is(:hover,[aria-pressed=true]),.disclosure:hover { color:#f0f6ff }
+  .market-head .square:hover { background:#c2d7fa17 }
+  .basis,.basis:has(.list-line) { color:var(--pt-cold) }
+  .basis small,.basis .list-line,.empty .icon { color:var(--pt-sub) }
+}
+
+/* Reuse the live hall footage in the space between the metal foreground pieces. */
+html[data-hybrid="3"] {
+  .stage .g-lounge { background:#060709;border-color:#8693a875;box-shadow:0 3px 9px #0005 }
+  .g-lounge-scene {
+    --pt-scene:url("assets/platinum/casino.webp");
+    background:#050608 var(--pt-scene) center 46% / cover;isolation:isolate;
+  }
+  /* The tall spindle and the low ace need separate framing in the shallow banner. */
+  .g-lounge-scene::before {
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--pt-scene) center 55% / cover;
+    mask-image:linear-gradient(90deg,transparent 42%,black 58%);
+  }
+  [data-page=slots] .g-lounge-scene {
+    --pt-scene:url("assets/platinum/slots.webp");background-position:center 53.5%;
+  }
+  [data-page=slots] .g-lounge-scene::before { background-position:center 61% }
+  .g-lounge-scene video {
+    filter:grayscale(1) contrast(1.05);opacity:.66;
+    mask-image:linear-gradient(90deg,transparent 24%,black 35% 65%,transparent 76%);
+  }
+  .g-lounge-copy {
+    background:linear-gradient(90deg,transparent 13%,#05090f44 28%,#0305099e 50%,#05090f44 72%,transparent 87%);
+    box-shadow:inset 0 1px #dee9ff54,inset 0 0 16px #0006;
+  }
+  .g-lounge-copy h1 img { filter:var(--pt-engraved) }
+  .g-lounge-copy p {
+    color:#e1eafa;background:linear-gradient(90deg,transparent,#070b10da 18% 82%,transparent);
+    border-image:var(--pt-highlight) 1;
+  }
+  .g-lounge-copy p::before,.g-lounge-copy p::after { background:var(--pt-lit) }
+  .stage [data-name="슬롯 분류"] { background:#06090dda;border-color:var(--pt-edge) }
+  .stage .provider-card:not([data-motion=casino-standard]),.stage .provider-card .motion-depth {
+    border-color:#b3c7e154;box-shadow:0 2px 4px #0005;
+  }
+  .stage .provider-card.motion-on .motion-depth { border-color:#cadfffa1;box-shadow:0 0 7px #b9cdf542,2px 15px 17px -6px #000a }
+  .stage .provider-card:not([data-motion=casino-standard]).motion-on {
+    border-color:#e3f2ffbd;box-shadow:0 0 9px #c9dff542;
+  }
+  .provider-card [data-name="하단 텍스트 대비"] { background:linear-gradient(transparent,#05060875 47%,#030508ed) }
+  .provider-card .motion-logo { filter:var(--pt-silver) drop-shadow(0 1px 2px #010407aa) }
+  .provider-card .motion-title p { color:#f4f7fa;text-shadow:0 1px 4px #000,0 0 5px #000c }
+  .provider-card [data-name="원본 이미지 색조 통일"] { background:linear-gradient(127deg,#050a1880,#07101a1a 49%,#0d1116a1) }
+  [data-page=slots] .provider-card :is([data-name^="원본 게임 아트"],[data-name^="원본 카드 배경"]) { filter:saturate(.78) }
+  [data-page=casino] .provider-card [data-name^="원본 카드 배경"] { filter:var(--pt-silver) brightness(.79) }
+  [data-page=casino] .provider-card [data-name^="원본 인물"] { filter:saturate(.83) }
+  [data-page=casino] .provider-card [data-name="로고 대비"] {
+    background:linear-gradient(96deg,#05070acc,#08111c99 28%,#080d170d 51%,transparent 68%);
+  }
+  [data-page=casino] .provider-card[data-motion=casino-featured] [data-name="로고 대비"] {
+    background:linear-gradient(96deg,#04060ae6,#040810a3 36%,transparent 55%);
+  }
+  [data-page=casino] .provider-card.motion-on .motion-cta {
+    background:var(--pt-glass);box-shadow:0 0 7px #b5d2ff61,inset 0 0 0 1px #b2c5da66;
+  }
+  [data-page=casino] .provider-card.motion-on :is(.motion-cta-label,.motion-title p) {
+    background:none;-webkit-text-fill-color:currentColor;color:var(--pt-white);text-shadow:0 1px 3px black;
+  }
+  [data-page=casino] [data-motion=casino-standard] .motion-cta::before,
+  [data-page=casino] [data-motion=casino-standard] .motion-cta::after,
+  [data-page=casino] .motion-depth::after {
+    background:conic-gradient(from var(--wog-card-angle),transparent 246deg,#b9d6f42e 286deg,#fff 321deg,transparent);
+  }
+}
+
+/* Forum, results, paging controls and dialogs use the same metal selection state. */
+html[data-hybrid="3"] {
+  .stage [data-name="파트너 로고 보드"] { background:var(--pt-well);box-shadow:inset 0 1px #ffffff12 }
+  .stage [data-name="파트너 제목 악센트"] { background:var(--pt-lit) }
+  .stage [data-name="08 · 공식 파트너"] .weight-800 p { color:var(--pt-white) }
+  .stage [data-name="페이지 제목"] { background:var(--pt-glass) }
+  .stage [data-name="페이지 제목"] .weight-900 { color:var(--pt-white) }
+  .stage [data-name="페이지 제목"] .bg-clip-text { background-image:var(--pt-lit) }
+  .stage [data-name="타이틀 상단 포인트"] { background:var(--pt-highlight) }
+  .stage [data-name="타이틀 구분선"] { background:#adbbce80 }
+  .stage :is([data-name="뒤로 화살표"],[data-name="글쓰기 아이콘"]) { filter:var(--pt-silver) }
+  .stage [data-name="페이지 제목"]>div:first-child,.stage [data-name="글쓰기 버튼"]>div:first-child { background:none!important }
+  .stage [data-name="페이지 제목"] [data-name="뒤로"] p { color:var(--pt-cold) }
+  .stage :is([data-name="검색 및 게시글 수"],[data-name="경기결과 유형 탭"],[data-name^="페이지 이동"]) { background:#101318 }
+  .stage [data-name="표 헤더"] { background:var(--pt-key) }
+  .stage :is([data-name="표 헤더"],[data-name="검색 및 게시글 수"],[data-name^="페이지 이동"]) p { color:var(--pt-text) }
+  .stage :is([data-name="검색 아이콘"],[data-name="경기 시간 아이콘"]) img { filter:var(--pt-silver) }
+  .stage :is([data-name="SCROLL · 게시글 목록"],[data-name="SCROLL · 경기결과 목록"]) {
+    background:none;
+    &>.local-empty { color:var(--pt-sub) }
+    &>.wog-control { background:transparent }
+    &>.wog-control:nth-child(even) { background:#bfd9ff04 }
+    &>.wog-control p { color:var(--pt-text);text-shadow:none }
+    &>.wog-control[data-name^="고정 공지"] { background:#afceff0c }
+    &>.wog-control:is(:hover,:focus-visible) { background:#c2daff13;filter:none }
+    & [data-name$=" 배지"] { background:#3a4554;border-color:var(--pt-line) }
+    & [data-name$=" 배지"] p { color:var(--pt-white) }
+    & [data-name="공지 배지"] { background:#913342 }
+    & [data-name="고정 공지 표시"] { background:#c2616c }
+    & [data-name="BET 배지"] { background:var(--pt-metal) }
+    & [data-name="BET 배지"] p { color:var(--pt-ink) }
+    &::-webkit-scrollbar-thumb { background:#bdd8fd52 }
+  }
+  .stage [data-name="SCROLL · 경기결과 목록"] {
+    &>.wog-control>.border { background:var(--pt-key);border-color:var(--pt-line) }
+    &>.wog-control>.border :is(.bg-clip-text,.bg-clip-text p) {
+      background:none;color:var(--pt-cold);-webkit-text-fill-color:currentColor;
+    }
+    &>.wog-control>[data-name$=" · 경기 유형"] { background:#272e38 }
+    &>.wog-control>[data-name*=" · 적중 · "] {
+      background:linear-gradient(113deg,#bcc8d6,#d7dee7 26%,#afbccb 69%,#c4cfdb);
+      border-color:#d2dfec;
+    }
+    &>.wog-control>[data-name*=" · 적중 · "] p { color:var(--pt-ink) }
+    &>.wog-control>div:nth-last-child(2) p { color:#e7f1ff }
+    &>.wog-control>div:last-child p { color:#becce1 }
+  }
+  .stage [data-name="글쓰기 버튼"] { background:var(--pt-metal);border-color:var(--pt-edge);box-shadow:var(--pt-glow) }
+  .stage [data-name="글쓰기 버튼"] p { color:var(--pt-ink) }
+  .stage [data-name="페이지 1–10"] .wog-control { background:transparent }
+  .stage [data-name="페이지 1–10"] .wog-control p { color:var(--pt-text) }
+  .stage [data-name="페이지 1–10"] .wog-control:is(:hover,:focus-visible) { background:#b8d4ff14 }
+  .stage [data-name="페이지 1–10"] .wog-control[aria-current=page] { background:var(--pt-metal) }
+  .stage [data-name="페이지 1–10"] .wog-control[aria-current=page] p { color:var(--pt-ink) }
+  .stage :is([data-name="경기결과 유형"],[data-name="슬롯 분류"]) {
+    &>.wog-control { background:var(--pt-key);border-color:var(--pt-line);box-shadow:var(--pt-shadow) }
+    &>.wog-control :is(.bg-clip-text,p) { color:var(--pt-text);background:none;-webkit-text-fill-color:currentColor }
+    &>.wog-control:is(:hover,:focus-visible) { filter:none;background:var(--pt-over) }
+    &>.wog-control:is([data-name$=" · 선택"]:not([aria-pressed=false]),[aria-pressed=true]) {
+      color:var(--pt-ink);background:var(--pt-metal);border-color:#d5dfef;box-shadow:var(--pt-glow);
+    }
+    &>.wog-control:is([data-name$=" · 선택"]:not([aria-pressed=false]),[aria-pressed=true]) p { color:var(--pt-ink) }
+  }
+  .wog-dialog,.wog-dialog:has(.o-review) {
+    background:var(--pt-plate);border-color:#697b8e;box-shadow:0 13px 46px #000c;color:var(--pt-text);
+  }
+  .wog-dialog::backdrop { background:#020306ba }
+  .wog-dialog :is(h2,label) { color:var(--pt-white) }
+  .wog-dialog button { color:var(--pt-text);background:var(--pt-key);border-color:var(--pt-edge) }
+  .wog-dialog button:hover { background:var(--pt-over) }
+  .wog-dialog :is(input,textarea) { background:var(--pt-well);color:var(--pt-text);border-color:var(--pt-edge) }
+  .wog-dialog form :is(input,textarea):focus { outline-color:var(--pt-cold) }
+  .wog-dialog form>button,.wog-dialog .o-confirm { background:var(--pt-metal);color:var(--pt-ink);box-shadow:var(--pt-glow) }
+  .wog-dialog :is(.o-review-line,.o-review .o-review-total) { background:#06080d9e }
+  .wog-dialog :is(.o-review-line small,.o-review-total span) { color:var(--pt-sub) }
+  .wog-dialog .o-review-line span { color:var(--pt-cold) }
+  .wog-dialog :is(.o-review-line b,.o-review-total) { color:var(--pt-white) }
+  .wog-dialog .o-review::-webkit-scrollbar-thumb { background:#b5cdf648 }
+  .wog-dialog .o-receipt { border-color:var(--pt-line) }
+}

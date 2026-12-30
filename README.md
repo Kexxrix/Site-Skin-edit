@@ -1,3 +1,5 @@
+[WOG 최신 작업본 · 1번 SPA와 2·3번 스킨 실행 안내](backup/site-snapshots/20261230-wog-spa/) · [WOG만 ZIP으로 받기](https://github.com/Kexxrix/Site-Skin-edit/archive/0a72fae9cd033e30a87da827bf1a4e184480fe75.zip) · 2026년 12월 30일
+
 [WOG v20 · 스킨 1~4 작업자 인계본과 실행 안내](backup/site-snapshots/20261229-wog-v20/) · [WOG v20만 ZIP으로 받기](https://github.com/Kexxrix/Site-Skin-edit/archive/0dc0febf7ac09674c4391868602f59864d6af9d2.zip) · [공개 사이트](https://wog-skins.kexxadrix.chatgpt.site/)
 
 [WOG 프런트엔드 · 기본 테마와 추가 스킨 10종](demo-sites/wog-graphite-20261208/) · [WOG만 내려받는 방법](demo-sites/wog-graphite-20261208/README.md#작업본-가져오기)
