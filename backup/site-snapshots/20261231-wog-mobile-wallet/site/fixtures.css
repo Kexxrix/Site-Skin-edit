@@ -1,0 +1,126 @@
+/* Keep all header content inside the space above the original odds rows. */
+.fixture-card{
+  --team-size:29.4px;--league-size:calc(1em + 3px);--mark-size:16px;--team-gap:8px;
+  --home-color:#ffcf70;--crest-edge:#ffffffa6;
+}
+html:is([data-skin=clear],[data-skin=totoro],[data-skin=murim]) .fixture-card{--home-color:#81540a;--crest-edge:#fff8}
+html[data-skin=galaxy] .fixture-card,html[data-skin=ocean] .fixture-card{--home-color:#8df5ff}
+html[data-skin=mechanica] .fixture-card{--home-color:#ffac62}
+html[data-skin=noir] .fixture-card{--home-color:#ff987b}
+
+.stage .fixture-card :is(.fixture-home,.fixture-away,.fixture-league){
+  display:flex;flex-direction:row;align-items:center;gap:var(--team-gap);min-width:0;overflow:visible;
+}
+.stage .fixture-card .fixture-home{justify-content:flex-start;text-align:left}
+.stage .fixture-card .fixture-away{justify-content:flex-end;text-align:right}
+.stage .fixture-card .fixture-league{gap:6px;justify-content:center;text-align:center;white-space:nowrap}
+.stage .fixture-card :is(.fixture-home,.fixture-away,.fixture-league)>p{
+  flex:0 1 auto;min-width:0;word-break:keep-all;line-height:1.15;
+}
+.stage .fixture-card .fixture-home>.home-marker{
+  display:block;flex:none;width:var(--mark-size);height:var(--mark-size);background:var(--home-color);
+  mask:url("assets/sports/home.svg") center / contain no-repeat;
+}
+.fixture-card :is(.team-crest,.league-crest){display:block;flex:none;object-fit:contain;pointer-events:none}
+.fixture-card .league-crest{
+  width:calc(var(--league-size) * 1.5);height:var(--league-size);border-radius:2px;
+  background:linear-gradient(#fff,#f2f5fa);
+  box-shadow:0 1px 2px #0002,0 0 0 1px #0002;
+}
+.fixture-card :is(.fixture-home,.fixture-away)>.team-crest{
+  width:var(--team-size);height:var(--team-size);
+  filter:drop-shadow(0 0 1px var(--crest-edge)) drop-shadow(0 1px 1.5px #0005);
+}
+
+/* A light ground keeps navy and black marks distinct on dark team panels. */
+html:not([data-skin=clear],[data-skin=totoro],[data-skin=murim]) .stage .fixture-card .team-crest.crest-contrast{
+  box-sizing:border-box;background:linear-gradient(#fff,#e9edf3);border-radius:50%;padding:1.4px;filter:drop-shadow(0 1px 2px #0006);
+}
+
+/* Fixed-coordinate cards in both the list and the three home sections. */
+.stage .fixture-card>div.fixture-league{
+  left:50%;right:auto;width:max-content;height:var(--league-size);transform:none;translate:-50% -50%;
+}
+.stage .fixture-card>:is(.fixture-home,.fixture-away){width:calc(50% - 50px);height:var(--team-size)}
+.stage .fixture-card>.fixture-away{left:auto;right:11px;transform:none;translate:0 -50%}
+.stage .mc-fixture>div:nth-child(2){width:max-content}
+html[data-skin=mechanica] .stage .mc-fixture>.fixture-away{left:auto;right:13px}
+html[data-skin=eclipse] .stage .a-arena>.fixture-league>p{color:#ffda84;text-shadow:0 1px 3px #000}
+
+/* Equal side columns keep the league centered regardless of the date or market count. */
+.stage .fixture-card [data-name=eventMetaRow],
+.stage .e-scores .e-match button.e-summary{
+  display:grid;grid-template-columns:1fr max-content 1fr;align-items:center;
+}
+.stage .fixture-card [data-name=eventMetaRow]{padding-inline:0}
+.stage .fixture-card [data-name=marketOpenButton]{justify-self:end}
+.stage .fixture-card [data-name="Metadata separator"]{top:31px}
+.stage .fixture-card [data-name="scoreRow"]{--team-size:26.6px;top:2px}
+.stage .fixture-card [data-name=leagueMeta]{padding-right:0}
+.stage .fixture-card [data-name=leagueName]>.fixture-league{flex:0 0 auto;height:var(--league-size)}
+.stage .fixture-card [data-name=teamName]>:is(.fixture-home,.fixture-away){height:var(--team-size)}
+.stage .fixture-card [data-name=teamName] p{font-size:15px}
+.stage [data-name=headerTop] [data-name=title]:has(.updated-title){width:465px}
+.stage [data-name=headerTop] [data-name=title] .updated-title{line-height:18px}
+
+/* Compact live score cards keep the score centered. */
+[data-page=home] .fixture-card{--team-size:22.4px;--team-gap:5px;--mark-size:14px}
+[data-page=home] .stage .fixture-card>[data-name$="›"]{left:auto;right:11px}
+[data-page=home] .stage .fixture-card>:is(.fixture-home,.fixture-away){width:calc(50% - 53px)}
+[data-page=home] .stage .fixture-card>.fixture-home>p,
+[data-page=home] .stage .fixture-card>.fixture-away>p{font-size:13px;letter-spacing:-.025em}
+html:is([data-skin=galaxy],[data-skin=goldrush]) [data-page=home] .fixture-card{--home-color:#173e77}
+html[data-skin=goldrush] [data-page=home] .fixture-card{--home-color:#87350e}
+html:is([data-skin=galaxy],[data-skin=goldrush]) [data-page=home] .stage [data-art]>.fixture-league.bg-clip-text{
+  left:50%;width:max-content;height:28px;padding:0 6px;
+}
+html:is([data-skin=galaxy],[data-skin=goldrush]) [data-page=home] .stage [data-art]>.fixture-league.bg-clip-text p{width:auto;background:none}
+
+/* Eclipse and Mechanica have their own scoreboards and animated crest surrounds. */
+.stage .e-scores .e-match{--team-size:23.1px}
+.stage .e-scores .e-match button.e-summary{grid-area:1/1;justify-items:start;gap:0}
+.stage .e-scores .e-match .fixture-league{font-style:normal;box-shadow:none;border:0;padding:0}
+.stage .e-scores .e-match .e-odds-detail{
+  grid-area:1/1;justify-self:end;align-self:center;z-index:1;margin:0 5px 3px 0;
+  width:42px;height:24px;justify-content:center;border:1px solid var(--trim);border-radius:4px;background:var(--face);
+}
+.stage .e-scores .e-match :is(.mc-duel,.a-duel) .e-team{
+  flex-direction:row;align-items:center;gap:5px;padding:0 5px;
+}
+.stage .e-scores .e-match .e-team i[aria-hidden]{width:var(--team-size);height:var(--team-size);flex:none}
+.stage .e-scores .e-match .e-team .fixture-name{
+  width:auto;min-width:0;white-space:normal;word-break:keep-all;text-align:inherit;line-height:1.18;letter-spacing:-.04em;
+}
+.stage .e-scores .e-match .a-duel :is(strong,.a-versus){top:50%}
+.stage .e-scores .e-match .mc-duel{grid-template-columns:1fr 108px 1fr}
+.stage .e-scores .mc-duel .mc-score{width:108px}
+.stage .e-scores .mc-duel .mc-number{width:37px;height:39px}
+.stage .e-scores .live-state{
+  grid-row:3;display:flex;align-items:center;gap:5px;padding:0 5px;
+  font:650 12px/1.2 PretendardJP,sans-serif;color:#f6f6ff;
+}
+.stage .e-scores .live-state .a-sport-icon{
+  width:16px;height:16px;background-image:url("skins/eclipse/game-orbs.png");background-size:300% 100%;flex:none;
+}
+.stage .e-scores [data-sport="농구"] .live-state .a-sport-icon{background-position:50% center}
+.stage .e-scores [data-sport="축구"] .live-state .a-sport-icon{background-position:100% center}
+
+/* With group headings hidden, flow all matching games through the same two columns. */
+.stage [data-name="리그별 경기 목록 · 전체"].fixture-results{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;height:auto!important;
+}
+.stage .fixture-results>div:not([hidden]){display:contents}
+.stage .fixture-results>div>.fixture-card{position:relative!important;inset:auto!important}
+
+/* Use the full label area next to the price for the selected away club. */
+.stage [data-name=detailPanel] [data-name=oddsLabel]>.fixture-away-label{
+  left:0;width:100%;text-align:right;white-space:nowrap;
+}
+
+/* The count keeps its own light or dark background when a filter is selected. */
+html[data-skin=eclipse] .stage .e-panel .wog-control[aria-pressed=true] :is([data-name$=" 경기 수"],[data-name=sportCount]) p{
+  color:#102c2d!important;-webkit-text-fill-color:currentColor!important;
+}
+html[data-skin=mechanica] .stage .e-panel .wog-control[aria-pressed=true] :is([data-name$=" 경기 수"],[data-name=sportCount]) p{
+  color:var(--mc-ice)!important;-webkit-text-fill-color:currentColor!important;
+}

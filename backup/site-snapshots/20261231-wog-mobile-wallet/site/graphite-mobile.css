@@ -1,0 +1,887 @@
+/* Graphite 1 · phones. The shared single-column view, menus and ticket come from tablet. */
+html[data-hybrid="1"] body .stage {
+  --brand-height:52px;
+  --subnav:0px;
+  --gnb-height:var(--brand-height);
+  --header-height:calc(var(--brand-height) + var(--subnav));
+  --dock-height:calc(58px + env(safe-area-inset-bottom,0px));
+  --side-width:min(360px,100vw - 16px);
+  [data-name="main menu"] [data-name=frame1], [data-name=header-top-bar] { display:none; }
+  [data-name=brandImage] { width:100px; }
+  .tab-member { left:auto; right:5px; font-size:0; gap:0; width:42px; justify-content:center; }
+  .tab-member svg,.phone-refresh svg { width:21px; height:21px; }
+  .desk-menu, .phone-refresh {
+    position:absolute; top:50%; transform:translateY(-50%); z-index:3; left:4px;
+    width:42px; height:42px; display:grid; place-items:center; color:var(--gold); border:0; background:none;
+  }
+  .desk-menu::before { width:18px; }
+  .phone-refresh { left:46px; }
+  [data-name=app-header] { background:#101011; }
+  [data-name="GNB v8"] [data-name="GNB · 비로그인"] {
+    top:100%; left:0; right:0; height:var(--subnav); width:100%; padding:6px 9px 4px;
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; background:#121213;
+  }
+  [data-name=app-header] [data-name="GNB · 비로그인"] .nav-account {
+    height:100%; padding:0; border-radius:7px;
+    p { font-size:clamp(12px,3.35vw,14px); }
+  }
+  [data-name="GNB v8"] [data-name="GNB utility"] { right:47px; width:42px; padding:0; }
+  [data-name=app-header] .nav-account[data-name=authLogoutButton] {
+    width:42px; height:42px; border:0; background:none; padding:0;
+    p { display:none; }
+    img { width:18px; height:18px; }
+  }
+  .phone-feeds, .phone-extra, .phone-sections {
+    display:grid; grid-auto-flow:column; grid-auto-columns:1fr;
+    font:650 13px/1.15 PretendardJP,sans-serif; color:#dfdcd7;
+    a,button { display:grid; place-items:center; position:relative; color:inherit; text-decoration:none; background:none; }
+    [aria-current], :is(a,button):active { color:var(--gold); }
+  }
+  .phone-feeds {
+    position:absolute; top:var(--brand-height); width:100%; height:var(--subnav);
+    border-bottom:1px solid #fff1cc18; background:linear-gradient(#211f1c,#171716);
+    [aria-current]::after {
+      content:""; position:absolute; bottom:0; height:2px; width:65%; background:var(--metal); border-radius:3px;
+    }
+  }
+  .phone-extra {
+    flex:none; min-height:40px; padding-inline:4px; background:#ffffff08;
+    a + *,button { border-left:1px solid #ffffff12; }
+  }
+  .g-left:popover-open { width:min(360px,100vw - 16px) !important; left:8px !important; }
+  .g-left .tab-rail-title { flex:none; }
+  .g-left > :is([data-name="퀵 메뉴 바로가기"],[data-name=search-card],[data-name=sidebar-section]) { flex:none; }
+  /* Keep the original gold on the six shortcuts, including at rest. */
+  &.has-quick-art main.g-home .g-utility::before { content:""; }
+  &.has-quick-art main.g-home .g-utility, &.has-dock-art .tab-dock > a {
+    > img,> svg { display:none; }
+    &::after {
+      content:""; pointer-events:none; flex:none;
+      background-repeat:no-repeat; background-position:var(--icon-x,0%) center;
+    }
+  }
+  &.has-quick-art main.g-home .g-utility::after { filter:drop-shadow(0 2px 2px #000a); }
+  &.has-dock-art .tab-dock > a {
+    &::after {
+      filter:grayscale(1) sepia(.55) saturate(1.55) brightness(1.02) contrast(1.08) drop-shadow(0 1px 1px #0009);
+    }
+    &:is(:active,:focus-visible,[aria-current])::after {
+      filter:drop-shadow(0 1px 1px #000a);
+    }
+    @media (hover:hover) {
+      &:hover::after { filter:drop-shadow(0 1px 1px #000a); }
+    }
+  }
+  .tab-dock svg { width:21px; height:21px; }
+  .tab-dock > * {
+    font-size:12px; gap:3px;
+    &::after {
+      order:-1; width:28px; height:28px; margin-block:-5px -2px;
+      background-size:500% 100%;
+      background-image:var(--dock-art);
+    }
+    &:nth-child(2) { --icon-x:25%; }
+    &:nth-child(3) { --icon-x:50%; }
+    &:nth-child(4) { --icon-x:75%; }
+  }
+  .tab-dock .phone-account::after {
+    content:""; width:21px; height:21px; margin:0; flex:none;
+    background:linear-gradient(155deg,#fff8e2 5%,#c7a56b 38%,#ac8850 46%,#fff6d2 53%,#d6bc8b 75%,#957140 100%);
+    /* The Figma glyph includes its own dimming. Composite the same alpha mask for a solid metallic finish. */
+    --profile:url("assets/header/mobile-gold/account.svg") center / contain no-repeat;
+    mask:var(--profile),var(--profile),var(--profile),var(--profile);
+  }
+  .tab-dock .phone-account:is(:active,:focus-visible,[aria-expanded=true])::after { background:var(--metal); }
+
+  /* Keep the touch target a little taller than the visible gold pill. */
+  > .tab-ticket {
+    position:fixed; right:calc(12px + env(safe-area-inset-right,0px)); bottom:calc(var(--dock-height) + 10px);
+    z-index:91; display:none; align-items:center; justify-content:space-between;
+    min-width:142px; height:38px; padding:0 7px 0 12px; gap:9px; border-radius:24px;
+    font:780 15px/1 PretendardJP,sans-serif; letter-spacing:-.025em; color:#231706;
+    background:#efd183 url("assets/header/mobile-gold/slip-gold.png") center / cover no-repeat;
+    border:1px solid #ffe7a7; box-shadow:0 4px 14px #000a,0 0 0 1px #3c2a12,inset 0 1px #fff7da88;
+    cursor:pointer;
+    &::before { content:""; position:absolute; inset:-4px 0; border-radius:inherit; }
+    svg { width:19px; height:19px; stroke-width:2; }
+    &.has-picks { display:flex; }
+    &.has-picks b {
+      position:static; min-width:25px; height:22px; padding-inline:6px; text-align:center;
+      font:760 14px/22px PretendardJP,sans-serif; color:#fff8df;
+      background:#362913; box-shadow:0 1px 1px #fff4c088,inset 0 1px 3px #0006;
+    }
+    &:active { filter:brightness(1.12); }
+    @media (prefers-reduced-motion:no-preference) {
+      &.has-picks { animation:phone-ticket-in .32s cubic-bezier(.22,.8,.25,1); }
+    }
+  }
+  &:has(:popover-open) > .tab-ticket { visibility:hidden; }
+  /* The last price, provider and pagination controls must scroll clear of the ticket. */
+  &:has(> .tab-ticket.has-picks) {
+    --ticket-room:52px;
+    :is(#games,#domestic-games,#markets,.svc-scroll,[data-name="카지노 · 메인 패널"],[data-name="슬롯 · 메인 패널"]) {
+      padding-bottom:var(--ticket-room); scroll-padding-bottom:var(--ticket-room);
+    }
+    [data-name=app-body]:has(> main.g-home) { padding-bottom:calc(var(--dock-height) + var(--ticket-room)); }
+    .gd-footer { margin-bottom:var(--ticket-room); }
+    @media (height <= 500px) { --ticket-room:42px; }
+  }
+  :is(button,a,.wog-control) { touch-action:manipulation; }
+  @media (height <= 500px) {
+    --brand-height:42px;
+    --dock-height:calc(42px + env(safe-area-inset-bottom,0px));
+    .tab-dock > * { flex-direction:row; gap:6px; }
+    .tab-dock > a::after { margin-block:0; margin-inline:-3px -4px; }
+    > .tab-ticket { bottom:calc(var(--dock-height) + 7px); height:34px; }
+    [data-name=brandImage] { width:88px; }
+  }
+}
+@keyframes phone-ticket-in {
+  from { opacity:0; transform:translateY(18px) scale(.93); }
+  70% { opacity:1; transform:translateY(-2px) scale(1.02); }
+  to { transform:none; }
+}
+html[data-hybrid="1"] body[data-page=home] .stage:where(:has([data-name="GNB · 비로그인"])) { --subnav:46px; }
+html[data-hybrid="1"] body:not([data-page=home]) .stage [data-name="GNB v8"] [data-name="GNB · 비로그인"] { display:none; }
+html[data-hybrid="1"] body:is([data-page=domestic],[data-page=european]) .stage { --subnav:39px; }
+@media (height <= 500px) {
+  html[data-hybrid="1"] body:is([data-page=domestic],[data-page=european]) .stage { --subnav:32px; }
+}
+
+/* The landing page uses the same artwork, scores and click targets as the full site. */
+html[data-hybrid="1"] body .stage main.g-home {
+  --jump:calc(var(--header-height) + 55px);
+  gap:12px;
+  [data-name=topbar-right] {
+    position:static; display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+    height:auto; padding:4px 0 1px; gap:2px;
+  }
+  .g-utility {
+    flex-direction:column; justify-content:flex-start; text-decoration:none;
+    color:#f1ede4; font-size:clamp(10px,2.86cqi,13px); height:auto; gap:6px;
+    --tile-size:clamp(39px,12cqi,52px);
+    img,svg,&::before {
+      display:block; width:var(--tile-size); height:auto; aspect-ratio:1; box-sizing:border-box;
+      padding:clamp(9px,2.8cqi,13px); color:#f4d297; border-radius:28%;
+      border:1px solid color-mix(in srgb,var(--glint) 56%,#292018);
+      background:radial-gradient(ellipse at 50% -18%,var(--glint),transparent 85%),linear-gradient(#272120,#100f11);
+      box-shadow:inset 0 1px #fff1c82e,inset 0 -4px 9px #0005,0 3px 8px #0005;
+    }
+    img { filter:none; }
+    &::after {
+      position:absolute; width:44px; height:44px; inset-inline:0; margin-inline:auto;
+      top:calc((var(--tile-size) - 44px) / 2);
+      background-size:600% 100%;
+      background-image:var(--quick-art);
+    }
+    &:nth-child(1) { --glint:#4289c7; }
+    &:nth-child(2) { --icon-x:20%; --glint:#c54b48; }
+    &:nth-child(3) { --icon-x:40%; --glint:#339882; }
+    &:nth-child(4) { --icon-x:60%; --glint:#8868cd; }
+    &:nth-child(5) { --icon-x:80%; --glint:#ce812b; }
+    &:nth-child(6) { --icon-x:100%; --glint:#496fd0; }
+    &:active { filter:brightness(1.18); }
+    p { font:inherit; letter-spacing:-.025em; }
+  }
+  .phone-sections {
+    position:sticky; top:var(--header-height); z-index:3; padding:4px;
+    height:44px; font-size:clamp(12px,3.4cqi,14px); background:linear-gradient(#242322,#1c1c1d);
+    border:1px solid #fff1d62b; border-radius:13px;
+    box-shadow:0 -5px #111214,0 3px 7px #0005;
+    a { border-radius:9px; }
+    a[aria-current] { background:var(--g-selected); color:#291a06; font-weight:780; box-shadow:var(--rail-gilt); }
+  }
+  #game-zone,#events,#casino,#slots,.sports-block,#ranking,:is(a,button,[tabindex]) { scroll-margin-top:var(--jump); }
+  .shortcuts {
+    --tile-gap:clamp(8px,2.4cqi,12px);
+    display:flex; min-width:0; gap:var(--tile-gap); margin:0; height:auto; padding:0 0 2px;
+    overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    /* WebKit can snap to the old last tile while the three phone links are being inserted. */
+    &:has(> .feature.results) { scroll-snap-type:x mandatory; }
+    &::-webkit-scrollbar { display:none; }
+  }
+  #game-zone {
+    display:flex; align-items:center; height:34px; margin:-5px -4px -8px 0;
+    h2 {
+      display:flex; align-items:center; gap:7px; margin-right:auto;
+      font:780 17px/1.15 PretendardJP,sans-serif; color:var(--ivory);
+    }
+    h2::before {
+      content:""; width:22px; height:21px; background:url("assets/header/figma-gnb-esports.png") center / contain no-repeat;
+    }
+    button {
+      width:34px; height:34px; display:grid; place-items:center; padding:0;
+      background:none; color:var(--champagne); cursor:pointer;
+    }
+    button::before {
+      content:""; grid-area:1 / 1; width:24px; height:24px; border-radius:50%;
+      background:linear-gradient(#30291f,#171614); border:1px solid #d8b46d61;
+    }
+    button::after {
+      content:""; grid-area:1 / 1; width:7px; height:7px;
+      border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:translateX(-1px) rotate(45deg);
+    }
+    button:first-of-type::after { transform:translateX(1px) rotate(225deg); }
+    button:disabled { opacity:.38; cursor:default; }
+    button:active:not(:disabled)::before { background:#654b20; }
+  }
+  .feature {
+    /* Two full tiles and a little of the next one signal a swipeable row. */
+    flex:0 0 calc((100% - 2 * var(--tile-gap)) / 2.24); min-width:0; aspect-ratio:1;
+    scroll-snap-align:start; align-items:center; justify-content:flex-end;
+    padding:0 4px clamp(12px,3.6cqi,22px); gap:0; border-radius:14px;
+    overflow:hidden; background:var(--bezel);
+    i,small { display:none; }
+    span {
+      padding:0; font:780 clamp(15px,4.45cqi,20px)/1.2 PretendardJP,sans-serif;
+      letter-spacing:-.025em; color:#fff7e6; filter:drop-shadow(0 2px 2px #000e); background:none;
+    }
+  }
+  .shortcuts .feature::before,.shortcuts .feature::after { inset:1px; border-radius:13px; clip-path:none; }
+  .shortcuts .feature::before {
+    background-position:var(--focus,80%) center;
+  }
+  .shortcuts .feature::after {
+    background:linear-gradient(0deg,#0a0806fa,#070606ca 16%,#04040435 36%,transparent 55%);
+    box-shadow:inset 0 1px 2px #fff1d633,inset 0 -5px 12px #0008;
+  }
+  .shortcuts .feature.sports::before { background-position:96% top; background-size:auto 78%; }
+  .shortcuts .feature.sports::after { background:linear-gradient(0deg,#0b0a08 20%,#0b0a08de 24%,transparent 43%); }
+  .feature.overseas { --photos:url("assets/sunburst-cobalt-sports-series-01039816862594.png"); --focus:50%; }
+  .feature.esports { --focus:91%; }
+  .feature.inplay { --focus:77%; }
+  .feature.casino { --focus:95%; }
+  .feature.mini { --focus:96%; }
+  .feature.virtual {
+    --photos:url("assets/offer/graphite-gt.png");
+    @supports (background-image:image-set(url("") type("image/avif"))) {
+      --photos:image-set(url("assets/offer/graphite-gt.avif") type("image/avif"), url("assets/offer/graphite-gt.png") type("image/png"));
+    }
+  }
+  .shortcuts .feature.virtual::before { background-position:74% 28%; background-size:auto 80%; }
+  .feature.results { --photos:url("assets/graphite-rail/lineup.webp"); --focus:100%; }
+  .feature:active { filter:brightness(1.2); }
+  .offer { order:1; height:clamp(151px,42cqi,220px); border-radius:11px; }
+  .offer-window { inset:1px; border-radius:10px; }
+  .offer-slide { padding:0 0 27px 5%; justify-content:center; }
+  .offer-slide[data-slide="0"] {
+    padding:0 0 26px 49%; --framing:left 52% / auto 100%; --backdrop:#030e19;
+    --shade:linear-gradient(90deg,transparent 26%,#02091612 35%,#020914d9 58%,#020913cc 85%,#06182d8c);
+  }
+  .offer-caption { font-size:clamp(8px,2.3cqi,11px); gap:5px; }
+  .offer-caption::before,.offer-caption::after { max-width:15px; }
+  .offer h1, .offer-slide[data-slide="2"] h1 { font-size:clamp(22px,6.2cqi,36px); margin-top:5px; }
+  .offer-slide[data-slide="2"] { padding:0 0 29px; }
+  .offer-slide[data-slide="2"] h1 span { font-size:1.2em; }
+  .offer-slide[data-slide="1"] { --shade:linear-gradient(92deg,#080503f2 0%,#0703018c 52%,transparent 80%); }
+  .offer p { font-size:clamp(11px,2.94cqi,15px); margin-top:5px; }
+  .offer-scores { display:none; }
+  .offer-link,.offer-slide[data-slide="2"] .offer-link {
+    margin-top:12px; height:34px; width:clamp(112px,30cqi,140px); font-size:clamp(12px,3.3cqi,14px); border-radius:6px;
+  }
+  .carousel { bottom:4px; padding:0 3px; }
+  .carousel button { width:29px; height:30px; }
+  .carousel .icon { width:15px; height:15px; }
+  .galleries { order:2; grid-template-columns:minmax(0,1fr); gap:6px; }
+  .galleries .sports-bar { height:36px; }
+  .galleries h2 { font-size:17px; gap:6px; }
+  .galleries .see-all { height:36px; font-size:13px; }
+  .showcase { gap:8px; }
+  .provider { height:clamp(115px,36cqi,208px); border-radius:10px; padding:0 2.4cqi 1.5cqi; }
+  .provider::before,.provider::after,.provider video { inset:1px; width:calc(100% - 2px); height:calc(100% - 2px); border-radius:9px; }
+  .provider span { font-size:clamp(13px,3.55cqi,18px); min-height:24px; }
+  .provider img { height:clamp(24px,6.8cqi,39px); }
+  .sports-block { order:3; padding:46px 0 0; border:0; background:none; }
+  .sports-block:has(.sports-options) { padding-top:84px; }
+  .sports-block .match-heading {
+    height:42px; inset:0 0 auto; grid-template-columns:1fr auto; padding:0 2px;
+  }
+  .match-heading .match-more { grid-area:1 / 2; margin-right:0; }
+  .sports-options { grid-column:1 / -1; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .sports-options button { font-size:13px; }
+  .sports-block > [data-name=Divider] { display:none; }
+  .matches { grid-template-columns:minmax(0,1fr); }
+  .matches .match { display:block; }
+  .matches .scoreboard { height:102px; padding-top:2px; }
+  .matches .game-info { margin-bottom:1px; gap:5px; }
+  .matches .game-info h3 { font-size:13px; gap:4px; }
+  .matches .team { font-size:clamp(12px,3.5cqi,14px); }
+  .matches .team img { height:34px; }
+  .matches .score { font-size:clamp(20px,5.8cqi,26px); gap:3px; }
+  .matches .market { gap:4px; }
+  .matches .market > * { font-size:13px; height:39px; padding-inline:6px; }
+  .matches .market b { font-size:15px; }
+  .matches .market .movement { margin-inline:2px; width:8px; }
+  .matches .market > :not(:first-child, :last-child) { flex-basis:24%; }
+  .rankings { order:4; grid-template-columns:1fr; gap:10px; }
+  .rankings h2 { height:45px; font-size:16px; padding-inline:10px; }
+  .rankings h2 em { font-size:14px; }
+  .rankings table { font-size:13px; }
+  .rankings :is(th,td):first-child { width:46px; }
+  .rankings :is(th,td):nth-child(3) { width:34%; }
+  .rankings :is(th,td):last-child { width:21%; }
+  .rankings td { height:38px; }
+  [data-name="08 · 공식 파트너"] { order:5; }
+}
+
+/* Keep the same sport filters on both feeds. Anchor the count to the ball
+   so the number of digits never moves the label or the active underline. */
+html[data-hybrid="1"] body .stage {
+  --sports-row:62px;
+  .wog-center:has(> .sport-bar) { --bar:var(--sports-row); row-gap:7px; }
+  .d-panel[data-view][data-name="스포츠 목록 패널"] { --tab-height:calc(var(--sports-row) + 2px); gap:7px; }
+  .wog-center #categories, .d-panel .g-filter {
+    padding:0; gap:0; display:flex; align-items:stretch; white-space:nowrap;
+    overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  }
+  .wog-center #categories button,.d-panel .g-filter .g-sport.wog-control {
+    appearance:none; min-width:max-content; flex:1 0 auto; padding:0 3px;
+    font-size:clamp(11.5px,3.1vw,14px); line-height:1.2; letter-spacing:-.035em;
+  }
+  .wog-center #categories button,.d-panel .g-filter .d-tab {
+    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  }
+  .d-panel .g-filter .d-tab { min-width:100%; }
+  .d-panel .g-filter .d-tab::after { inset-inline:16%; }
+  .wog-center #categories button img,.d-panel .d-tab .sport-ball {
+    width:24px; height:24px; margin-right:7px; flex:none;
+  }
+  .wog-center #categories button span,.d-panel .d-tab .d-count {
+    position:absolute; right:max(0px,50% - 19px); top:5px; border-radius:6px; padding:0 3px;
+    min-width:15px; height:15px; font:650 10px/15px PretendardJP,sans-serif;
+    background:#313132; box-shadow:0 0 0 1px #171717; color:#e5dfd4;
+  }
+  .wog-center #categories :is([aria-pressed=true],.selected) span,
+  .d-panel [aria-pressed=true] .d-tab .d-count { color:#261a0a; background:var(--g-selected); }
+  .wog-center #categories #expand-sports {
+    position:sticky; right:0; z-index:2; flex:1 0 auto; padding-inline:7px; gap:5px;
+    background:#151516; color:#ead7b3;
+  }
+  #categories #expand-sports::before { top:25%; height:50%; }
+  .wog-center #categories #expand-sports .icon { order:-1; width:20px; height:24px; }
+  .wog-center #categories #expand-sports.selected {
+    padding-right:12px; color:var(--gold);
+    .icon { position:absolute; top:calc(50% + 6px); right:0; width:13px; height:12px; }
+  }
+  .wog-center #categories button[data-sport=all] { padding-inline:7px; }
+  .wog-center #sports {
+    max-height:calc(var(--body-height) - var(--sports-row) - 27px);
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 4px; padding:6px; --row:44px;
+  }
+  .wog-center #sports .nav-line { padding:0 6px; gap:6px; font-size:clamp(12px,3.1vw,14px); }
+  .wog-center #sports .nav-line img { width:21px; }
+  .wog-center #sports .nav-line span { flex:none; }
+  .wog-center .center .toolbar,.d-panel .d-toolbar {
+    padding:5px 9px; gap:6px; height:48px; min-height:48px;
+  }
+  .wog-center .toolbar :is(h1,h2),.d-panel .d-toolbar h1 { font-size:16px; white-space:nowrap; }
+  .wog-center .toolbar b,.d-panel .d-toolbar .d-total { font-size:14px; margin-left:3px; }
+  .wog-center .feed-tag { font-size:10px; padding:2px 5px; margin-left:5px; gap:3px; }
+  #fixture-view { flex:none; }
+  #fixture-view button { width:clamp(64px,19.7vw,88px); gap:3px; font-size:12px; }
+  #fixture-view button img { width:19px; height:19px; }
+  .wog-center #games,.wog-center #markets { padding-inline:7px 4px; }
+  .wog-center #games .league-info { font-size:13px; column-gap:6px; padding-inline:4px; min-height:39px; }
+  .wog-center #games .league-info img { width:21px; height:16px; }
+  .wog-center #games .league-info small { font-size:11px; }
+  .wog-center :is(#filters,#quick) { margin-inline:7px; }
+  .wog-center :is(#filters,#quick) button { font-size:clamp(12px,3.35vw,14px); }
+  .wog-center #quick button { padding-inline:clamp(7px,2.6vw,13px); }
+  .wog-center #quick button:last-child { gap:6px; }
+  .wog-center .center .toolbar .field { flex:1 1 auto; width:auto; min-width:0; max-width:50%; gap:6px; padding-inline:8px; }
+  .wog-center .desk-back { flex:none; padding-inline:4px 8px; margin-right:1px; }
+  .wog-center .field input:focus { font-size:16px; }
+  .wog-center .center #board-notice { max-width:90%; }
+  @media (width >= 530px) {
+    .wog-center #sports { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
+  @media (width < 370px) {
+    .wog-center #categories button,.d-panel .g-filter .g-sport.wog-control { font-size:11px; }
+    .wog-center #categories button span,.d-panel .d-tab .d-count { font-size:9.5px; padding:0 2px; }
+    .wog-center #categories button img,.d-panel .d-tab .sport-ball { width:22px; height:22px; }
+    .wog-center .toolbar :is(h1,h2),.d-panel .d-toolbar h1 { font-size:15px; }
+    .wog-center .toolbar .desk-back { width:36px; height:38px; font-size:0; justify-content:center; padding:0; }
+    .wog-center .toolbar .desk-back::before { width:10px; height:10px; }
+    .wog-center .toolbar .field input:not(:focus),.wog-center .toolbar .field input::placeholder { font-size:12px; }
+  }
+  @media (height <= 500px) {
+    --sports-row:48px;
+    .wog-center .center .toolbar,.d-panel .d-toolbar { min-height:43px; height:43px; }
+    .wog-center .center :is(#filters,#quick) { height:35px; }
+    .wog-center #categories button,.d-panel .g-filter .d-tab { gap:2px; }
+    .wog-center #categories button span,.d-panel .d-tab .d-count { top:2px; }
+    .wog-center #categories button img,.d-panel .d-tab .sport-ball { height:21px; }
+  }
+}
+html[data-hybrid="1"] body[data-section=esports] .stage .wog-center #categories button[data-sport] { padding-inline:3px; }
+html[data-hybrid="1"] body[data-section=esports] .stage .wog-center #categories [data-sport=sc2] img { width:37px; }
+html[data-hybrid="1"] body[data-section] .stage .wog-center #categories #expand-sports { display:none; }
+
+/* Both card renderers use the original buttons, odds and market rules. */
+html[data-hybrid="1"] body .stage {
+  .d-panel[data-view=card] #domestic-games .d-fixtures {
+    grid-template-columns:minmax(0,1fr); padding:6px 4px 2px 7px;
+  }
+  .d-panel[data-view=card] .fixture-card { margin:0 0 8px; }
+  .d-panel[data-view=card] .d-category { height:33px; font-size:14px; padding-bottom:3px; }
+  .d-category span { font-size:13px; }
+  .wog-center[data-view=card] #games .d-fixtures,
+  .d-panel[data-view=card] #domestic-games .d-fixtures {
+    --basis-width:clamp(90px,31.5vw,140px);
+    .match .scoreboard { height:108px; }
+    .match .game-info { padding:6px 9px 0; height:38px; gap:5px; }
+    .match .game-info h3 { min-width:0; height:30px; font-size:13px; gap:4px; }
+    .match .game-info h3 img { flex:none; max-width:23px; max-height:19px; }
+    .match .g-kickoff { white-space:nowrap; font-size:11.5px; }
+    .match .g-kickoff strong { font-size:14px; margin-left:3px; }
+    .match .o-more { min-width:40px; height:30px; gap:4px; font-size:12px; padding-inline:5px; }
+    .match .versus {
+      align-items:start; padding:3px 4px 0; gap:2px;
+      grid-template-columns:minmax(0,1fr) min(19%,90px) minmax(0,1fr);
+    }
+    .match .score { height:33px; padding:0; font-size:21px; gap:4px; white-space:nowrap; }
+    .match .score img { width:42px; height:25px; }
+    .match .team { gap:4px; min-width:0; font-size:13px; line-height:16px; }
+    .match .team img { width:44px; height:32px; }
+    .match .team span {
+      max-width:100%; display:block; white-space:normal; text-align:center; text-wrap:balance;
+      word-break:keep-all; overflow-wrap:anywhere; line-height:15px; max-height:30px; overflow:hidden;
+    }
+    .match .team .o-long { font-size:12px; }
+    .match .markets:not(.d-no-odds) { gap:4px; padding:3px 7px 7px; grid-template-columns:minmax(0,1fr); }
+    .match .market { gap:4px; }
+    .match .market > * { padding-inline:6px; height:40px; font-size:12.5px; }
+    .match .market > :not(:first-child,:last-child) { padding-inline:1px; font-size:11px; }
+    .match .market .g-outcome { white-space:nowrap; }
+    .match .market .g-price { font-size:15px; letter-spacing:-.025em; line-height:16px; }
+    .match .market-line { text-align:center; }
+    .match .market-line > b { font-size:14px; line-height:15px; }
+    .match .market-line small { font-size:10px; margin-left:1px; }
+    .market .g-odd[data-picked=true] .g-price::before { display:none; }
+  }
+  .wog-center[data-view=card] #games .d-fixtures {
+    /* Placeholder and rendered heights must agree in the virtualized list. */
+    .match { height:248px; }
+    .match .game-info h3 [data-name=leagueName] {
+      white-space:normal; word-break:keep-all; overflow-wrap:anywhere; max-height:29px; line-height:14px;
+    }
+    .match .team .live-point { font-size:inherit; }
+    .match .live-clock { gap:5px; }
+    .match .live-clock strong { margin-left:0; }
+    .match .series-game { display:none; }
+    .match .series-format { padding:0 3px; }
+    @media (width < 420px) {
+      .match .series-format { position:absolute; top:76px; left:50%; transform:translateX(-50%); }
+    }
+  }
+  @media (width < 370px) {
+    .wog-center[data-view=card] #games .d-fixtures,.d-panel[data-view=card] #domestic-games .d-fixtures {
+      .match .game-info h3 { font-size:12px; }
+      .match .game-info { padding-inline:6px; gap:4px; }
+      .match .g-kickoff { font-size:10.5px; }
+      .match .g-kickoff strong { font-size:13px; }
+      .match .market > * { padding-inline:4px; font-size:12px; }
+      .match .market .g-price { font-size:14px; }
+      .match .market-line > span { line-height:11px; }
+      .match .market-line small { display:block; margin:0; }
+      .match .team { font-size:12px; }
+    }
+  }
+}
+
+/* A short, uninterrupted list for domestic matches. The three markets
+   stay below their own teams and keep the outcome names in the row. */
+html[data-hybrid="1"] body .stage .d-panel[data-view=list] {
+  .d-columns { display:none; }
+  #domestic-games .d-fixtures { padding-inline:7px 3px; }
+  .d-fixtures .fixture-card .match {
+    --columns:minmax(0,1fr) auto; grid-template-rows:auto auto auto;
+    row-gap:7px; padding:10px 5px 12px;
+  }
+  .game-info h3 {
+    grid-area:1 / 1; display:flex; gap:5px; line-height:1.2; font-size:13px; min-width:0;
+  }
+  .game-info h3::before { display:none; }
+  .game-info h3 img { height:17px; width:20px; }
+  .fixture-card .game-info .g-kickoff { grid-area:1 / 2; font-size:11px; white-space:nowrap; }
+  .g-kickoff strong { display:inline; margin-left:5px; font-size:13px; }
+  .match .versus { grid-area:2 / 1 / 3 / -1; grid-template-columns:minmax(0,1fr) 23px minmax(0,1fr); }
+  .match .versus .score { display:flex; padding:0; font-size:12px; }
+  .match .score img { width:23px; height:14px; }
+  .match .team { font-size:13px; word-break:keep-all; line-height:16px; }
+  .match .team:last-child { flex-direction:row-reverse; text-align:right; }
+  .match .team img { flex:none; width:21px; height:21px; }
+  .match .markets { grid-area:3 / 1 / 4 / -1; grid-template-columns:minmax(0,1fr); gap:4px; }
+  .match .market:not(.d-unavailable) {
+    grid-template-columns:minmax(0,1fr) minmax(78px,28%) minmax(0,1fr); gap:4px;
+  }
+  .match .market > .g-odd { height:37px; padding-inline:6px; justify-content:space-between; gap:3px; }
+  .match .market > .g-odd:nth-child(2) { flex-direction:row; padding-inline:4px; }
+  .match .g-outcome { display:block; font-size:11.5px; white-space:nowrap; }
+  .match .market .g-price { font-size:14px; line-height:16px; }
+  .match .market-line { height:37px; padding-inline:0; }
+  .match .market-line::after { display:none; }
+  .match .market-line span { display:block; white-space:normal; font-size:10px; line-height:10px; }
+  .match .market-line small { display:block; font-size:9px; line-height:10px; }
+  .match .d-unavailable { height:32px; }
+  @media (width < 370px) {
+    .match .market > .g-odd { padding-inline:4px; }
+    .match .market .g-price { font-size:13px; }
+  }
+}
+
+/* The overseas list keeps columns aligned under the league heading. A row
+   has room for two team names and a separate, full-width set of prices. */
+html[data-hybrid="1"] body .stage .wog-center[data-view=list] {
+  #games .list-heading { font-size:11.5px; }
+  #games .fixture .teams > span { line-height:16px; }
+  #games .fixture .prices .odd { min-height:38px; }
+  #games .prices .odd[aria-pressed=true] b::before { display:none; }
+  @media (width < 560px) {
+    #games .league { --end:0px; --prices:100%; --labels:25px; --label-width:62px; }
+    #games.compare .league { --prices:calc(100% - var(--label-width)); }
+    #games .list-heading { padding-inline:6px; }
+    #games .fixture {
+      min-height:106px; grid-template-columns:minmax(0,1fr) 48px;
+      grid-template-rows:minmax(48px,auto) auto; gap:4px; padding:6px 6px 10px;
+    }
+    #games.compare .fixture { min-height:190px; }
+    #games .fixture .versus {
+      grid-area:1 / 1; flex-direction:row; align-items:center; justify-content:start; gap:10px;
+      padding:0; text-align:left;
+    }
+    #games .fixture time { display:grid; min-width:48px; gap:1px; }
+    #games .fixture time.live-clock { min-width:62px; gap:0; }
+    #games .teams { width:auto; flex:1; gap:3px; }
+    #games .fixture .teams > span { font-size:13px; gap:5px; }
+    #games .fixture .markets-link { grid-area:1 / 2; gap:2px; justify-content:center; padding:0; }
+    #games .fixture > :is(.prices,.comparison) { grid-area:2 / 1 / 3 / -1; }
+    #games .fixture .comparison { grid-template-columns:var(--label-width) minmax(0,1fr); padding:0; }
+    #games .comparison > span { text-align:left; padding:0 0 0 2px; }
+    #games .fixture .prices b { font-size:14px; }
+    #games .basis { font-size:13px; }
+  }
+  @media (width >= 560px) {
+    #games .league { --prices:40%; --end:46px; }
+    #games.compare .versus { align-items:flex-start; }
+  }
+}
+
+/* Protect the market area even with a live clock, pinned groups and search. */
+html[data-hybrid="1"] body .stage .wog-center {
+  .details .broadcast { margin-inline:7px; }
+  .details #matchup .side b { font-size:13px !important; line-height:15px; }
+  .details #matchup .competition { font-size:11.5px; gap:3px; }
+  .details #matchup .kick strong { font-size:17px; }
+  .details #fold { width:33px; height:32px; top:4px; right:4px; }
+  &.compact .details #fold { top:calc(50% - 16px); }
+  #markets { padding-top:7px; }
+  #markets .market { padding-inline:7px; }
+  #markets .market-head .pin { width:34px; height:38px; margin:0; }
+  #markets .disclosure { min-height:39px; font-size:13px; text-align:left; }
+  #markets .choices .odd {
+    padding:4px 6px; gap:2px; min-height:40px;
+    span { line-height:15px; font-size:12px; padding:0; }
+    b { font-size:14px; line-height:17px; }
+  }
+  #markets .choices .odd[aria-pressed=true] b::before { display:none; }
+  #markets .choices.with-line { grid-template-columns:minmax(0,1fr) 23% minmax(0,1fr); }
+  #markets .basis { font-size:13px; }
+  @media (width < 560px) {
+    #markets .choices:has(>button:nth-child(3)):not(.with-line,.tiles) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    #markets .choices:has(>button:nth-child(3)) .odd,#markets .choices.tiles .odd {
+      flex-direction:column; justify-content:center; gap:1px;
+      span { text-align:center; font-size:12px; line-height:14px; }
+    }
+    #markets .choices.with-line .odd {
+      flex-direction:column; justify-content:center;
+      span { text-align:center; }
+    }
+    &.compact .details .broadcast { height:74px; }
+    &.compact .details #matchup {
+      grid-template-columns:1fr 35% 1fr; gap:3px; padding-inline:0 37px;
+      .side { flex-direction:column; gap:3px; }
+      .side img { width:23px; height:23px; }
+      .side b { font-size:12px !important; text-align:center; line-height:14px; }
+      .kick { display:flex; gap:2px; }
+      .kick .when { font-size:11px; }
+      .kick strong { font-size:14px; }
+    }
+  }
+}
+html[data-hybrid="1"] body:not([data-section=inplay]) .stage .wog-center[data-view=card] .details {
+  .broadcast { height:75px; }
+  #matchup:not(:has(.empty-stage)) {
+    display:grid; grid-template-columns:minmax(0,1fr) 36% minmax(0,1fr); gap:3px;
+    .side { grid-column:auto; flex-direction:column; width:100%; gap:4px; }
+    .side::after { display:none; }
+    .side b { text-align:center; }
+    .kick { order:0; display:flex; align-items:center; gap:2px; margin:0; }
+    .kick .competition { margin:0; }
+    .kick .when { font-size:11px; }
+    .kick strong { font-size:15px; }
+  }
+}
+html[data-hybrid="1"] body[data-section=inplay] .stage .wog-center {
+  #games .d-fixtures .match .versus { grid-template-columns:minmax(0,1fr) 26% minmax(0,1fr); }
+  #games .d-fixtures .match .score { font-size:clamp(17px,4.7vw,22px); gap:3px; }
+  .details #matchup .live-score { font-size:23px; gap:5px; line-height:26px; }
+  .details #matchup .live-clock { font-size:11px; gap:4px; }
+  .details #matchup .live-clock strong { font-size:12px; }
+  .details #matchup .live-league { gap:4px; font-size:11px; text-align:center; }
+  @media (width < 390px) {
+    &:not(.compact) .details #matchup { grid-template-columns:6% 25% 38% 25% 6%; }
+    .details #fold { right:3px; }
+    &:not(.compact) .details #matchup .side img { width:clamp(29px,32vw - 73px,45px); height:36px; }
+    &.compact .details #matchup { grid-template-columns:1fr minmax(108px,36%) 1fr; }
+    .details #matchup .live-clock { gap:3px; }
+    .details #matchup .live-clock small { font-size:10px; gap:3px; padding-inline:3px; }
+    .details #matchup .live-clock strong { letter-spacing:0; }
+  }
+  &.compact .details #matchup .live-score { font-size:19px; line-height:22px; }
+}
+
+/* Keep the registered logo, portrait and video layers together. Compensate
+   only the provider's type for the scale of the exported composition. */
+html[data-hybrid="1"] body .stage {
+  :is([data-name="카지노 · 메인 패널"],[data-name="슬롯 · 메인 패널"]) {
+    padding:5px;
+    .g-lounge { height:clamp(134px,36cqi,194px); }
+    .g-lounge-copy h1 { width:min(94%,510px); }
+    .g-lounge-copy p { padding:0 8px; gap:9px; font-size:clamp(12px,3.33cqi,15px); line-height:26px; }
+    .provider-card > div:has(> p) {
+      position:absolute; inset:auto 4% 5%; width:auto; height:auto; translate:none; transform:none;
+      p {
+        font-size:calc(13px / tan(atan2(var(--tile),var(--source))));
+        line-height:1.25; letter-spacing:-.025em; text-shadow:0 1px 4px #000,0 2px 7px #000;
+      }
+    }
+    @media (width < 550px) { --columns:2; }
+  }
+  [data-name="슬롯 · 메인 패널"] {
+    .g-lounge { height:clamp(160px,41cqi,212px); }
+    [data-name="슬롯 분류"] {
+      width:min(320px,94%); height:44px; bottom:9px; display:grid; gap:4px;
+      grid-template-columns:repeat(3,1fr); padding:4px;
+      > .wog-control { position:relative; inset:auto; width:auto; height:36px; }
+    }
+  }
+  @media (550px <= width < 676px) {
+    [data-name="카지노 · 메인 패널"] { --columns:3; grid-auto-flow:dense; }
+  }
+}
+
+/* Directory rows keep the metadata close to what it describes. */
+html[data-hybrid="1"] body .stage .g-directory {
+  .gd-toolbar { padding:7px 10px; min-height:48px; flex-wrap:wrap; gap:6px; }
+  .gd-toolbar h1 { font-size:17px; white-space:nowrap; }
+  .gd-toolbar a { width:30px; height:34px; }
+  .gd-total { font-size:14px; }
+  .gd-write { flex:none; height:36px; padding:0 10px; margin-left:auto; }
+  .gd-search { order:1; width:100%; height:38px; }
+  .gd-search input:focus { font-size:16px; }
+  .gd-tools { padding:0 6px; }
+  .gd-context { position:absolute; top:7px; right:12px; height:35px; font-size:11.5px; gap:4px; }
+  .gd-context b { margin-right:3px; }
+  .gd-tabs { flex:1; gap:1px; }
+  .gd-tabs button { flex:1; font-size:13px; white-space:nowrap; padding:0 4px; min-width:max-content; gap:4px; }
+  .gd-head { display:none; }
+  .gd-footer nav { padding:5px; }
+  .gd-footer button { width:38px; height:38px; }
+  &.g-community {
+    .gd-context { right:99px; max-width:calc(100% - 229px); line-height:14px; text-align:right; }
+    .gd-row {
+      grid-template-columns:52px minmax(0,1fr) auto; padding:10px 11px; gap:6px;
+      text-align:left; line-height:18px;
+    }
+    .gd-topic { grid-area:1 / 1 / 2 / -1; padding:0; gap:7px; }
+    .gd-topic b { white-space:normal; overflow-wrap:anywhere; word-break:keep-all; line-height:1.3; }
+    .gd-topic small { flex:none; }
+    .gd-id, .gd-author { justify-content:start; font-size:11.5px; white-space:nowrap; }
+    .gd-row time { justify-self:end; font-size:11.5px; }
+    .gd-author { color:#cccbd0; }
+  }
+  &.g-results, &.g-results.gd-realtime {
+    .gd-row {
+      grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);
+      padding:10px 9px; gap:8px 4px;
+      @media (height < 340px) { padding-block:4px; row-gap:3px; }
+    }
+    .gd-row time { grid-area:1 / 3; text-align:right; font-size:12px; white-space:nowrap; }
+    .gd-league { grid-area:1 / 1 / 2 / 3; color:#decb9f; padding:0; font-size:12px; }
+    .gd-team { grid-area:2 / 3; font-size:13px; }
+    .gd-team.gd-home { grid-area:2 / 1; }
+    .gd-team img { width:21px; height:21px; }
+    .gd-row strong { grid-area:2 / 2; font-size:15px; }
+    .gd-progress,.gd-odds,.gd-line { grid-area:3 / 1 / 4 / 3; }
+    .gd-progress { margin:0; }
+    .gd-odds { width:100%; gap:4px; max-width:220px; }
+    .gd-odds span { padding:3px 0; }
+    .gd-odds span:not(.gd-hit) { background:#ffffff06; }
+    .gd-line { justify-self:start; font-size:12px; }
+    .gd-result { grid-area:3 / 3; justify-content:end; font-size:12px; }
+  }
+  @media (width >= 550px), (width >= 430px) and (height < 385px) {
+    .gd-search { flex:1; margin-left:auto; max-width:330px; }
+    .gd-write { margin:0; order:2; }
+    .gd-context,&.g-community .gd-context { position:static; max-width:none; padding:0 8px; }
+    .gd-tabs { max-width:410px; }
+  }
+}
+html[data-hybrid="1"] .wog-dialog {
+  width:min(460px,100vw - 24px); padding:19px; max-height:calc(100dvh - 30px);
+  h2 { font-size:18px; line-height:1.3; }
+  p { font-size:14px; }
+  .actions { flex-wrap:wrap; }
+  :is(input,textarea) { font-size:16px; }
+  button { min-height:39px; }
+}
+
+/* Short touch screens have more horizontal room than vertical room.
+   Share the brand row and keep the scroll targets clear of the dock. */
+@media (height <= 500px) {
+  html[data-hybrid="1"] body .stage {
+    --brand-height:42px;
+    .d-panel[data-view] .d-toolbar,.wog-center .center .toolbar { padding-block:3px; min-height:42px; height:42px; }
+    @media (width >= 540px) {
+      --sports-row:39px;
+      .wog-center #categories button,.d-panel .g-filter .d-tab {
+        flex-direction:row; gap:clamp(2px,3vw - 16px,4px); font-size:12px;
+      }
+      .wog-center #categories button img,.d-panel .d-tab .sport-ball { height:19px; width:19px; margin:0; }
+      .wog-center #categories button span,.d-panel .d-tab .d-count { position:static; }
+      .wog-center #categories #expand-sports { flex-direction:row-reverse; }
+      .wog-center #categories #expand-sports.selected { flex-direction:row; }
+      .wog-center #categories #expand-sports.selected .icon { top:calc(50% - 6px); }
+      .wog-center[data-view=list] .fixtures {
+        display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:42px minmax(0,1fr);
+        .toolbar { gap:10px; }
+        #fixture-view button { width:clamp(64px,11.75vw,88px); }
+        #quick { margin-inline:0 6px; align-self:stretch; height:auto; }
+        #quick button { flex:1; padding-inline:3px; white-space:nowrap; font-size:12px; }
+        #quick button:last-child { gap:3px; flex:none; padding-inline:6px; }
+        #games { grid-column:1 / -1; }
+        #games .list-heading { height:23px; }
+      }
+    }
+    @media (540px <= width < 630px) {
+      .wog-center #categories button[data-sport],.wog-center #categories #expand-sports { padding-inline:1px; gap:2px; }
+      .wog-center #categories #expand-sports.selected { padding-right:13px; }
+      .wog-center #categories button span { font-size:9.5px; padding-inline:2px; }
+      .wog-center #categories button img { width:18px; }
+    }
+    .wog-center #games .group-top { position:static; }
+    .wog-center #games .league-info { min-height:33px; }
+    .wog-center.desk-detail { grid-template-rows:minmax(0,1fr); }
+    .wog-center.desk-detail .sport-bar { display:none; }
+    .wog-center.desk-detail:not(.compact) .details .broadcast { height:64px; margin-top:0; }
+    .wog-center.desk-detail .details #matchup {
+      .side { gap:2px; }
+      .side img { width:28px; height:25px; }
+      .side b { font-size:12px !important; line-height:14px; }
+      .kick { gap:2px; }
+      .kick .state,.live-caption { display:none; }
+      .live-score { font-size:18px; line-height:20px; }
+      .competition { margin:0; }
+    }
+    #markets .market-head { min-height:33px; }
+    #markets .market-head button { min-height:33px; height:auto; }
+    .tab-rail-title { height:40px; font-size:15px; }
+    .g-rail .tab-rail-title { flex:none; }
+    [data-name=app-body] .g-rail:popover-open {
+      --sheet-height:calc(100dvh - var(--dock-height) - 14px);
+      bottom:calc(var(--dock-height) + 6px) !important;
+      .g-slip { max-height:calc(var(--sheet-height) - 42px); }
+      .g-picks,.g-picks:has(.slip-list) { min-height:84px; }
+    }
+    .gd-footer nav { padding-block:2px; }
+    .gd-footer button { height:32px; }
+    main.g-home .phone-sections { height:37px; }
+    main.g-home .feature { flex-basis:min(48dvh,calc((100% - 2 * var(--tile-gap)) / 2.24)); }
+  }
+}
+@media (height <= 500px) and (width >= 540px) {
+  html[data-hybrid="1"] body[data-section=esports] .stage .wog-center #categories button[data-sport] {
+    padding-inline:1px;
+  }
+  html[data-hybrid="1"] body .stage [data-name=app-body] .g-rail[data-sheet=slip]:popover-open {
+    width:min(740px,100% - 24px) !important;
+    .g-slip-body {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-rows:38px 30px minmax(84px,1fr) auto;
+      column-gap:14px; margin-right:-8px; padding-right:8px;
+    }
+    .g-slip-body > * { min-width:0; width:auto; }
+    .g-picks { grid-column:1; grid-row:3 / 5; height:auto; max-height:none; }
+    .g-amount { grid-column:2; grid-row:1 / 4; margin-top:0; border:0; }
+    .g-totals { grid-column:2; grid-row:4; margin-top:0; }
+    .g-presets button { font-size:clamp(12px,2vw,14px); padding-inline:2px; }
+    @media (height < 355px) {
+      .g-slip-body { grid-template-rows:34px 27px minmax(70px,1fr) auto; }
+      .g-slip-title,.g-fold { height:auto; }
+      .g-presets { grid-auto-rows:30px; }
+      .g-amount > .g-line { height:28px; }
+      .g-amount .g-field { height:34px; }
+      .g-totals .g-line { height:18px; min-height:18px; line-height:18px; }
+      .g-submit { height:38px; min-height:38px; }
+    }
+  }
+  html[data-hybrid="1"] body:is([data-page=domestic],[data-page=european],[data-page=home]) .stage {
+    --subnav:0px;
+    [data-name=brandWrap] { left:46px; transform:none; width:97px; }
+    .phone-refresh { display:none; }
+    .phone-feeds {
+      top:0; left:150px; right:94px; width:auto; height:var(--brand-height); z-index:3;
+      background:none; border:0; font-size:12px;
+    }
+    [data-name="GNB v8"] [data-name="GNB · 비로그인"] {
+      inset:0 53px auto auto; padding:5px; height:var(--brand-height); width:min(330px,60%); background:none;
+    }
+    .d-panel[data-view=card] #domestic-games .d-fixtures,
+    .wog-center[data-view=card] #games .d-fixtures {
+      --basis-width:clamp(96px,17vw,140px);
+      .match { display:grid; grid-template-columns:40% minmax(0,1fr); height:144px; align-items:center; }
+      .match .scoreboard { height:100%; display:flex; flex-direction:column; }
+      .match .game-info { gap:5px; height:55px; flex-wrap:wrap; justify-content:space-between; align-content:center; padding:4px 8px; }
+      .match .game-info h3 { width:100%; line-height:16px; height:auto; }
+      .match .game-info h3 img { max-height:17px; }
+      .match .o-more { height:24px; }
+      .match .versus { flex:1; padding:9px 2px 0; }
+      .match .team span { font-size:12px; line-height:14px; max-height:42px; }
+      .match .scoreboard::before { background-size:cover; background-position:center; }
+      .match .markets:not(.d-no-odds) { padding:7px 6px 7px 3px; }
+      .match .market > * { padding-inline:5px; }
+      .match .market-line > span { white-space:normal; line-height:11px; }
+      @media (height < 355px) {
+        .match { height:126px; }
+        .match .game-info { height:46px; gap:1px; }
+        .match .versus { padding-top:1px; }
+        .match .team { gap:2px; }
+        .match .team img { height:26px; }
+        .match .markets:not(.d-no-odds) { padding-block:4px; }
+        .match .market > * { height:36px; }
+        .match .market-line { border:0; }
+        .match .market-line > span { line-height:10px; }
+        .match .market .market-line > b { font-size:14px; line-height:14px; }
+      }
+    }
+  }
+}
+html[data-hybrid="1"] body .stage {
+  .g-left :is([data-name^=quick-movie-],[data-name^=quick-movie-] > div) { inset:0; width:100%; height:100%; }
+  .g-left [data-name=quick-movie-title] img { object-fit:contain; object-position:bottom; }
+  .g-left [data-name="퀵 메뉴 바로가기"] { grid-template-rows:repeat(4,39px) calc(var(--side-width) * .3625); }
+  [data-name="슬롯 분류"] > .wog-control > div { max-width:100%; }
+  .g-rail:popover-open .tab-rail-title { flex:none; }
+  [data-name=app-body] :is(.g-left,.g-rail).phone-input:popover-open {
+    --sheet-height:calc(var(--input-height) - 12px);
+    top:calc(var(--input-top) + 6px) !important; bottom:auto !important;
+    max-height:var(--sheet-height);
+  }
+}
+html[data-hybrid="1"] .wog-dialog.phone-input[open] {
+  top:calc(var(--input-top) + 6px); bottom:auto; margin-block:0;
+  max-height:calc(var(--input-height) - 12px);
+  textarea { max-height:calc(var(--input-height) - 45px); }
+}

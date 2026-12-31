@@ -1,0 +1,544 @@
+/* Graphite and Clear share the same grid and independently sized rails. */
+/* Include the 6px top inset so the scroll viewport shows the entire bottom edge. */
+.stage [data-name="SCROLL · center-content"] {
+  min-height: calc(100% - 9px);
+}
+.stage [data-name="section-card"]:has(> .o-board) {
+  height: 100% !important;
+  background: none !important;
+  border: 0;
+  box-shadow: none !important;
+}
+.o-board {
+  /* Share the vertical space as the desktop frame grows from 941px to 1061px. */
+  --space: clamp(0px, (var(--frame-height) - 941px) / 30, 4px);
+  --basis-width: 144px;
+  display: block;
+  font: 500 16px/1.35 PretendardJP, "Malgun Gothic", sans-serif;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  color: #f8f8f7;
+}
+/* The sport bar spans both independently scrolling panes. */
+.stage [data-name=layoutGrid].o-board {
+  --tab-height: clamp(46px,5.5vh,52px);
+  --heading: calc(46px + var(--space));
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: calc(var(--tab-height) + 2px) minmax(0,1fr);
+  gap: 10px 12px;
+}
+.stage .o-board > :is([data-name=sportBar],[data-name=panel]) {
+  position: relative !important;
+  inset: auto !important;
+  min-width: 0;
+  min-height: 0;
+  width: auto !important;
+  height: auto !important;
+  background: linear-gradient(125deg,#18181a,#141415 63%,#131314);
+  border: 1px solid #ffffff15;
+  box-shadow: none;
+  border-radius: 11px;
+}
+.o-board img { display: block; object-fit: contain; }
+.o-board [data-name=sportBar] { grid-column: 1 / -1; }
+.o-board > [data-name=panel].d-panel { container-type: size; }
+.o-board :is([data-name="SCROLL · leagueList"],[data-name=header],[data-name=detailPanel],
+  [data-name=detailTabs],[data-name="SCROLL · marketList"]) { width: 100%; }
+.o-board [data-name="SCROLL · leagueList"] {
+  /* Three 221px cards, two 6px gaps and 11px below. Each step adds 3 × 8.25px + 2 × 1.5px. */
+  --space: clamp(0px, (100cqh - var(--heading) - 686px) / 27.75, 5.5px);
+  top: 0;
+  bottom: 10px;
+  height: auto !important;
+  padding: 0 10px;
+  scrollbar-gutter: stable;
+}
+.o-board .d-tab :is(.sport-glyph, .sport-ball) { width: 22px; height: 22px; }
+.o-board .g-sport.wog-control { left: auto; translate: none; }
+.o-board .g-sport:focus-visible .d-label { outline: none; }
+.stage .o-board .g-filter .g-sport.wog-control:focus-visible,
+.stage .o-board .o-type.wog-control:focus-visible {
+  outline: none !important;
+}
+.o-board .o-type { position: relative; }
+.o-board :is(.g-sport, .o-type):focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 6px 2px;
+  pointer-events: none;
+  border: 1px solid #ffdc92;
+  border-radius: 5px;
+}
+.o-board .d-category img { width: 21px; height: 15px; margin-right: 3px; border-radius: 2px; object-fit: cover; }
+.o-board .d-fixtures .scoreboard { height: calc(99px + 5 * var(--space)); }
+.o-board .d-fixtures .game-info { height: auto; padding: 15px 15px calc(1px + var(--space)); }
+.o-board .d-fixtures .team { gap: calc(1px + var(--space) / 2); }
+.o-board .d-fixtures .team img { height: calc(37px + 2.5 * var(--space)); }
+.o-board .d-fixtures .match .markets {
+  padding-block: calc(2px + var(--space) / 4) calc(6px + var(--space));
+  gap: calc(3.5px + var(--space) / 4);
+}
+.o-board .d-fixtures .market > * { height: calc(35px + var(--space) / 2); }
+.o-board .game-info [data-name=leagueName] { color: var(--gold); }
+.o-board .g-kickoff, .o-board [data-name=headerTop] [data-name=startTime] {
+  font-size: 13px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: #c2bdb3;
+  letter-spacing: 0;
+}
+.o-detail [data-name=startTime] strong { margin-left: 5px; font-size: 15px; font-weight: 750; color: white; }
+.o-board .o-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 23px;
+  min-width: 43px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: #f0d59f;
+  background: #dfa95816;
+  text-shadow: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+.o-more::after { content: ""; border: solid currentColor; border-width: 1.5px 1.5px 0 0; width: 6px; height: 6px; transform: rotate(45deg); }
+.o-board .match[data-current] .o-more { background: #edc37a20; color: #ffe0a0; }
+.o-board .match:has(.versus:hover, .o-more:hover) { border-color: #a78c57; }
+.o-board .match[data-current] { position: relative; }
+.o-board .match[data-current]::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--gold);
+  pointer-events: none;
+}
+/* A selection outside the three preview rows still needs an indicator on its card. */
+.o-board .match[data-has-bet]:not(:has([data-picked=true])) .game-info h3::after {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--metal);
+  color: #271905;
+  font: 800 12px/1 "Segoe UI Symbol", sans-serif;
+  text-shadow: none;
+}
+.o-board .market-line .g-price { font-size: 16px; font-weight: 800; color: var(--gold); }
+.o-draw::after { content: "승부"; }
+
+/* Align the match title with the first league in the other pane. */
+.o-detail [data-name=header] {
+  background: none !important;
+  border: none;
+  height: var(--heading);
+}
+.o-detail [data-name=header] > :not([data-name=headerTop]) { display: none; }
+.o-detail [data-name=headerTop] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px;
+}
+.o-detail [data-name=headerTop] [data-name=title],
+.o-detail [data-name=headerTop] [data-name=startTime] {
+  position: static;
+  height: auto;
+  width: auto !important;
+  line-height: 1.3;
+}
+.o-detail [data-name=headerTop] [data-name=title] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.o-detail [data-name=title] span { color: var(--gold); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.o-detail [data-name=title] img { width: 27px; height: 27px; }
+.o-detail [data-name=startTime] {
+  display: grid;
+  justify-items: end;
+  gap: 1px;
+}
+.o-context, .o-locate {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 16px;
+}
+.o-context img { width: 14px; height: 14px; }
+.o-locate { flex: none; margin: 0 auto 0 7px; padding: 5px 3px; gap: 1px; }
+.o-locate img { transform: rotate(-90deg); width: 14px; height: 14px; }
+.o-locate:hover { text-decoration: underline; text-underline-offset: 3px; }
+.o-board .d-fixtures .team img.washington-capitals, .o-detail [data-name=title] img.washington-capitals {
+  filter: brightness(1.3) drop-shadow(0 0 .55px white) drop-shadow(0 0 .75px #fff) drop-shadow(0 0 1px #cfdeff);
+}
+.o-board .d-fixtures .team img.washington-capitals { transform: scale(1.15); }
+.o-board .league-crest { filter: brightness(1.25); }
+.o-detail [data-name=headerTop] [data-name=startTime] :is(div,p) {
+  position: static;
+  height: auto;
+  color: inherit;
+  font: inherit;
+  translate: none;
+}
+.o-board :is([data-name=detailPanel], [data-name="SCROLL · marketList"]) { bottom: 0; height: auto !important; }
+.o-board .o-detail [data-name=detailPanel] { top: var(--heading); background: none; border-color: transparent; }
+.o-detail [data-name=detailTabs] {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: none;
+  border: 0;
+  box-shadow: inset 0 -1px #ffffff17;
+}
+.stage .o-board .o-type.wog-control[aria-pressed] {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  color: #d1ccc2;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 600;
+  box-shadow: none;
+  border: none;
+  background: none;
+  filter: none;
+}
+.stage .o-board .o-type.wog-control:is(:hover, :focus-visible) { color: #fff2d9; }
+.stage .o-board .o-type.wog-control[aria-pressed=true] { color: #ffdc92; }
+.o-type span { position: relative; display: flex; align-items: center; height: 100%; padding-inline: 5px; }
+.o-type[aria-pressed=true] span::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: #f4cf86; }
+
+/* Use the same rows for the full market list and each selected fixture's preview. */
+/* Scroll offsets are restored explicitly. Font loading must not re-anchor a price row. */
+.o-board [data-name="SCROLL · marketList"] { padding: 12px 10px 10px; overflow-anchor: none; }
+.o-board .match-markets { padding: 0; display: block; }
+.o-board .o-group {
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  color: #f4f1eb;
+  background: linear-gradient(177deg, #fff4df0d, #ffffff04 112px) border-box;
+  border: 1px solid transparent;
+  margin-bottom: calc(7px + var(--space));
+  height: auto !important;
+}
+.o-board .o-group:last-child { margin-bottom: 0; }
+.o-board .o-group .o-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: calc(36px + 4 * var(--space) / 3);
+  margin: 0;
+  padding: 0 14px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 650;
+}
+.o-board .o-heading small { color: #c5bdaf; font-size: 13px; font-weight: 500; margin-left: 4px; }
+.o-board .o-heading img { height: 16px; width: 16px; filter: saturate(.57); }
+.o-heading[aria-expanded=false] img { transform: rotate(180deg); }
+.o-heading.wog-control:is(:hover, :focus-visible) { color: var(--champagne); }
+.o-board .o-heading:focus-visible { border-radius: 9px; }
+.o-board .o-group .markets {
+  display: grid;
+  padding: 0 10px calc(10px + var(--space));
+  gap: calc(5px + var(--space));
+}
+.o-board .o-group .market .o-basis {
+  color: #eee6d4;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 700;
+}
+.o-board .o-list-line { display: none; }
+.o-board .o-all .o-basis:has(.o-list-line) { color: var(--gold); line-height: 17px; }
+.o-board .o-all .o-list-line { display: block; font-size: 11px; font-weight: 550; line-height: 14px; }
+.o-board .market .g-odd[data-picked=false] .g-price {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #f5eddb;
+}
+.o-board .market .g-odd[data-picked=true] .g-price::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 5px;
+  margin-right: 6px;
+  vertical-align: 3px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.o-board .o-group .market button.g-odd { margin: 0; justify-content: space-between; font-weight: 600; }
+.o-board .o-group.o-unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff03;
+  color: #c5bfb5;
+}
+.o-missing { color: #ada69b; font-size: 13px; margin-right: 14px; }
+.o-board .local-empty { top: 78px; color: #d0c9bc; font-size: 15px; }
+
+.stage .o-board .d-panel .g-filter {
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  padding: 0;
+  box-shadow: none;
+}
+.o-board button { cursor: pointer; }
+.stage .o-board .d-panel .g-filter .g-sport.wog-control {
+  font-size:14px; font-weight:600; letter-spacing:-.02em;
+}
+.stage .o-board .g-filter .g-sport[aria-pressed=false]:not(:hover,:focus-visible) { color:#e7e6e4; }
+.o-board .d-tab { width:100%; justify-content:center; gap:8px; letter-spacing:normal; }
+.stage .o-board [data-name=sportTab] .d-label { width:auto; }
+.o-board .g-sport[aria-pressed=true] .d-tab::after { inset-inline:20%; bottom:-1px; background:var(--gold); }
+.o-board .d-tab .d-count {
+  width:auto; min-width:22px; height:18px; padding-inline:6px;
+  font-size:11.5px; font-weight:650; letter-spacing:inherit;
+}
+.o-board [aria-pressed=false] .d-count { color:#d0d0d3; background:#29292b; }
+.stage .o-board .g-filter .g-sport[aria-pressed=true], .o-board [aria-pressed=true] .d-count { color:var(--gold); }
+.o-board .o-symbol {
+  object-fit:contain;
+  filter:brightness(0) invert(86%) sepia(23%) saturate(798%) hue-rotate(342deg) brightness(100%);
+}
+.stage .o-board .g-filter .o-directory-toggle {
+  display:flex; justify-content:center; gap:7px; padding:0;
+}
+.o-directory-toggle::after {
+  content:""; position:absolute; left:0; height:41%; width:1px; background:#ffffff16;
+}
+.o-directory-toggle span::after {
+  content:""; display:inline-block; width:8px; height:8px; margin:0 4px 2px 11px;
+  border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg);
+}
+.o-directory-toggle[aria-expanded=true] span::after { transform:translateY(3px) rotate(225deg); }
+.stage .o-board .g-filter .o-directory-toggle[aria-expanded=true] { color:var(--champagne); }
+.o-board .o-picker {
+  position:absolute; z-index:5; inset:calc(var(--tab-height) + 8px) 0 auto;
+  max-height:calc(100% - var(--tab-height) - 16px); display:flex; flex-direction:column;
+  background:linear-gradient(160deg,#292722,#1d1e20 42%,#191a1d);
+  box-shadow:0 16px 30px #000b; border:1px solid #ffffff18;
+  border-radius:10px; padding:0 12px 12px;
+}
+.o-picker-head {display:flex; align-items:center; gap:15px; padding:10px 3px 12px;}
+.o-picker-head button {
+  display:flex; gap:5px; align-items:center; font-size:15px; font-weight:680;
+  color:#c4beb2; height:36px; border-bottom:2px solid transparent;
+}
+.o-picker-head b {font-size:12px; font-weight:650;}
+.o-board .o-picker-head button[aria-pressed=true] {color:var(--champagne); border-bottom-color:#e7c07c;}
+.o-picker-head .o-close {font-size:22px; width:28px; justify-content:center;}
+.o-lookup {
+  min-width:0; margin-left:auto; width:220px; height:33px; padding:0 12px;
+  font-size:13px; background:#0e0f11; color:#f8f6f3; border-radius:18px; border:1px solid #ffffff19;
+}
+.o-picker-body {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px;
+  overflow:auto; min-height:0; max-height:510px; overscroll-behavior:contain;
+}
+.o-board .o-option {
+  display:grid; grid-template-columns:auto auto; justify-content:center; align-content:center;
+  gap:6px 4px; min-height:71px; background:#ffffff06; border-radius:6px;
+  color:#f2f0ed; font-size:13px; align-items:center; font-weight:630; position:relative;
+}
+.o-option :is(img,.sport-glyph) {width:25px; height:25px; grid-column:1/-1; justify-self:center;}
+.o-option b {font-size:12px; color:#d0d0d3;}
+.o-option[aria-pressed=true] b {color:var(--gold);}
+.o-board .o-option:hover {background:#ffffff11; color:#fff;}
+.o-board .o-option[aria-pressed=true] {color:var(--champagne);background:#f5cc7e1e;box-shadow:inset 0 -2px #e3bb73;}
+.o-by-league {grid-template-columns:repeat(4,minmax(0,1fr));}
+.o-by-league .o-option {
+  grid-template-columns:28px minmax(0,1fr) auto; gap:10px; text-align:left; padding:8px 12px;
+  font-size:14px; line-height:1.28; min-height:60px;
+}
+.o-by-league .o-option img {grid-column:auto;}
+.o-by-league small {display:block; font-size:11px; color:#bcb5ac; font-weight:500; margin-bottom:3px;}
+.o-by-league:has(.o-pinned) {scroll-padding-top:65px;}
+.o-board .o-by-league .o-pinned[aria-pressed=true] {
+  grid-column:1/-1; grid-template-columns:28px minmax(0,1fr) auto auto;
+  position:sticky; top:0; z-index:1; background:#352d20; box-shadow:0 4px #1e1e20;
+}
+.o-pinned .o-remove {padding-left:12px; border-left:1px solid #ffffff21; font-size:13px; font-weight:550;}
+.o-pinned:is(:hover,:focus-visible) .o-remove {color:#fff;}
+.o-zero {grid-column:1/-1; text-align:center; color:#d3cdc4; font-size:14px; padding-block:35px;}
+.o-search-state {
+  display:flex; align-items:center; gap:8px; padding:4px 7px 9px; font-size:13px; color:var(--gold);
+}
+.o-search-state strong {max-width:63%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.o-filter-row {display:flex; gap:10px; align-items:center;}
+.o-search-state,.o-filter-row {
+  position:sticky; top:0; z-index:1; background:#19191b;
+}
+.o-filter-row .d-category {flex:1;}
+.o-filter-row button+button {padding:0 7px 0 9px;}
+.o-search-state button,.o-filter-row button+button {margin-left:auto; color:#f3e6d2; font-size:13px; font-weight:600;}
+.o-search-state button:hover,.o-filter-row button+button:hover {color:#ffda8c;}
+.o-board [data-name="SCROLL · leagueList"], .o-board [data-name="SCROLL · marketList"] {overscroll-behavior:contain;}
+.o-board :is(.o-picker-body,[data-name="SCROLL · leagueList"],[data-name="SCROLL · marketList"]) {scrollbar-width:auto;}
+.o-board :is(.o-picker-body,[data-name="SCROLL · leagueList"],[data-name="SCROLL · marketList"])::-webkit-scrollbar {
+  display:block; width:3px;
+}
+.o-board :is([data-name="SCROLL · leagueList"],[data-name="SCROLL · marketList"])::-webkit-scrollbar-track {
+  margin-top:10px;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .o-board :is(.o-picker-body,[data-name="SCROLL · leagueList"],[data-name="SCROLL · marketList"]) {scrollbar-width:thin;scrollbar-color:#f3dbaa2b transparent;}
+}
+.o-board :is(.o-picker-body,[data-name="SCROLL · leagueList"],[data-name="SCROLL · marketList"])::-webkit-scrollbar-thumb {
+  background:#f3dbaa2b; border-radius:2px;
+}
+.o-board :is(.o-picker-body,[data-name="SCROLL · leagueList"],[data-name="SCROLL · marketList"])::-webkit-scrollbar-thumb:hover {background:#f3dbaa60;}
+.o-board .d-category {
+  width:100%; padding:0 7px 0 4px; font-size:15px; line-height:1.2; text-align:left;
+  height:var(--heading);
+}
+/* Span the whole collapsed row, including the optional clear-filter control. */
+.o-board [data-name=leagueSection]:has(> [data-name=eventList][hidden]) > :first-child {
+  box-shadow:inset 0 -1px #ffffff1c;
+}
+.o-board .d-category b {margin-left:auto; color:#c6baa8; font-size:13px; font-weight:570;}
+.o-board .d-category:hover,.o-board .d-category:hover b {color:#ffe3ae;}
+.stage .o-board .d-category:focus-visible {
+  outline:none; background:linear-gradient(var(--gold) 0 0) bottom / 100% 2px no-repeat #fdd1750d;
+}
+.o-board .d-category img.o-chevron {width:14px; height:14px; object-fit:contain; margin:0 0 0 4px; filter:saturate(.55);}
+.o-board .d-category[aria-expanded=false] .o-chevron {transform:rotate(180deg);}
+.o-board .d-category img.o-symbol {object-fit:contain;}
+.o-board [data-current-league] .d-category[aria-expanded=false] span::after {
+  content:"상세 보기 중"; margin-left:9px; color:var(--gold); font-size:12px; font-weight:650;
+}
+/* The embedded card view uses its own height budget. */
+.o-board [data-name=eventList]:not([hidden]) {
+  display:grid;
+  gap:calc(6px + 1.5 * var(--space) + clamp(0px, (var(--frame-height) - 1061px) / 2, 2px));
+}
+.o-board [data-name="SCROLL · leagueList"] [data-name=eventList]:not([hidden]) {
+  gap:calc(6px + 1.5 * var(--space));
+}
+@media (max-height:948px) {
+  .o-board [data-name=eventList]:not([hidden]) {gap:5px;}
+}
+.o-board .d-fixtures .match {
+  grid-row:auto; min-width:0; height:calc(221px + 8.25 * var(--space));
+}
+.o-board .match .game-info {height:auto;}
+/* A league mark with extra transparent space must not push the teams into the prices. */
+.o-board .match .game-info h3 {height:23px;}
+.o-board .d-fixtures :is(.kbo,.k-league-1,.k-league-2,.atp-singles,.wta-singles) .game-info .league-crest {
+  width:34px; height:23px; object-fit:cover;
+}
+.o-board .d-fixtures :is(.kbl,.mlb,.v-league-men,.v-league-women) .game-info .league-crest {
+  height:23px; object-fit:cover;
+}
+.o-board :is(.o-option,.d-category,.game-info) img:is(
+  [src$="/atp.png"],[src$="/wta.png"],[src$="/lpga.png"],[src$="/premier-league.png"],
+  [src$="/k-league-1.png"],[src$="/k-league-2.png"],[src$="/kbo.png"],[src$="/kbl.png"],
+  [src$="/ligue-1.png"],[src$="/eredivisie.png"],[src$="/scottish-premiership.png"],
+  [src*="/uefa-"]
+) {filter:brightness(0) invert(.94) drop-shadow(0 1px 2px #0007);}
+.o-board :is(.team,[data-name=title]) img:is(.swansea-city,.juventus,.tottenham-hotspur,.tampa-bay-lightning) {
+  filter:brightness(0) invert(.98) drop-shadow(0 1px 2px #0008);
+}
+.o-board :is(.team,[data-name=title]) img:is(.new-york-giants,.new-york-jets,.carolina-panthers,.los-angeles-rams,
+  .toronto-tempo,.utah-jazz,.memphis-grizzlies,.minnesota-twins,.toronto-maple-leafs,.austin-fc) {
+  filter:brightness(1.35) drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .85px #ffffffca);
+}
+.o-board :is(.team,[data-name=title]) img:is(.new-york-yankees,.los-angeles-dodgers,.kansas-city-royals,
+  .san-diego-padres,.atlanta-braves,.washington-nationals) {filter:brightness(0) invert(.96);}
+.o-board :is(.team,[data-name=title]) img:is(.queens-park-rangers,.bolton-wanderers,.schalke-04) {
+  filter:brightness(1.8) drop-shadow(0 0 .65px #c8e5ff85);
+}
+.o-board :is(.team,[data-name=title]) img:is(.miami-marlins,.new-york-mets,.tampa-bay-rays,.colorado-rockies,
+  .detroit-tigers,.vancouver-canucks,.goyang-sono-skygunners,.anyang-jung-kwan-jang,.seoul-samsung-thunders,
+  .nottingham-forest,.philadelphia-76ers,.houston-rockets,.golden-state-valkyries,.new-orleans-pelicans,
+  .san-antonio-spurs,.houston-dynamo-fc,.houston-dash) {
+  filter:brightness(1.35) drop-shadow(0 0 .55px #dcefffbd);
+}
+.o-board .o-detail [data-name=title] img.liverpool {filter:brightness(1.3) drop-shadow(0 0 1px #ff9f9b77);}
+.o-board .d-category img[src*="/leagues/"] {height:20px;object-fit:contain;}
+.o-board .o-by-league img:is([src$="/kbo.png"],[src$="/k-league-1.png"],[src$="/k-league-2.png"]) {transform:scale(1.32);}
+.o-board .o-by-league .o-option span {overflow-wrap:anywhere;}
+.o-board .o-by-league .o-option small {font-size:12px;}
+.o-board .match .versus {width:100%; color:inherit; text-shadow:inherit;}
+.o-board .match .versus:hover .team {color:var(--champagne);}
+.o-board .match .g-kickoff {flex:none; white-space:nowrap;}
+.o-board .match .o-more {flex:none; padding:0 7px;}
+.o-board .team .o-long {font-size:14px; line-height:21.6px;}
+.o-board .o-detail [data-name=headerTop] [data-name=title] {min-width:0; gap:7px;}
+.o-board .o-detail [data-name=headerTop] [data-name=title] b {font-weight:680; font-size:15px; line-height:1.16;}
+.o-board .o-detail [data-name=headerTop] img {flex:none;}
+.o-board .o-detail [data-name=headerTop] [data-name=startTime] {flex:none; margin-left:8px; white-space:nowrap;}
+.o-board .o-detail [data-name=headerTop] time {color:#c2bdb3; font-size:13px; font-weight:550;}
+.o-board .o-group .o-heading {width:100%; text-align:left;}
+.o-board .o-group .o-heading:hover {color:var(--champagne);}
+.o-board .o-group .market .g-outcome {line-height:1.15;}
+.o-board .o-group .market .g-outcome.o-long {font-size:12.5px; line-height:1.12;}
+/* Make room on the price side so the checkmark does not reflow a long team name. */
+.o-board .o-group .g-odd[data-picked=true]:first-child .o-long + .g-price {margin-right:-5px;}
+.o-board .o-group .g-odd[data-picked=true]:last-child .o-long + .g-price {margin-left:-5px;}
+.o-board .o-group .g-odd[data-picked=true] .o-long + .g-price::before {margin-right:4px;}
+.o-board .o-group .market .g-odd {min-width:0;}
+.o-board .o-group .market .g-odd:first-child {text-align:left;}
+.o-board .o-group .market .g-odd:last-child {text-align:right;}
+.o-board .o-group .market .g-odd:not(:first-child,:last-child) {text-align:center;}
+.o-board .o-group .markets:not(.o-tiles) .g-odd:not(:first-child,:last-child) {
+  justify-content:center; padding-block:2px;
+}
+.o-board .o-group .markets:not(.o-tiles) .g-odd:not(:first-child,:last-child) .g-outcome {line-height:1;}
+.o-board .o-group .o-tiles {grid-template-columns:repeat(3,minmax(0,1fr));}
+.o-board .o-tiles .market {display:contents;}
+.stage .o-board .o-tiles .market .g-odd {
+  flex-direction:row; justify-content:space-between; padding:0 11px; font-size:13px; width:100%;
+}
+.o-board .o-tiles .market .g-odd span {margin:0;}
+.g-pick[data-rescheduled] .g-pick-league::after {content:"일정 변경"; color:#ffb39d; font-size:12px;}
+/* The list skin owns the corresponding states in skins/clear/sports.css. */
+[data-page=european]:has(.o-board) .g-slip .g-submit:is(:disabled,[data-correction]) {
+  background:#2c2c2e; border-color:#ffffff10; color:#b9b8b6; box-shadow:none; text-shadow:none;
+  filter:none; font-weight:650;
+}
+[data-page=european]:has(.o-board) .g-slip .g-submit:disabled {cursor:default;}
+[data-page=european]:has(.o-board) .g-left .g-popular-match[data-highlight][aria-current] {
+  background:linear-gradient(90deg,#edc37a0e,transparent); box-shadow:inset 2px 0 var(--gold);
+}
+.g-match-team .new-york-yankees {filter:brightness(0) invert(.98);}
+.g-match-team :is(.los-angeles-dodgers,.liverpool) {filter:brightness(1.5);}
+.wog-dialog:has(.o-review) {background:linear-gradient(160deg,#272521,#191a1d 55%);border-color:#ffffff20;}
+.wog-dialog .o-review {display:grid;gap:7px;margin-top:12px;}
+.wog-dialog > .o-review {max-height:max(120px,calc(85dvh - 216px));overflow-y:auto;overscroll-behavior:contain;}
+.wog-dialog > .o-review .o-review-total {position:sticky; top:50%; bottom:0; background:#191a1d;}
+.wog-dialog:has(.o-review)::-webkit-scrollbar,.wog-dialog :is(.o-review,.o-review-total span)::-webkit-scrollbar {width:3px;}
+.wog-dialog:has(.o-review)::-webkit-scrollbar-thumb,.wog-dialog :is(.o-review,.o-review-total span)::-webkit-scrollbar-thumb {background:#e7c88b42;border-radius:3px;}
+.wog-dialog :is(.o-review,.o-review-total span):focus-visible {outline:1px solid #efc678; outline-offset:-1px;}
+.wog-dialog .o-review-line {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px 9px; background:#ffffff08; padding:12px; border-radius:5px; font-size:14px;}
+.o-review-line small {grid-column:1; font-size:12px; color:#c5b9a5; font-weight:500;}
+.o-review-line strong {grid-column:1; font-weight:660;}
+.o-review-line span {grid-column:1;color:#eacb95;}
+.o-review-line b {grid-area:1/2/span 3/3;font-size:17px;color:#ffdc99;}
+.o-review-total {font-size:15px; font-weight:650; color:#ffe3aa; text-align:right; overflow-wrap:anywhere; padding:9px 0;}
+.o-review-total :is(span,strong) {display:block; text-wrap:balance;}
+/* Long exact products can take more space than the entire list on short screens. */
+.o-review-total span {font-size:14px; color:#d1c8b7; font-weight:550; margin-bottom:3px; line-height:1.5; max-height:4.5em; overflow:auto; word-break:break-all;}
+.wog-dialog .o-confirm {background:var(--metal,linear-gradient(#ffecb5,#e4ac50));color:#201705;font-weight:700;}
+.wog-dialog .o-receipt {padding-block:13px; border-bottom:1px solid #ffffff14;}
+.o-receipt summary {font-size:14px;cursor:pointer;}
+
