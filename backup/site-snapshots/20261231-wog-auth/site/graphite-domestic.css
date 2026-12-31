@@ -1,0 +1,223 @@
+/* Graphite domestic only. Keep the two fixed rails and the frame's viewport sizing. */
+.stage [data-name="국내형 스포츠 · 메인 패널"] {
+  background: var(--panel) !important;
+  box-shadow: none !important;
+  border-radius: 9px !important;
+}
+.stage [data-name="스포츠 목록 패널"].d-panel {
+  --tab-height: 60px;
+  inset: 1px !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+.stage .d-panel .g-filter {
+  inset: 0 0 auto !important;
+  width: 100% !important;
+  height: var(--tab-height) !important;
+  gap: 0;
+  padding: 0 10px;
+  background: none;
+  box-shadow: inset 0 -1px #ffffff17;
+}
+.stage .d-panel .g-filter .g-sport.wog-control {
+  height: 100%;
+  color: #dcd8d0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: none;
+  transition: color .14s;
+  letter-spacing: -.025em;
+}
+.d-tab { height: 100%; position: relative; display: flex; align-items: center; gap: 9px; }
+.d-panel :is(.sport-glyph, .sport-ball) { display: block; flex: none; width: 25px; height: 25px; color: #d2d1cd; fill: currentColor; }
+.d-panel .sport-ball { filter: none; }
+.d-panel :is(.g-sport, .o-option):is(:hover, :focus-visible) .sport-ball { filter: brightness(1.08); }
+.d-panel :is(.g-sport, .o-option)[aria-pressed=true] .sport-ball { filter: drop-shadow(0 0 3px #ffca634d); }
+@media (prefers-reduced-motion: no-preference) {
+  .d-panel .sport-ball { transition: filter .14s; }
+}
+.d-panel :is(.g-sport, .o-option):is(:hover, :focus-visible) .sport-glyph { color: #fff5df; }
+.d-panel :is(.g-sport, .o-option)[aria-pressed=true] .sport-glyph { color: #ffca63; }
+.d-tab .d-count {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 20px;
+  border-radius: 10px;
+  background: #ffffff0f;
+  font: 700 12px/1 PretendardJP, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #c9c6c0;
+  letter-spacing: 0;
+}
+.g-sport[aria-pressed=true] .d-tab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: #f4cf86;
+}
+.stage .d-panel .g-filter .g-sport:is(:hover, :focus-visible) { color: #fff2d9; }
+.stage .d-panel .g-filter .g-sport[aria-pressed=true] { color: #ffdc92; }
+.g-sport[aria-pressed=true] .d-count { color: #ffdf99; background: #efbb561c; }
+.stage .d-panel .g-filter .g-sport:focus-visible { outline: none !important; }
+.d-panel .g-sport:focus-visible .d-label { outline: 2px solid #ffdc92; outline-offset: 5px; border-radius: 1px; }
+.stage .d-panel [data-name="SCROLL · 국내형 리그 및 경기 목록"] {
+  inset: var(--tab-height) 0 0 !important;
+  width: 100% !important;
+  height: auto !important;
+}
+.stage .d-panel .d-fixtures.g-home {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  --basis-width: 144px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+  padding: 9px 12px 2px;
+  font: 500 16px/1.35 PretendardJP, "Malgun Gothic", sans-serif;
+  letter-spacing: -.02em;
+  color: #f8f8f7;
+  word-break: keep-all;
+}
+.stage .d-panel .d-fixtures.d-single {
+  grid-template-columns: calc(50% - 6px);
+  justify-content: center;
+  padding-top: 20px;
+}
+.d-panel .local-empty { top: 12%; font-size: 15px; color: #d0c9bc; }
+/* Share the title and card tracks across each pair, including partially priced results. */
+.d-fixtures > div:not([hidden]) { display: contents; }
+.d-fixtures [data-name="리그 구분"] { display: none; }
+.stage .d-panel .d-fixtures .fixture-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin-bottom: 12px;
+  transition: none;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.d-fixtures .fixture-card::before, .d-fixtures .fixture-card::after { display: none; }
+.d-category {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 4px 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #f4f1eb;
+}
+.d-category span { color: #c5bdaf; font-weight: 500; font-size: 14px; letter-spacing: -.01em; }
+
+/* Use the home scoreboard, extending it for the 2-column view and the full start date. */
+.d-fixtures .match {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .15s;
+}
+.d-fixtures .match:has(.g-odd):hover { border-color: #826841; }
+.d-fixtures.g-home .match:has(.g-odd[data-picked=true]) { border-color: #c69f59; }
+.d-fixtures .scoreboard { height: 116px; }
+.d-fixtures .game-info { padding: 0 15px; }
+.d-fixtures .scoreboard .game-info .league-crest { width: 24px; height: 20px; background: none; box-shadow: none; }
+.d-fixtures .game-info h3 { font-size: 15px; gap: 7px; }
+.d-fixtures :is(.ligue-1, .uefa-champions-league) .league-crest,
+.d-fixtures .team img:is(.juventus, .tottenham-hotspur, .tampa-bay-lightning) {
+  filter: brightness(0) invert(1) drop-shadow(0 2px 3px #0008);
+}
+/* Horizontal marks have extra transparent padding in their square source images. */
+.d-fixtures :is(.mlb, .kbl) .game-info .league-crest { width: 26px; height: 26px; }
+.d-fixtures :is(.v-league-men, .v-league-women) .game-info .league-crest { width: 28px; height: 28px; filter: brightness(1.7); }
+.d-fixtures :is(.kbo, .k-league-1) .game-info .league-crest { width: 34px; height: 34px; }
+.d-fixtures .team img:is(.vancouver-canucks, .toronto-maple-leafs) {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px #d8e7ff77);
+}
+.d-fixtures .team img.washington-capitals { filter: brightness(1.55) drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #accfff80); }
+.d-fixtures .team img.inter-miami-cf { filter: brightness(1.25) drop-shadow(0 0 1px #ffcbbca1); }
+.stage .d-fixtures .fixture-card .g-kickoff {
+  font-size: 13px;
+  font-weight: 550;
+  color: #c2bdb3;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.d-fixtures .g-kickoff strong { margin-left: 5px; font-weight: 750; color: #fff; font-size: 15px; }
+.d-fixtures .versus {
+  grid-template-columns: minmax(0, 1fr) var(--basis-width) minmax(0, 1fr);
+  padding: 0 10px;
+  gap: 5px;
+}
+.d-fixtures .team { font-size: 16px; font-weight: 650; gap: 4px; letter-spacing: -.015em; }
+.d-fixtures .team img { width: 66px; height: 48px; }
+.d-fixtures .team img.los-angeles-lakers { transform: scale(1.12); }
+.d-fixtures .score img { width: 54px; height: 33px; }
+.d-fixtures .markets { padding: 4px 10px 10px; }
+.d-fixtures .market > .g-odd { scroll-margin-block: 5px; }
+.stage .d-fixtures .market > * { height: 37px; padding: 0 12px; font-size: 14px; line-height: 1.35; }
+.stage .d-fixtures .market > :not(:first-child, :last-child) {
+  flex-basis: var(--basis-width);
+  padding-inline: 4px;
+  gap: 0;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+}
+.d-fixtures .markets:not(.o-tiles) .market > :not(:first-child, :last-child) .g-price { line-height: 16px; }
+.d-fixtures .market-line small { font-size: inherit; font-weight: 500; color: #cec7ba; margin-left: 3px; }
+.d-fixtures .market .g-odd:last-child { flex-direction: row-reverse; }
+.d-fixtures .market .g-price { letter-spacing: 0; }
+.d-fixtures .market .g-odd[data-picked=true] .g-price { -webkit-text-fill-color: currentColor; color: inherit; }
+.d-fixtures .markets.d-no-odds {
+  flex: 1;
+  place-content: center;
+  text-align: center;
+  min-height: 72px;
+  gap: 7px;
+  margin: 4px 10px 10px;
+  padding: 0;
+  color: #d6d0c3;
+  border-radius: 6px;
+  background: #ffffff03;
+  border: 1px solid transparent;
+}
+.d-no-odds strong { font-size: 14px; font-weight: 600; }
+.d-no-odds span { white-space: pre; font-size: 13px; color: #b3aea6; }
+.d-fixtures .market.d-unavailable {
+  height: 37px;
+  padding: 0 11px;
+  background: #ffffff03;
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+.d-fixtures .market.d-unavailable span {
+  flex: none;
+  height: auto;
+  background: none;
+  border: 0;
+  color: #b7b3ac;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0;
+}
+.d-unavailable span:last-child { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .stage .d-panel .g-filter .g-sport.wog-control, .d-fixtures .match { transition: none; }
+}
