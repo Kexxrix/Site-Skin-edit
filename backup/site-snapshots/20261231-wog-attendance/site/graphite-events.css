@@ -1,0 +1,117 @@
+/* Skin 1 shares the overseas columns. Only the feed-specific marks and clocks differ. */
+[data-section] .wog-center .sport-bar #categories { grid-template-columns:repeat(6,minmax(0,1fr)); }
+[data-section] .wog-center #categories img { width:23px; height:23px; object-fit:contain; }
+[data-section] .wog-center #categories #expand-sports { display:none; }
+[data-section] .wog-center .feed-tag {
+  display:inline-flex; align-items:center; vertical-align:middle; transform:translateY(-2px);
+  gap:5px; padding:3px 7px; margin-left:9px;
+  font:650 11px/14px PretendardJP,sans-serif; border-radius:4px; letter-spacing:0;
+  background:#f4d18d13; color:#e8c88a;
+}
+[data-section=esports] #categories [data-sport=sc2] img { width:41px; height:24px; }
+[data-section=esports] .wog-center .match { --field:url("assets/graphite-sports/esports-stage.png") center 53% / 100% auto; }
+[data-section=esports] .o-board .match .scoreboard::before {
+  opacity:.98; inset:0;
+  background:linear-gradient(#201e19e6,#101113a8 24%,transparent 46%,#12121469 78%,#121212),var(--field) no-repeat;
+}
+[data-section=esports] .wog-center #art { left:0; width:100%; object-position:center 52%; filter:none; }
+[data-section=esports] .series-game { font-weight:500; color:#c6c9d2; font-size:12px; }
+[data-section=esports] .series-format,.wog-center .fixture time small {
+  color:#ecd4a5;font-size:10px;line-height:15px;letter-spacing:.03em;font-weight:700;
+}
+[data-section=esports] .o-board .match .game-info { padding-block:11px 2px; }
+[data-section=esports] .o-board .match .team img { width:56px; height:38px; object-fit:contain; }
+[data-section=esports] .wog-center img[src*="/esports/"] { object-fit:contain; filter:drop-shadow(0 1px 2px #0009); }
+[data-section=esports] .wog-center img[src*="/esports/game-cs"] { border-radius:3px; }
+[data-section=esports] .wog-center .series-format { padding:0 5px; border-radius:4px; background:#f1c87a19; }
+[data-section=esports] .wog-center[data-view=list] .teams img { height:21px; width:24px; }
+[data-section=esports] .g-match-league img {background:none;padding:0;}
+[data-section=esports] .g-match-league {font-size:10.5px;}
+[data-section=esports] .g-match-league img[src*="game-sc2"] {width:23px;}
+[data-section=esports] .wog-center img[src*="/esports/game-sc2"] {filter:brightness(1.55);}
+[data-section=esports] .wog-center .choices.tiles:has(>:nth-child(2):last-child) {
+  grid-template-columns:repeat(2,1fr);
+}
+[data-section=esports] .wog-center .group-top .league-info img[src*="/esports/"] { object-fit:contain; }
+
+.live-clock small,[data-section=inplay] .wog-center .feed-tag {
+  display:inline-flex; align-items:center; gap:5px; padding:2px 6px; white-space:nowrap;
+  font-size:10.5px; font-weight:700; line-height:14px; letter-spacing:.02em; border-radius:4px;
+  background:#ff4a4a20; color:#ff908a; text-shadow:none;
+}
+.live-clock small::before,[data-section=inplay] .wog-center .feed-tag::before {
+  content:""; width:5px; height:5px; background:#ff574e; border-radius:50%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-section=inplay] .wog-center .feed-tag::before,
+  .live-center .live-clock small::before {animation:wog-on-air 1.85s ease-out infinite;}
+}
+@keyframes wog-on-air {from {box-shadow:0 0 0 0 #ff574eb0} 75%,to {box-shadow:0 0 0 5px #ff574e00}}
+.live-clock { font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+.live-clock strong { color:#fff; font-size:14px; letter-spacing:.02em; }
+.live-clock:has(>strong:empty) strong {display:none}
+.live-clock span:empty {display:none}
+[data-section=inplay] .wog-center .feed-tag.replay {background:#ffda911a;color:var(--gold);cursor:pointer;}
+[data-section=inplay] .wog-center .feed-tag.replay::before {display:none;}
+[data-section=inplay] .wog-center .feed-tag.replay:hover {background:#ffda912d;}
+.live-point {font-variant-numeric:tabular-nums; color:#fff; transition:color .22s;}
+.live-point.scored { color:#ffcc65; text-shadow:0 0 14px #f2974266; }
+[data-section=inplay] .g-match-team .live-point, [data-section=inplay] .fixture .teams .live-point {
+  margin-left:auto; padding-inline:6px 8px; color:var(--gold); font-weight:700; flex:none;
+}
+[data-section=inplay] .wog-center .g-kickoff .live-clock,
+.live-center .live-clock { display:flex; align-items:center; gap:8px; font-size:12px; color:#eddfca; min-width:0; }
+[data-section=inplay] .wog-center .g-kickoff .live-clock small { font-size:10px; }
+[data-section=inplay] .wog-center .o-board .game-info {padding-block:11px 2px;}
+[data-section=inplay] .o-board .match .score { gap:6px; line-height:1; align-self:center; font-size:25px; }
+[data-section=inplay] .o-board .score span { font-size:18px; color:#e5c98f; padding:0; }
+[data-section=inplay] .o-board .score .live-point { font-weight:740; min-width:1em; }
+[data-section=inplay] .wog-center .details:not(:has(.empty-stage)) .broadcast {
+  height:123px; border-radius:8px; margin:5px 11px 0; background:#131315;
+}
+[data-section=inplay] .wog-center .details #art { display:block; }
+[data-section=inplay] .wog-center #matchup {
+  display:grid; grid-template-columns:4% 29% 34% 29% 4%; padding:0; gap:0;
+  background:linear-gradient(#08080b33,#10101626 56%,#07070b97),radial-gradient(ellipse 34% 135% at 50%,#060607c4,transparent);
+}
+[data-section=inplay] .wog-center #matchup .side { flex-direction:column; gap:6px; width:100%; }
+[data-section=inplay] .wog-center #matchup .side:first-child::after {display:none;}
+[data-section=inplay] .wog-center #matchup .side img { width:53px; height:44px; }
+[data-section=inplay] .wog-center #matchup .side b { font-size:15px !important; text-align:center; }
+[data-section=inplay] .wog-center .details #fold {display:block;}
+.live-center {display:grid; justify-items:center; align-content:center; gap:3px; grid-column:3; }
+.live-league { display:flex;align-items:center; gap:6px; font-weight:600; font-size:12px; color:#f3e2bc; }
+.live-league img { width:20px; height:16px; }
+.live-score { display:flex; gap:10px; font-size:29px; line-height:33px; align-items:center; font-weight:700; }
+.live-score span { font-size:18px; color:var(--gold); }
+.live-caption {font-size:11px; color:#d4d4dc; font-weight:500; line-height:14px;}
+[data-section=inplay] .broadcast::after {
+  position:absolute; content:""; left:0; bottom:0; height:2px; width:var(--played);
+  background:linear-gradient(90deg,#b43b34,#ff8065); pointer-events:none;
+}
+[data-section=inplay] .wog-center #matchup:has(.empty-stage) {display:flex;justify-content:center}
+[data-section=inplay] .wog-center.compact .details .broadcast {height:67px;}
+[data-section=inplay] .wog-center.compact #matchup .side {gap:3px;grid-column:auto;}
+[data-section=inplay] .wog-center.compact #matchup .side img {height:24px;}
+[data-section=inplay] .wog-center.compact #matchup .side b {font-size:13px !important;}
+[data-section=inplay] .wog-center.compact #matchup { grid-template-columns:1fr 34% 1fr; padding:0 34px; }
+[data-section=inplay] .wog-center.compact .live-center {grid-column:2;}
+[data-section=inplay] .wog-center.compact .live-center :is(.live-league,.live-caption) {display:none;}
+[data-section=inplay] .wog-center.compact .live-score {font-size:20px;line-height:1.12;}
+[data-section=inplay] .wog-center .fixture .versus time.live-clock {min-width:65px;gap:1px;}
+[data-section=inplay] .wog-center .compare .fixture .versus time.live-clock {align-items:center;gap:7px;}
+[data-section=inplay] .wog-center [data-trading=closed] .live-clock small {
+  color:#edcd90; background:#be944729;
+}
+[data-section=inplay] [data-trading=closed] .live-clock small::before { display:none; }
+[data-section=inplay] .wog-center [data-price]:disabled {cursor:not-allowed;opacity:.44;filter:grayscale(.86);}
+[data-section=inplay] [data-price][data-trend] b {position:relative;}
+[data-section=inplay] [data-price][data-trend]:not([aria-pressed=true]) b::before {
+  content:""; position:absolute; top:calc(50% - 3px); right:calc(100% + 4px); width:6px; height:6px;
+  background:#ff8279; clip-path:polygon(50% 0,100% 95%,0 95%);
+}
+[data-section=inplay] [data-price][data-trend=down] b::before { transform:rotate(180deg);background:#83bcff; }
+[data-section=inplay] .match .market .g-odd:last-child b::before,
+[data-section=inplay] .wog-center[data-view=card] .choices .odd:last-child b::before,
+[data-section=inplay] .choices.with-line .odd:last-child b::before {left:calc(100% + 4px);right:auto;}
+[data-section=inplay] .wog-center .prices [data-trend] b::before {right:calc(100% + 2px);}
