@@ -1,4 +1,6 @@
-[WOG 최신 작업본 · 1번 모바일 화면·입금 지갑주소 및 2·3번 스킨 실행 안내](backup/site-snapshots/20261231-wog-mobile-wallet/) · [WOG만 ZIP으로 받기](https://github.com/Kexxrix/Site-Skin-edit/archive/0707fea81ca28c90592775c58217791462397d54.zip) · 2026년 12월 31일
+[WOG 최신 작업본 · 1번 해외형 스포츠 경기 카드·배당 탭 및 2·3번 스킨 실행 안내](backup/site-snapshots/20261231-wog-overseas/) · [WOG만 ZIP으로 받기](https://github.com/Kexxrix/Site-Skin-edit/archive/4b718439f7c03a7f30fd8415c058a21b865f83b2.zip) · 2026년 12월 31일
+
+[WOG 이전 작업본 · 1번 모바일 화면·입금 지갑주소 및 2·3번 스킨 실행 안내](backup/site-snapshots/20261231-wog-mobile-wallet/) · [WOG만 ZIP으로 받기](https://github.com/Kexxrix/Site-Skin-edit/archive/0707fea81ca28c90592775c58217791462397d54.zip) · 2026년 12월 31일
 
 [WOG 이전 작업본 · 1번 로그인·회원가입 및 2·3번 스킨 실행 안내](backup/site-snapshots/20261231-wog-auth/) · [WOG만 ZIP으로 받기](https://github.com/Kexxrix/Site-Skin-edit/archive/925e181662c6f7bd70616dc0bd6b7ac4a3a4d2ec.zip) · 2026년 12월 31일
 
